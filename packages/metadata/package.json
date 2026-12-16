@@ -39,9 +39,9 @@
         "dev:link": "pnpm link --global && npm link"
     },
     "devDependencies": {
-        "tsup": "^8.1.0"
+        "tsup": "^9.0.0"
     },
     "engines": {
-        "node": ">=12.11.0"
+        "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
     }
 }

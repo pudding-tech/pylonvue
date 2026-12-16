@@ -1,13 +1,17 @@
 {
     "compilerOptions": {
+        "strict": false,
+        "target": "es2020",
         "module": "es2022",
-        "moduleResolution": "Node",
-        "baseUrl": ".",
+        "moduleResolution": "bundler",
         "paths": {
+            "@primevue/core": ["../core/src/index.d.ts"],
+            "@primevue/core/*": ["../core/src/*"],
             "primevue/*": ["../../packages/primevue/src/*"],
             "@primevue/metadata/*": ["../../packages/metadata/src/*"],
             "@primevue/auto-import-resolver/*": ["../../packages/auto-import-resolver/src/*"]
-        }
+        },
+        "noUncheckedSideEffectImports": false
     },
     "exclude": ["dist", "node_modules", "playground"]
 }

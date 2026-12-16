@@ -5,5 +5,6 @@ Maintenance fork of [PrimeVue v4](https://github.com/primefaces/primevue), based
 ## 4.5.5-1
 
 - **DatePicker:** Fix manually entered 24-hour times being discarded on blur because parsing expected an AM/PM marker. Covers date/time and time-only inputs, with or without seconds. Includes regression tests for manual entry and existing 12-hour and localized AM/PM parsing.
+- **Build tooling:** Upgrade TypeScript to 6.0.3 and tsup to 9.0.0. Modernize compiler targets and module resolution, remove deprecated base URL settings, and align Node.js requirements with the supported releases.
 
 Licensed under the [MIT licence](./LICENSE.md). Original copyright notices are retained.
