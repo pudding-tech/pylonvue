@@ -1,6 +1,6 @@
 {
     "name": "showcase",
-    "version": "4.5.5-1",
+    "version": "1.0.0",
     "author": "PrimeTek Informatics",
     "description": "",
     "homepage": "https://primevue.org/",
@@ -46,7 +46,7 @@
         "@primevue/forms": "workspace:*",
         "@primevue/nuxt-module": "workspace:*",
         "primeicons": "catalog:",
-        "primevue": "workspace:*",
+        "primevue": "workspace:@motionduck/primevue-v4@*",
         "chart.js": "catalog:app",
         "quill": "catalog:app",
         "superstruct": "^2.0.2",

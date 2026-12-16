@@ -1,17 +1,17 @@
 {
-    "name": "primevue",
-    "version": "4.5.5-1",
+    "name": "@motionduck/primevue-v4",
+    "version": "1.0.0",
     "author": "PrimeTek Informatics",
-    "description": "PrimeVue is an open source UI library for Vue featuring a rich set of 80+ components, a theme designer, various theme alternatives such as Material, Bootstrap, Tailwind, premium templates and professional support. In addition, it integrates with PrimeBlock, which has 370+ ready to use UI blocks to build spectacular applications in no time.",
-    "homepage": "https://primevue.org/",
+    "description": "Maintenance fork of PrimeVue v4 with bug fixes, licensed under MIT.",
+    "homepage": "https://github.com/motionduck/primevue",
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "https://github.com/primefaces/primevue.git",
+        "url": "git+https://github.com/motionduck/primevue.git",
         "directory": "packages/primevue"
     },
     "bugs": {
-        "url": "https://github.com/primefaces/primevue/issues"
+        "url": "https://github.com/motionduck/primevue/issues"
     },
     "keywords": [
         "primevue",
@@ -334,7 +334,8 @@
         },
         "directory": "dist",
         "linkDirectory": false,
-        "access": "public"
+        "access": "public",
+        "registry": "https://registry.npmjs.org/"
     },
     "scripts": {
         "build": "NODE_ENV=production INPUT_DIR=src/ OUTPUT_DIR=dist/ pnpm run build:package",
@@ -355,8 +356,8 @@
         "@primeuix/styled": "catalog:",
         "@primeuix/utils": "catalog:",
         "@primeuix/styles": "catalog:",
-        "@primevue/core": "workspace:*",
-        "@primevue/icons": "workspace:*"
+        "@primevue/core": "4.5.5",
+        "@primevue/icons": "4.5.5"
     },
     "engines": {
         "node": "^22.18.0 || ^24.11.0 || >=26.0.0"

@@ -1,24 +1,24 @@
 {
     "name": "@primevue/monorepo",
-    "version": "4.5.5-1",
+    "version": "1.0.0",
     "author": "PrimeTek Informatics",
-    "homepage": "https://primevue.org/",
+    "homepage": "https://github.com/motionduck/primevue",
     "repository": {
         "type": "git",
-        "url": "https://github.com/primefaces/primevue.git"
+        "url": "git+https://github.com/motionduck/primevue.git"
     },
     "license": "MIT",
     "bugs": {
-        "url": "https://github.com/primefaces/primevue/issues"
+        "url": "https://github.com/motionduck/primevue/issues"
     },
     "scripts": {
         "setup": "pnpm run clean && pnpm run init",
         "clean": "npx rimraf --glob **/node_modules **/dist **/.nuxt ./pnpm-lock.yaml",
         "init": "pnpm install",
         "link": "pnpm --filter './packages/*' dev:link",
-        "release": "pnpm run build && pnpm recursive publish --filter './packages/*' --no-git-checks --report-summary",
-        "release:beta": "pnpm run build && pnpm recursive publish --filter './packages/*' --no-git-checks --report-summary --tag beta",
-        "release:rc": "pnpm run build && pnpm recursive publish --filter './packages/*' --no-git-checks --report-summary --tag rc",
+        "release": "pnpm run build:lib && pnpm --dir packages/primevue publish --access public --tag latest --no-git-checks",
+        "release:beta": "pnpm run build:lib && pnpm --dir packages/primevue publish --access public --tag beta --no-git-checks",
+        "release:rc": "pnpm run build:lib && pnpm --dir packages/primevue publish --access public --tag rc --no-git-checks",
         "build": "NODE_ENV=production pnpm run build:check && pnpm run build:packages",
         "build:check": "pnpm run format:check && pnpm run security:check",
         "build:packages": "pnpm run build:metadata && pnpm run build:resolver && pnpm run build:core && pnpm run build:lib && pnpm run build:module && pnpm run build:themes && pnpm run build:icons && pnpm run build:mcp && pnpm run build:forms && pnpm run build:apps",
@@ -27,7 +27,7 @@
         "build:core": "pnpm --filter core build",
         "build:metadata": "pnpm --filter metadata build",
         "build:module": "pnpm --filter nuxt-module build",
-        "build:lib": "pnpm --filter primevue build",
+        "build:lib": "pnpm --filter ./packages/primevue build",
         "build:themes": "pnpm --filter themes build",
         "build:icons": "pnpm --filter icons build",
         "build:mcp": "pnpm --filter mcp build",
@@ -47,7 +47,8 @@
         "lint:fix": "eslint . --fix",
         "format": "prettier --write \"**/*.{js,mjs,jsx,ts,tsx,json,md}\"",
         "format:check": "prettier --check \"**/*.{js,mjs,jsx,ts,tsx,json,md}\"",
-        "test:unit": "pnpm --filter primevue test:unit"
+        "test:unit": "pnpm --filter ./packages/primevue test:unit",
+        "pack:lib": "pnpm run build:lib && pnpm --dir packages/primevue pack --pack-destination ../../../dist"
     },
     "devDependencies": {
         "@babel/preset-env": "^7.21.5",
@@ -72,5 +73,6 @@
     "packageManager": "pnpm@9.6.0",
     "engines": {
         "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
-    }
+    },
+    "private": true
 }

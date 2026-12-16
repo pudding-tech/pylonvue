@@ -127,7 +127,7 @@ importers:
         specifier: 'catalog:'
         version: 7.0.0
       primevue:
-        specifier: workspace:*
+        specifier: workspace:@motionduck/primevue-v4@*
         version: link:../../packages/primevue
       quill:
         specifier: catalog:app
@@ -191,7 +191,7 @@ importers:
         specifier: 'catalog:'
         version: 7.0.0
       primevue:
-        specifier: workspace:*
+        specifier: workspace:@motionduck/primevue-v4@*
         version: link:../../packages/primevue
       quill:
         specifier: catalog:app
@@ -331,7 +331,7 @@ importers:
         specifier: ^1.1.2
         version: 1.1.2
       primevue:
-        specifier: workspace:*
+        specifier: workspace:@motionduck/primevue-v4@*
         version: link:../primevue
       unplugin-vue-components:
         specifier: 28.4.1
@@ -383,11 +383,11 @@ importers:
         specifier: 'catalog:'
         version: 0.6.4
       '@primevue/core':
-        specifier: workspace:*
-        version: link:../core
+        specifier: 4.5.5
+        version: 4.5.5(vue@3.5.47(typescript@6.0.3))
       '@primevue/icons':
-        specifier: workspace:*
-        version: link:../icons
+        specifier: 4.5.5
+        version: 4.5.5(vue@3.5.47(typescript@6.0.3))
     devDependencies:
       '@vue/test-utils':
         specifier: ^2.0.0
@@ -2021,6 +2021,16 @@ packages:
 
   '@primeuix/utils@0.6.4':
     resolution: {integrity: sha512-pZ5f+vj7wSzRhC7KoEQRU5fvYAe+RP9+m39CTscZ3UywCD1Y2o6Fe1rRgklMPSkzUcty2jzkA0zMYkiJBD1hgg==}
+    engines: {node: '>=12.11.0'}
+
+  '@primevue/core@4.5.5':
+    resolution: {integrity: sha512-JpkXhq1ddc70JdsC3CC4dM+UbeeWuCW/8DpS9dNBfrOk824TLSlRlMEGFyVKqRMn5WPQvYLiy3xXfLQeNdSqhQ==}
+    engines: {node: '>=12.11.0'}
+    peerDependencies:
+      vue: ^3.5.0
+
+  '@primevue/icons@4.5.5':
+    resolution: {integrity: sha512-eteOhTdAOXEYE9qW1AOrBBgDxQ2szHJxSkEK1XVdV2TKxGM5FQf03Ovms0VDyZTc16XBIgvwYjXJQS0BPbhPaA==}
     engines: {node: '>=12.11.0'}
 
   '@rolldown/pluginutils@1.1.1':
@@ -9863,6 +9873,19 @@ snapshots:
       '@primeuix/styled': 0.7.4
 
   '@primeuix/utils@0.6.4': {}
+
+  '@primevue/core@4.5.5(vue@3.5.47(typescript@6.0.3))':
+    dependencies:
+      '@primeuix/styled': 0.7.4
+      '@primeuix/utils': 0.6.4
+      vue: 3.5.47(typescript@6.0.3)
+
+  '@primevue/icons@4.5.5(vue@3.5.47(typescript@6.0.3))':
+    dependencies:
+      '@primeuix/utils': 0.6.4
+      '@primevue/core': 4.5.5(vue@3.5.47(typescript@6.0.3))
+    transitivePeerDependencies:
+      - vue
 
   '@rolldown/pluginutils@1.1.1': {}
 
