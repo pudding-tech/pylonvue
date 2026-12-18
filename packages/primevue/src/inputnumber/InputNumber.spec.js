@@ -12,6 +12,52 @@ describe('InputNumber.vue', () => {
         });
     });
 
+    afterEach(() => {
+        wrapper.unmount();
+    });
+
+    it.each(['Enter', 'NumpadEnter'])('should commit the value and allow form submission with %s', async (code) => {
+        const input = wrapper.find('input.p-inputnumber-input');
+
+        input.element.value = '12';
+
+        const keydown = new KeyboardEvent('keydown', { key: 'Enter', code, bubbles: true, cancelable: true });
+        const keypress = new KeyboardEvent('keypress', { key: 'Enter', code, bubbles: true, cancelable: true });
+
+        input.element.dispatchEvent(keydown);
+        input.element.dispatchEvent(keypress);
+
+        expect(wrapper.emitted('update:modelValue').at(-1)).toEqual([12]);
+        expect(input.attributes('aria-valuenow')).toBe('12');
+        expect(keydown.defaultPrevented).toBe(false);
+        expect(keypress.defaultPrevented).toBe(false);
+    });
+
+    it.each(['Digit2', 'Numpad2'])('should still handle numeric input with %s', (code) => {
+        const input = wrapper.find('input.p-inputnumber-input');
+
+        input.element.setSelectionRange(1, 1);
+
+        const event = new KeyboardEvent('keypress', { key: '2', code, bubbles: true, cancelable: true });
+
+        input.element.dispatchEvent(event);
+
+        expect(event.defaultPrevented).toBe(true);
+        expect(wrapper.emitted('input').at(-1)[0].value).toBe(12);
+        expect(input.element.value).toBe('12');
+    });
+
+    it('should still block non-numeric characters', () => {
+        const input = wrapper.find('input.p-inputnumber-input');
+        const event = new KeyboardEvent('keypress', { key: 'a', code: 'KeyA', bubbles: true, cancelable: true });
+
+        input.element.dispatchEvent(event);
+
+        expect(event.defaultPrevented).toBe(true);
+        expect(input.element.value).toBe('1');
+        expect(wrapper.emitted('input')).toBeUndefined();
+    });
+
     it('is exist', () => {
         expect(wrapper.find('.p-inputnumber.p-component').exists()).toBe(true);
         expect(wrapper.find('input.p-inputnumber-input').exists()).toBe(true);

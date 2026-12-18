@@ -366,3 +366,39 @@ describe('filter checks', () => {
         expect(wrapper.findAll('.p-select-option').length).toBe(2);
     });
 });
+
+describe('Select Enter keys', () => {
+    it.each([
+        { android: false, code: 'Enter' },
+        { android: false, code: 'NumpadEnter' },
+        { android: true, code: 'Enter' },
+        { android: true, code: 'NumpadEnter' },
+        { android: true, code: 'NumpadDecimal' }
+    ])('should select once and close the popup with $code (Android: $android)', async ({ android, code }) => {
+        const userAgent = vi.spyOn(window.navigator, 'userAgent', 'get').mockReturnValue(android ? 'Mozilla/5.0 (Linux; Android 14)' : 'Mozilla/5.0 (Windows NT 10.0)');
+        const wrapper = mount(Select, {
+            props: { options: ['First', 'Second'] },
+            global: { plugins: [PrimeVue], stubs: { teleport: true } }
+        });
+
+        try {
+            await wrapper.trigger('click');
+            await wrapper.setData({ focusedOptionIndex: 1 });
+
+            const onEnter = vi.spyOn(wrapper.vm, 'onEnterKey');
+
+            await wrapper.find('[role="combobox"]').trigger('keydown', { key: code === 'NumpadDecimal' ? '.' : 'Enter', code });
+
+            // Select defers closing the popup for screen readers.
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            await wrapper.vm.$nextTick();
+
+            expect(wrapper.emitted('update:modelValue').at(-1)).toEqual(['Second']);
+            expect(wrapper.vm.overlayVisible).toBe(false);
+            expect(onEnter).toHaveBeenCalledOnce();
+        } finally {
+            wrapper.unmount();
+            userAgent.mockRestore();
+        }
+    });
+});

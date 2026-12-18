@@ -2848,7 +2848,7 @@ export default {
                 if (this.overlayVisible) {
                     this.overlayVisible = false;
                 }
-            } else if (event.code === 'Enter') {
+            } else if (event.code === 'Enter' || event.code === 'NumpadEnter') {
                 if (this.manualInput && event.target.value !== null && event.target.value?.trim() !== '') {
                     try {
                         let value = this.parseValue(event.target.value);

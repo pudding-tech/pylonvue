@@ -1,11 +1,14 @@
-# PrimeVue v4 maintenance fork
+# PrimeVue v4 Redux
 
-Maintenance fork of [PrimeVue v4](https://github.com/primefaces/primevue), based on version 4.5.5.
+[![Release version](https://img.shields.io/npm/v/%40motionduck%2Fprimevue-v4?label=release)](https://www.npmjs.com/package/@motionduck/primevue-v4)
+
+An enhanced fork of [PrimeVue v4](https://github.com/primefaces/primevue) with bug fixes, usability improvements, and additional features. Based on version 4.5.5.
 
 The fork uses its own version numbering, independent of upstream PrimeVue.
 
 ## v1.1.0
 
+- **Keyboard input:** Handle regular and numpad Enter consistently in InputNumber, InputMask and DatePicker. Support numpad Enter in Select on Android and avoid handling Enter twice.
 - **DatePicker:** Add a `defaultTime` prop to initialize an empty picker's clock to a specific time.
 
 ## v1.0.0 (based on PrimeVue 4.5.5)

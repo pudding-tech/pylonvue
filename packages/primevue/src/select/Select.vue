@@ -379,9 +379,10 @@ export default {
                         this.onBackspaceKey(event, this.editable);
                         break;
                     case 'Enter':
+                    case 'NumpadEnter':
                     case 'NumpadDecimal':
                         this.onEnterKey(event);
-                        break;
+                        return;
                     default:
                         event.preventDefault();
                         return;

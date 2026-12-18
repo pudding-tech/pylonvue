@@ -604,7 +604,7 @@ export default {
             let isDecimalSign = this.isDecimalSign(char);
             const isMinusSign = this.isMinusSign(char);
 
-            if (event.code !== 'Enter') {
+            if (event.code !== 'Enter' && event.code !== 'NumpadEnter') {
                 event.preventDefault();
             }
 

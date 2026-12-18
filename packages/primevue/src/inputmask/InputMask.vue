@@ -151,7 +151,7 @@ export default {
                 this.updateModelValue(event.target.value);
 
                 event.preventDefault();
-            } else if (k === 'Enter') {
+            } else if (k === 'Enter' || k === 'NumpadEnter') {
                 // enter
                 this.$el.blur();
                 this.updateModelValue(event.target.value);
@@ -180,7 +180,7 @@ export default {
             if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey || event.key === 'CapsLock' || event.key === 'Escape' || event.key === 'Tab') {
                 //Ignore
                 return;
-            } else if (k && k !== 'Enter') {
+            } else if (k && k !== 'Enter' && k !== 'NumpadEnter') {
                 if (pos.end - pos.begin !== 0) {
                     this.clearBuffer(pos.begin, pos.end);
                     this.shiftL(pos.begin, pos.end - 1);

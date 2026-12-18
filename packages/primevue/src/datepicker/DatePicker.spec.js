@@ -23,6 +23,26 @@ describe('DatePicker.vue', () => {
         wrapper.unmount();
     });
 
+    it.each([
+        { code: 'Enter', valid: true },
+        { code: 'NumpadEnter', valid: true },
+        { code: 'Enter', valid: false },
+        { code: 'NumpadEnter', valid: false }
+    ])('should validate typed dates consistently with $code (valid: $valid)', async ({ code, valid }) => {
+        await wrapper.setProps({ dateFormat: 'dd-mm-yy', showTime: true, hourFormat: '24' });
+
+        const input = wrapper.find('input');
+
+        await input.trigger('focus');
+        expect(wrapper.vm.overlayVisible).toBe(true);
+
+        input.element.value = valid ? '18-12-2026 14:30' : 'invalid';
+        await input.trigger('keydown', { key: 'Enter', code });
+
+        expect(wrapper.vm.overlayVisible).toBe(!valid);
+        expect(wrapper.emitted('keydown').at(-1)[0].code).toBe(code);
+    });
+
     it('should exist', async () => {
         expect(wrapper.find('.p-datepicker.p-component').exists()).toBe(true);
         expect(wrapper.find('.p-datepicker-input').exists()).toBe(true);
@@ -263,8 +283,7 @@ describe('DatePicker.vue', () => {
 
             expect(value.getHours()).toBe(14);
             expect(value.getMinutes()).toBe(30);
-        }
-        finally {
+        } finally {
             locale.pm = previousPm;
         }
     });
