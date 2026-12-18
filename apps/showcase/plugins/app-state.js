@@ -8,7 +8,7 @@ const $appState = {
             preset: 'Aura',
             primary: 'noir',
             surface: null,
-            darkTheme: false,
+            darkTheme: true,
             codeSandbox: false,
             sourceType: 'options-api',
             newsActive: false,

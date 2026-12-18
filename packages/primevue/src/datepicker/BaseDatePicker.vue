@@ -115,6 +115,10 @@ export default {
             type: Boolean,
             default: false
         },
+        defaultTime: {
+            type: Date,
+            default: null
+        },
         timeOnly: {
             type: Boolean,
             default: false

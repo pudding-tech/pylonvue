@@ -645,6 +645,11 @@ export default {
         showTime() {
             this.updateCurrentMetaData();
         },
+        defaultTime() {
+            if (isEmpty(this.rawValue)) {
+                this.updateCurrentMetaData();
+            }
+        },
         minDate() {
             this.updateCurrentMetaData();
         },
@@ -1870,6 +1875,11 @@ export default {
 
                 if (this.isRangeSelection() && this.rawValue && this.rawValue[this.focusedDateIndex]) {
                     timeDate = this.rawValue[this.focusedDateIndex];
+                }
+
+                if (isEmpty(this.rawValue) && this.defaultTime instanceof Date && !isNaN(this.defaultTime.getTime())) {
+                    timeDate = new Date(timeDate.getTime());
+                    timeDate.setHours(this.defaultTime.getHours(), this.defaultTime.getMinutes(), this.defaultTime.getSeconds(), 0);
                 }
 
                 this.updateCurrentTimeMeta(timeDate);

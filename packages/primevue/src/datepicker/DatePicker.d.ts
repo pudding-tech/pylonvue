@@ -658,6 +658,13 @@ export interface DatePickerProps {
      */
     showTime?: boolean | undefined;
     /**
+     * Initial local time for an empty picker when showTime or timeOnly is enabled.
+     * Only the hours, minutes and seconds are used; the date portion is ignored.
+     * Does not select a date or change an existing model value. Defaults to the current view date's time when omitted.
+     * Time values follow stepHour, stepMinute and stepSecond. Invalid dates are ignored.
+     */
+    defaultTime?: Date | undefined;
+    /**
      * Whether to display timepicker only.
      * @defaultValue false
      */
