@@ -87,7 +87,7 @@ export default {
     },
     data() {
         return {
-            versions: [{ name: `v${pkg.version}`, url: 'https://www.npmjs.com/package/@pudding-tech/pylonvue' }]
+            versions: [{ name: `v${pkg.version}`, url: 'https://www.npmjs.com/package/pylonvue' }]
         };
     },
     scrollListener: null,

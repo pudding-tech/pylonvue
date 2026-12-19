@@ -46,7 +46,7 @@
         "@primevue/forms": "workspace:*",
         "@primevue/nuxt-module": "workspace:*",
         "primeicons": "catalog:",
-        "primevue": "workspace:@pudding-tech/pylonvue@*",
+        "primevue": "workspace:pylonvue@*",
         "chart.js": "catalog:app",
         "quill": "catalog:app",
         "superstruct": "^2.0.2",

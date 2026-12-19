@@ -12,7 +12,7 @@ const core_dependencies = {
     vue: '^3.2.45',
     '@vitejs/plugin-vue': '^4.0.0',
     vite: '^4.0.0',
-    primevue: `npm:@pudding-tech/pylonvue@${pkg.version || 'latest'}`,
+    primevue: `npm:pylonvue@${pkg.version || 'latest'}`,
     '@primeuix/themes': 'latest',
     '@primevue/auto-import-resolver': '^4.5.5',
     '@primevue/forms': '^4.5.5',

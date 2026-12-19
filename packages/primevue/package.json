@@ -1,5 +1,5 @@
 {
-    "name": "@pudding-tech/pylonvue",
+    "name": "pylonvue",
     "version": "1.0.0",
     "author": "PrimeTek Informatics",
     "description": "PylonVue is a Vue component library based on PrimeVue v4, with bug fixes, usability improvements, and additional features.",

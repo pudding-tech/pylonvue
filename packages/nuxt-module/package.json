@@ -71,7 +71,7 @@
         "@nuxt/kit": "^3",
         "@primeuix/styled": "catalog:",
         "@primeuix/utils": "catalog:",
-        "primevue": "workspace:@pudding-tech/pylonvue@*",
+        "primevue": "workspace:pylonvue@*",
         "@primevue/auto-import-resolver": "workspace:*",
         "@primevue/metadata": "workspace:*",
         "@primevue/forms": "workspace:*",

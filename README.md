@@ -1,10 +1,8 @@
 # PylonVue
 
-[![Release version](https://img.shields.io/npm/v/%40pudding-tech%2Fpylonvue?label=release)](https://www.npmjs.com/package/@pudding-tech/pylonvue)
+[![Release version](https://img.shields.io/npm/v/pylonvue?label=release)](https://www.npmjs.com/package/pylonvue)
 
 PylonVue is an enhanced fork of [PrimeVue v4](https://github.com/primefaces/primevue) with bug fixes, usability improvements, and additional features. Based on version 4.5.5.
-
-The fork uses its own version numbering, independent of upstream PrimeVue.
 
 ## v1.1.0
 
