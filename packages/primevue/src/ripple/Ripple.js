@@ -20,15 +20,24 @@ const Ripple = BaseRipple.extend('ripple', {
     unmounted(el) {
         this.remove(el);
     },
-    timeout: undefined,
+    rippleState: undefined,
     methods: {
         bindEvents(el) {
-            el.addEventListener('mousedown', this.onMouseDown.bind(this));
+            el.addEventListener('pointerdown', this.rippleState.pointerDownListener);
         },
         unbindEvents(el) {
-            el.removeEventListener('mousedown', this.onMouseDown.bind(this));
+            if (this.rippleState) {
+                el.removeEventListener('pointerdown', this.rippleState.pointerDownListener);
+            }
         },
         createRipple(el) {
+            // Share listeners and timeout state across directive lifecycle instances
+            this.rippleState ||= {
+                pointerDownListener: this.onPointerDown.bind(this),
+                animationEndListener: this.onAnimationEnd.bind(this),
+                timeout: undefined
+            };
+
             let ink = this.getInk(el);
 
             if (!ink) {
@@ -38,7 +47,7 @@ const Ripple = BaseRipple.extend('ripple', {
                     'data-p-ink': true,
                     'data-p-ink-active': false,
                     class: !this.isUnstyled() && this.cx('root'),
-                    onAnimationEnd: this.onAnimationEnd.bind(this),
+                    onAnimationEnd: this.rippleState.animationEndListener,
                     [this.$attrSelector]: '',
                     'p-bind': this.ptm('root')
                 });
@@ -49,24 +58,36 @@ const Ripple = BaseRipple.extend('ripple', {
             }
         },
         remove(el) {
+            this.unbindEvents(el);
+
+            if (this.rippleState) {
+                clearTimeout(this.rippleState.timeout);
+                this.rippleState.timeout = undefined;
+            }
+
             let ink = this.getInk(el);
 
             if (ink) {
                 this.$host.style['overflow'] = '';
                 this.$host.style['position'] = '';
 
-                this.unbindEvents(el);
-                ink.removeEventListener('animationend', this.onAnimationEnd);
+                ink.removeEventListener('animationend', this.rippleState.animationEndListener);
                 ink.remove();
             }
         },
-        onMouseDown(event) {
+        onPointerDown(event) {
+            if (event.button !== 0 || event.isPrimary === false) {
+                return;
+            }
+
             let target = event.currentTarget;
             let ink = this.getInk(target);
 
             if (!ink || getComputedStyle(ink, null).display === 'none') {
                 return;
             }
+
+            clearTimeout(this.rippleState.timeout);
 
             !this.isUnstyled() && removeClass(ink, 'p-ink-active');
             ink.setAttribute('data-p-ink-active', 'false');
@@ -88,17 +109,15 @@ const Ripple = BaseRipple.extend('ripple', {
             !this.isUnstyled() && addClass(ink, 'p-ink-active');
             ink.setAttribute('data-p-ink-active', 'true');
 
-            this.timeout = setTimeout(() => {
-                if (ink) {
-                    !this.isUnstyled() && removeClass(ink, 'p-ink-active');
-                    ink.setAttribute('data-p-ink-active', 'false');
-                }
+            this.rippleState.timeout = setTimeout(() => {
+                !this.isUnstyled() && removeClass(ink, 'p-ink-active');
+                ink.setAttribute('data-p-ink-active', 'false');
+                this.rippleState.timeout = undefined;
             }, 401);
         },
         onAnimationEnd(event) {
-            if (this.timeout) {
-                clearTimeout(this.timeout);
-            }
+            clearTimeout(this.rippleState.timeout);
+            this.rippleState.timeout = undefined;
 
             !this.isUnstyled() && removeClass(event.currentTarget, 'p-ink-active');
             event.currentTarget.setAttribute('data-p-ink-active', 'false');
