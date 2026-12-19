@@ -37,7 +37,7 @@
     "dependencies": {
         "@docsearch/js": "catalog:app",
         "primeicons": "catalog:",
-        "primevue": "workspace:@motionduck/primevue-v4@*",
+        "primevue": "workspace:@pudding-tech/pylonvue@*",
         "chart.js": "catalog:app",
         "quill": "catalog:app"
     },

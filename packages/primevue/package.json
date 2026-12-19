@@ -1,19 +1,20 @@
 {
-    "name": "@motionduck/primevue-v4",
+    "name": "@pudding-tech/pylonvue",
     "version": "1.0.0",
     "author": "PrimeTek Informatics",
-    "description": "Maintenance fork of PrimeVue v4 with bug fixes, licensed under MIT.",
-    "homepage": "https://github.com/motionduck/primevue",
+    "description": "PylonVue is a Vue component library based on PrimeVue v4, with bug fixes, usability improvements, and additional features.",
+    "homepage": "https://github.com/pudding-tech/pylonvue",
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/motionduck/primevue.git",
+        "url": "git+https://github.com/pudding-tech/pylonvue.git",
         "directory": "packages/primevue"
     },
     "bugs": {
-        "url": "https://github.com/motionduck/primevue/issues"
+        "url": "https://github.com/pudding-tech/pylonvue/issues"
     },
     "keywords": [
+        "pylonvue",
         "primevue",
         "vue",
         "vue.js",

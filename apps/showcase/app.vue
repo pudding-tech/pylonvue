@@ -8,6 +8,11 @@
 import EventBus from '@/app/AppEventBus';
 
 export default {
+    setup() {
+        useHead({
+            titleTemplate: (title) => (title ? title.replace(/\bPrimeVue\b/g, 'PylonVue') : 'PylonVue - Vue UI Component Library')
+        });
+    },
     mounted() {
         EventBus.on('dark-mode-toggle', this.darkModeToggleListener);
     },

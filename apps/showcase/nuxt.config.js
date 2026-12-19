@@ -95,25 +95,23 @@ export default defineNuxtConfig({
         baseURL: baseUrl,
         head: {
             htmlAttrs: { class: 'p-dark' },
-            title: 'PrimeVue - Vue UI Component Library',
+            title: 'PylonVue - Vue UI Component Library',
             meta: [
                 { charset: 'utf-8' },
                 { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-                { name: 'description', content: 'The ultimate collection of design-agnostic, flexible and accessible Vue UI Components.' },
+                { name: 'description', content: 'PylonVue is a Vue component library based on PrimeVue v4, with bug fixes, usability improvements, and additional features.' },
                 { name: 'robots', content: 'index,follow' },
                 { name: 'twitter:card', content: 'summary_large_image' },
-                { name: 'twitter:site', content: '@primevue' },
-                { name: 'twitter:title', content: 'PrimeVue | Vue UI Component Library' },
-                { name: 'twitter:description', content: 'The ultimate collection of design-agnostic, flexible and accessible Vue UI Components.' },
+                { name: 'twitter:title', content: 'PylonVue | Vue UI Component Library' },
+                { name: 'twitter:description', content: 'PylonVue is a Vue component library based on PrimeVue v4, with bug fixes, usability improvements, and additional features.' },
                 { property: 'og:type', content: 'website' },
-                { property: 'og:title', content: 'PrimeVue | Vue UI Component Library' },
-                { property: 'og:url', content: 'https://primevue.org/' },
-                { property: 'og:description', content: 'The ultimate collection of design-agnostic, flexible and accessible Vue UI Components.' },
-                { property: 'og:image', content: 'https://www.primefaces.org/static/social/primevue-preview.jpg' },
+                { property: 'og:title', content: 'PylonVue | Vue UI Component Library' },
+                { property: 'og:url', content: 'https://github.com/pudding-tech/pylonvue' },
+                { property: 'og:description', content: 'PylonVue is a Vue component library based on PrimeVue v4, with bug fixes, usability improvements, and additional features.' },
                 { property: 'og:ttl', content: '604800' }
             ],
             link: [
-                { rel: 'icon', href: baseUrl + 'favicon.ico' },
+                { rel: 'icon', type: 'image/svg+xml', href: baseUrl + 'pylonvue.svg' },
                 { rel: 'stylesheet', href: 'https://rsms.me/inter/inter.css' }
             ],
             script: [

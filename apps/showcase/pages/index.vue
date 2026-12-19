@@ -4,7 +4,6 @@
         <AppDesigner />
         <HeroSection />
         <FeaturesSection />
-        <UsersSection />
         <ThemeSection />
         <BlockSection />
         <TemplateSection />
@@ -20,7 +19,6 @@ import FooterSection from '@/components/landing/FooterSection.vue';
 import HeroSection from '@/components/landing/HeroSection.vue';
 import TemplateSection from '@/components/landing/TemplateSection.vue';
 import ThemeSection from '@/components/landing/ThemeSection.vue';
-import UsersSection from '@/components/landing/UsersSection.vue';
 
 export default {
     setup() {
@@ -58,7 +56,6 @@ export default {
         ThemeSection,
         BlockSection,
         TemplateSection,
-        UsersSection,
         FeaturesSection,
         FooterSection
     }

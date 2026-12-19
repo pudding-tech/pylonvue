@@ -2,17 +2,17 @@
     "name": "showcase",
     "version": "1.0.0",
     "author": "PrimeTek Informatics",
-    "description": "",
-    "homepage": "https://primevue.org/",
+    "description": "Documentation and examples for PylonVue.",
+    "homepage": "https://github.com/pudding-tech/pylonvue",
     "type": "module",
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "https://github.com/primefaces/primevue.git",
-        "directory": "packages/showcase"
+        "url": "git+https://github.com/pudding-tech/pylonvue.git",
+        "directory": "apps/showcase"
     },
     "bugs": {
-        "url": "https://github.com/primefaces/primevue/issues"
+        "url": "https://github.com/pudding-tech/pylonvue/issues"
     },
     "keywords": [
         "primevue",
@@ -46,7 +46,7 @@
         "@primevue/forms": "workspace:*",
         "@primevue/nuxt-module": "workspace:*",
         "primeicons": "catalog:",
-        "primevue": "workspace:@motionduck/primevue-v4@*",
+        "primevue": "workspace:@pudding-tech/pylonvue@*",
         "chart.js": "catalog:app",
         "quill": "catalog:app",
         "superstruct": "^2.0.2",

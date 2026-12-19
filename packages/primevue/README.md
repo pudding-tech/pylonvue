@@ -1,13 +1,13 @@
-# PrimeVue v4 Redux
+# PylonVue
 
-An enhanced fork of [PrimeVue v4](https://github.com/primefaces/primevue) with bug fixes, usability improvements, and additional features. Based on **PrimeVue 4.5.5**. Fork versions are independent of upstream versions. See the [fork changelog](https://github.com/motionduck/primevue#readme) for changes.
+PylonVue is an enhanced fork of [PrimeVue v4](https://github.com/primefaces/primevue) with bug fixes, usability improvements, and additional features. Based on **PrimeVue 4.5.5**. Fork versions are independent of upstream versions. See the [fork changelog](https://github.com/pudding-tech/pylonvue#readme) for changes.
 
 ## Installation
 
 Install with an alias to preserve existing PrimeVue imports:
 
 ```sh
-npm install primevue@npm:@motionduck/primevue-v4@latest
+npm install primevue@npm:@pudding-tech/pylonvue@latest
 ```
 
 ## v1.1.0

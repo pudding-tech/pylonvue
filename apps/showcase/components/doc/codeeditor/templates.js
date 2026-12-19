@@ -1,10 +1,9 @@
 import pkg from '../../../package.json';
 import { services } from './services';
 
-const PrimeVue = {
+const PylonVue = {
     version: '^4.0.0',
-    description:
-        'PrimeVue is an open source UI library for Vue featuring a rich set of 80+ components, a theme designer, various theme alternatives such as Material, Bootstrap, Tailwind, premium templates and professional support. In addition, it integrates with PrimeBlock, which has 500+ ready to use UI blocks to build spectacular applications in no time.'
+    description: 'PylonVue is a Vue component library based on PrimeVue v4, with bug fixes, usability improvements, and additional features.'
 };
 
 const app_dependencies = pkg ? pkg.devDependencies : {};
@@ -13,10 +12,10 @@ const core_dependencies = {
     vue: '^3.2.45',
     '@vitejs/plugin-vue': '^4.0.0',
     vite: '^4.0.0',
-    primevue: pkg.version || PrimeVue.version || 'latest',
+    primevue: `npm:@pudding-tech/pylonvue@${pkg.version || 'latest'}`,
     '@primeuix/themes': 'latest',
-    '@primevue/auto-import-resolver': pkg.version || PrimeVue.version || 'latest',
-    '@primevue/forms': pkg.version || PrimeVue.version || 'latest',
+    '@primevue/auto-import-resolver': '^4.5.5',
+    '@primevue/forms': '^4.5.5',
     primeicons: app_dependencies['primeicons'] || 'latest',
     tailwindcss: app_dependencies['tailwindcss'] || 'latest',
     autoprefixer: app_dependencies['autoprefixer'] || 'latest',
@@ -57,7 +56,7 @@ const getVueApp = (props = {}, sourceType) => {
         'package.json': {
             content: {
                 name: title.toLowerCase().replaceAll(' ', '_'),
-                description: `**${description}** ${PrimeVue.description}`,
+                description: `**${description}** ${PylonVue.description}`,
                 keywords: [],
                 scripts: {
                     dev: 'vite',
@@ -99,10 +98,10 @@ export default defineConfig({
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#000000" />
-        <meta name="description" content="**${description}** ${PrimeVue.description}" />
+        <meta name="description" content="**${description}** ${PylonVue.description}" />
         <!-- Added to show icons in the editor -->
         <link rel="stylesheet" href="https://unpkg.com/primeicons@${dependencies['primeicons'].replace(/[\^|~]/gi, '')}/primeicons.css">
-        <title>PrimeVue App</title>
+        <title>PylonVue App</title>
     </head>
     <body>
         <div id="app"></div>
