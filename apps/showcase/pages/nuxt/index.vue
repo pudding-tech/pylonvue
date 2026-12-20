@@ -1,16 +1,16 @@
 <template>
     <div>
         <Head>
-            <Title>Install PrimeVue with Nuxt</Title>
-            <Meta name="description" content="Setting up PrimeVue in a Nuxt project" />
+            <Title>Install PylonVue with Nuxt</Title>
+            <Meta name="description" content="Set up PylonVue in a Nuxt application" />
         </Head>
         <div class="doc">
             <div class="doc-main">
                 <div class="doc-intro">
                     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
                         <div class="flex-1">
-                            <h1>Install PrimeVue with Nuxt</h1>
-                            <p>Setting up PrimeVue in a Nuxt project.</p>
+                            <h1>Install PylonVue with Nuxt</h1>
+                            <p>Set up PylonVue in a Nuxt application.</p>
                         </div>
                         <DocCopyMarkdown docType="page" class="flex-shrink-0" />
                     </div>
@@ -25,11 +25,12 @@
 <script>
 import DocCopyMarkdown from '@/components/doc/DocCopyMarkdown.vue';
 import AutoImportDoc from '@/doc/nuxt/AutoImportDoc.vue';
+import CreateProjectDoc from '@/doc/nuxt/CreateProjectDoc.vue';
 import DownloadDoc from '@/doc/nuxt/DownloadDoc.vue';
-import ExamplesDoc from '@/doc/nuxt/ExamplesDoc.vue';
 import ModuleDoc from '@/doc/nuxt/ModuleDoc.vue';
 import NextStepsDoc from '@/doc/nuxt/NextStepsDoc.vue';
 import ThemeDoc from '@/doc/nuxt/ThemeDoc.vue';
+import UnstyledModeDoc from '@/doc/nuxt/UnstyledModeDoc.vue';
 import VerifyDoc from '@/doc/nuxt/VerifyDoc.vue';
 import ComponentsDoc from '@/doc/nuxt/configuration/ComponentsDoc.vue';
 import ComposablesDoc from '@/doc/nuxt/configuration/ComposablesDoc.vue';
@@ -44,6 +45,7 @@ export default {
     data() {
         return {
             docs: [
+                { id: 'createproject', label: 'Create a Project', component: CreateProjectDoc },
                 {
                     id: 'download',
                     label: 'Download',
@@ -59,6 +61,7 @@ export default {
                     label: 'Theme',
                     component: ThemeDoc
                 },
+                { id: 'unstyledmode', label: 'Unstyled Mode', component: UnstyledModeDoc },
                 {
                     id: 'verify',
                     label: 'Verify',
@@ -109,11 +112,6 @@ export default {
                             component: ComposablesDoc
                         }
                     ]
-                },
-                {
-                    id: 'examples',
-                    label: 'Examples',
-                    component: ExamplesDoc
                 },
                 {
                     id: 'nextsteps',

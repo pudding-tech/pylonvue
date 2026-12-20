@@ -1,20 +1,19 @@
 <template>
     <DocSectionText v-bind="$attrs">
-        <p>The <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP">nonce</a> value to use on dynamically generated style elements in core.</p>
-
-        <DocSectionCode :code="code1" hideToggleCode importCode hideStackBlitz />
+        <p>If your application uses a Content Security Policy with style nonces, pass the request's nonce through <i>csp.nonce</i>. PylonVue applies it to dynamically generated style elements.</p>
     </DocSectionText>
+    <DocSectionCode :code="code" hideToggleCode hideStackBlitz importCode />
 </template>
 
 <script>
 export default {
     data() {
         return {
-            code1: {
+            code: {
                 basic: `
-app.use(PrimeVue, {
+app.use(PylonVue, {
     csp: {
-        nonce: '...'
+        nonce: nonceFromServer
     }
 });
 `

@@ -1,13 +1,9 @@
 <template>
     <DocSectionText v-bind="$attrs">
-        <p>
-            Input fields come in two styles, default is <i>outlined</i> with borders around the field whereas <i>filled</i> alternative adds a background color to the field. Applying <i>p-variant-filled</i> to an ancestor of an input enables the
-            filled style. If you prefer to use filled inputs in the entire application, use a global container such as the document body or the application element to apply the style class. Note that in case you add it to the application element,
-            components that are teleported to the document body such as Dialog will not be able to display filled inputs as they are not a descendant of the application root element in the DOM tree, to resolve this case set inputVariant to
-            <i>filled</i> at PrimeVue configuration as well.
-        </p>
+        <p>Inputs use the outlined style by default. Set <i>inputVariant</i> to <i>filled</i> to give inputs a filled background throughout the application, including inputs inside teleported overlays such as Dialog.</p>
+        <p>Set the <i>variant</i> prop on an individual input to override this default.</p>
     </DocSectionText>
-    <DocSectionCode :code="code" hideToggleCode importCode hideStackBlitz />
+    <DocSectionCode :code="code" hideToggleCode hideStackBlitz importCode />
 </template>
 
 <script>
@@ -16,11 +12,9 @@ export default {
         return {
             code: {
                 basic: `
-import {createApp} from "vue";
-import PrimeVue from "primevue/config";
-const app = createApp(App);
-
-app.use(PrimeVue, { inputVariant: "filled" });
+app.use(PylonVue, {
+    inputVariant: 'filled'
+});
 `
             }
         };

@@ -1,48 +1,48 @@
 <template>
     <DocSectionText v-bind="$attrs">
-        <p>Second parameter of the use function can be used to initiate the locale during PrimeVue installation.</p>
-
-        <DocSectionCode :code="code1" hideToggleCode importCode hideStackBlitz />
-
-        <p>The locale configuration is reactive so that any changes are instantly reflected in the UI. Suppose you are doing a multi language application and need to change the language dynamically.</p>
-
-        <DocSectionCode :code="code2" hideToggleCode importCode hideStackBlitz />
+        <p>Set <i>locale</i> in the plugin options to override the default component labels and date settings. The example below changes the accept and reject labels; other locale values keep their defaults.</p>
     </DocSectionText>
+    <DocSectionCode :code="code" hideToggleCode hideStackBlitz importCode />
+    <div class="doc-section-description">
+        <p>
+            The locale configuration is reactive. Call <i>usePrimeVue()</i> during component setup, then update the returned configuration in an event handler to change labels at runtime. The composable retains its original API name for
+            compatibility.
+        </p>
+    </div>
+    <DocSectionCode :code="code2" hideToggleCode hideStackBlitz />
 </template>
 
 <script>
 export default {
     data() {
         return {
-            code1: {
+            code: {
                 basic: `
-app.use(PrimeVue, {
+app.use(PylonVue, {
     locale: {
         accept: 'Aceptar',
-        reject: 'Rechazar',
-        //...
+        reject: 'Rechazar'
     }
 });
 `
             },
             code2: {
                 basic: `
-import { defineComponent, onMounted } from "vue";
-import { usePrimeVue } from "primevue/config";
+<script setup>
+import Button from 'primevue/button';
+import { usePrimeVue } from 'primevue/config';
 
-export default defineComponent({
-    setup() {
-        const changeToSpanish = () => {
-            const primevue = usePrimeVue();
-            primevue.config.locale.accept = "Aceptar";
-            primevue.config.locale.reject = "Rechazar";
-        }
+const pylonvue = usePrimeVue();
 
-        onMounted(() => {
-            changeToSpanish();
-        })
-    }
-});
+function changeToSpanish() {
+    pylonvue.config.locale.accept = 'Aceptar';
+    pylonvue.config.locale.reject = 'Rechazar';
+}
+<\/script>
+
+<template>
+    <Button label="Español" @click="changeToSpanish" />
+</template>
 `
             }
         };

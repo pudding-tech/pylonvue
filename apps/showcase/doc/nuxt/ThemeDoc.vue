@@ -1,8 +1,8 @@
 <template>
     <DocSectionText v-bind="$attrs">
-        <p>Configure the module to use a theme like Aura.</p>
-        <DocSectionCode :code="code" importCode hideToggleCode hideStackBlitz />
+        <p>For styled components, configure a preset such as Aura from <i>@primeuix/themes</i>. Replace the previous <i>nuxt.config.ts</i> example with this configuration.</p>
     </DocSectionText>
+    <DocSectionCode :code="code" importCode hideToggleCode hideStackBlitz />
 </template>
 
 <script>
@@ -14,9 +14,7 @@ export default {
 import Aura from '@primeuix/themes/aura';
 
 export default defineNuxtConfig({
-    modules: [
-        '@primevue/nuxt-module'
-    ],
+    modules: ['@primevue/nuxt-module'],
     primevue: {
         options: {
             theme: {
@@ -24,7 +22,7 @@ export default defineNuxtConfig({
             }
         }
     }
-})
+});
 `
             }
         };

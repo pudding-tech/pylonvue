@@ -1,11 +1,15 @@
 <template>
     <DocSectionText v-bind="$attrs">
-        <p>The nuxt-primevue module registers the components automatically with tree-shaking support so you may start using them instantly.</p>
+        <p>The module makes PylonVue components available automatically. Replace <i>app/app.vue</i> with the following example; no component import or separate Nuxt plugin is needed.</p>
     </DocSectionText>
     <div class="card flex justify-center">
-        <Button label="Verify" />
+        <Button label="PylonVue is ready" />
     </div>
     <DocSectionCode :code="code" hideToggleCode hideStackBlitz />
+    <div class="doc-section-description">
+        <p>Start Nuxt and open the URL it prints.</p>
+    </div>
+    <DocSectionCode :code="runCode" hideToggleCode hideStackBlitz />
 </template>
 
 <script>
@@ -14,7 +18,14 @@ export default {
         return {
             code: {
                 basic: `
-<Button label="Verify" />
+<template>
+    <Button label="PylonVue is ready" />
+</template>
+`
+            },
+            runCode: {
+                basic: `
+npm run dev
 `
             }
         };

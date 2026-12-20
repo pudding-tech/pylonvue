@@ -1,8 +1,9 @@
 <template>
     <DocSectionText v-bind="$attrs">
-        <p>PrimeVue plugin is required to be installed as an application plugin to set up the default <NuxtLink to="/configuration">configuration</NuxtLink>. The plugin is lightweight, and only utilized for configuration purposes.</p>
+        <p>Create <i>resources/js/pylonvue.js</i> to register the plugin, the Aura theme and a <NuxtLink to="/button">Button</NuxtLink> component. The import paths remain <i>primevue/...</i> because of the package alias.</p>
+        <p>Call this helper once on your Vue app before mounting it, using either the plain Vue or Inertia setup below. Other components can be registered here or imported locally in Vue single-file components.</p>
     </DocSectionText>
-    <DocSectionCode :code="code" hideToggleCode importCode hideStackBlitz />
+    <DocSectionCode :code="code" hideToggleCode hideStackBlitz importCode />
 </template>
 
 <script>
@@ -11,11 +12,18 @@ export default {
         return {
             code: {
                 basic: `
-import { createApp } from 'vue';
-import PrimeVue from 'primevue/config';
+import PylonVue from 'primevue/config';
+import Aura from '@primeuix/themes/aura';
+import Button from 'primevue/button';
 
-const app = createApp(App);
-app.use(PrimeVue);
+export function configurePylonVue(app) {
+    app.use(PylonVue, {
+        theme: {
+            preset: Aura
+        }
+    });
+    app.component('Button', Button);
+}
 `
             }
         };

@@ -1,24 +1,20 @@
 <template>
     <DocSectionText v-bind="$attrs">
-        <p>In <i>nuxt.config</i> file, add the <i>@primevue/nuxt-module</i> to the modules section and define <i>primevue</i> object for the configuration of the module.</p>
-        <DocSectionCode :code="code1" importCode hideToggleCode hideStackBlitz />
+        <p>Add <i>@primevue/nuxt-module</i> to the modules array in <i>nuxt.config.ts</i>. The module installs the PylonVue plugin and integrates its components, directives, and server-rendered styles with Nuxt.</p>
+        <p>Continue with Theme for styled components, or use the alternative Unstyled Mode configuration if you are supplying all component styles yourself.</p>
     </DocSectionText>
+    <DocSectionCode :code="code" importCode hideToggleCode hideStackBlitz />
 </template>
 
 <script>
 export default {
     data() {
         return {
-            code1: {
+            code: {
                 basic: `
 export default defineNuxtConfig({
-    modules: [
-        '@primevue/nuxt-module'
-    ],
-    primevue: {
-        /* Configuration */
-    }
-})
+    modules: ['@primevue/nuxt-module']
+});
 `
             }
         };

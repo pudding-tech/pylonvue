@@ -12,6 +12,19 @@
 
             <ul class="topbar-items">
                 <li>
+                    <div class="topbar-search-desktop">
+                        <AppComponentSearch inputId="header-component-search" compact />
+                    </div>
+                    <div class="topbar-search-mobile">
+                        <button type="button" class="topbar-item" aria-label="Search components" aria-haspopup="dialog" :aria-expanded="searchVisible" @click="searchVisible = true">
+                            <i class="pi pi-search" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <Dialog v-model:visible="searchVisible" header="Search components" modal dismissableMask :draggable="false" :style="{ width: '32rem', maxWidth: 'calc(100vw - 2rem)' }">
+                        <AppComponentSearch v-if="searchVisible" inputId="header-component-search-mobile" autofocus appendTo="body" @navigate="searchVisible = false" />
+                    </Dialog>
+                </li>
+                <li>
                     <a href="https://github.com/pudding-tech/pylonvue" target="_blank" rel="noopener noreferrer" class="topbar-item">
                         <i class="pi pi-github"></i>
                     </a>
@@ -75,8 +88,10 @@
 <script>
 import EventBus from '@/app/AppEventBus';
 import pkg from '@/package.json';
+import AppComponentSearch from './AppComponentSearch.vue';
 
 export default {
+    components: { AppComponentSearch },
     emits: ['menubutton-click'],
     outsideClickListener: null,
     props: {
@@ -87,6 +102,7 @@ export default {
     },
     data() {
         return {
+            searchVisible: false,
             versions: [{ name: `v${pkg.version}`, url: 'https://www.npmjs.com/package/pylonvue' }]
         };
     },
@@ -154,3 +170,23 @@ export default {
     }
 };
 </script>
+
+<style scoped>
+.topbar-search-desktop {
+    width: 16rem;
+}
+
+.topbar-search-mobile {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .topbar-search-desktop {
+        display: none;
+    }
+
+    .topbar-search-mobile {
+        display: block;
+    }
+}
+</style>

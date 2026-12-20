@@ -1,12 +1,11 @@
 <template>
     <DocSectionText v-bind="$attrs">
         <p>
-            Unstyled mode instructs the components not to add any built-in style classes so that they can be styled using custom css or libraries like Tailwind and Bootstrap. Visit
-            <NuxtLink to="/theming/unstyled">Unstyled mode</NuxtLink> documentation for more information.
+            Enable <i>unstyled</i> to provide your own component styles, for example with Tailwind CSS or Bootstrap. Use this as an alternative to the theme preset configuration. See <NuxtLink to="/theming/unstyled">unstyled mode</NuxtLink> for more
+            information.
         </p>
-
-        <DocSectionCode :code="code" hideToggleCode importCode hideStackBlitz />
     </DocSectionText>
+    <DocSectionCode :code="code" hideToggleCode hideStackBlitz importCode />
 </template>
 
 <script>
@@ -15,11 +14,9 @@ export default {
         return {
             code: {
                 basic: `
-import { createApp } from "vue";
-import PrimeVue from "primevue/config";
-const app = createApp(App);
-
-app.use(PrimeVue, { unstyled: true });
+app.use(PylonVue, {
+    unstyled: true
+});
 `
             }
         };

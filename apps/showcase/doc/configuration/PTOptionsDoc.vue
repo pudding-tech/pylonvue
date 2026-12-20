@@ -1,11 +1,11 @@
 <template>
     <DocSectionText v-bind="$attrs">
         <p>
-            Used to configure the <i>ptOptions</i> properties of components and the <i>usePassThrough</i> method. The <i>mergeSections</i> defines whether the sections from the main configuration gets added and the <i>mergeProps</i> controls whether
-            to override or merge the defined props. Defaults are <i>true</i> for <i>mergeSections</i> and <i>false</i> for <i>mergeProps</i>.
+            Use <i>ptOptions</i> to control how Pass Through sections and properties are combined. <i>mergeSections</i> includes sections from the shared configuration; <i>mergeProps</i> merges properties instead of replacing them. Their defaults are
+            <i>true</i> and <i>false</i>, respectively.
         </p>
     </DocSectionText>
-    <DocSectionCode :code="code" hideToggleCode importCode hideStackBlitz />
+    <DocSectionCode :code="code" hideToggleCode hideStackBlitz importCode />
 </template>
 
 <script>
@@ -14,11 +14,7 @@ export default {
         return {
             code: {
                 basic: `
-import { createApp } from "vue";
-import PrimeVue from "primevue/config";
-const app = createApp(App);
-
-app.use(PrimeVue, {
+app.use(PylonVue, {
     ptOptions: {
         mergeSections: true,
         mergeProps: false

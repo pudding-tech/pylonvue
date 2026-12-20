@@ -1,29 +1,25 @@
 <template>
     <DocSectionText v-bind="$attrs">
-        <p>
-            In unstyled mode, the components do not include any CSS so you'd need to style the components on your end, this is especially useful when building your own UI library on top of PrimeVue. Visit the
-            <NuxtLink to="/theming/unstyled">Unstyled mode</NuxtLink> documentation for more information and examples.
-        </p>
-        <DocSectionCode :code="code1" hideToggleCode importCode hideStackBlitz />
+        <p>As an alternative to the themed setup above, enable unstyled mode when providing all component styles yourself. Use the following <i>nuxt.config.ts</i> configuration instead of the Theme example.</p>
+        <p>See <NuxtLink to="/theming/unstyled">Unstyled mode</NuxtLink> for more information.</p>
     </DocSectionText>
+    <DocSectionCode :code="code" importCode hideToggleCode hideStackBlitz />
 </template>
 
 <script>
 export default {
     data() {
         return {
-            code1: {
+            code: {
                 basic: `
 export default defineNuxtConfig({
-    modules: [
-        '@primevue/nuxt-module'
-    ],
+    modules: ['@primevue/nuxt-module'],
     primevue: {
         options: {
             unstyled: true
         }
     }
-})
+});
 `
             }
         };

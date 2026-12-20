@@ -1,6 +1,6 @@
 <template>
     <DocSectionText v-bind="$attrs">
-        <p>Create an app container element and setup the application using <i>createApp</i>.</p>
+        <p>Add an application container and create a Vue app after loading the scripts above. Register the plugin and components before calling <i>app.mount('#app')</i>, as shown in the complete example below.</p>
     </DocSectionText>
     <DocSectionCode :code="code" hideToggleCode hideStackBlitz />
 </template>
@@ -11,24 +11,11 @@ export default {
         return {
             code: {
                 basic: `
-<body>
-    <script src="https://unpkg.com/vue@3/dist/vue.global.js"><\/script>
+<div id="app"></div>
 
-    <div id="app">
-    </div>
-
-    <script>
-        const { createApp, ref } = Vue;
-
-        const app = createApp({
-            setup() {
-
-            }
-        });
-
-        app.mount('#app');
-    <\/script>
-</body>
+<script>
+    const app = Vue.createApp({});
+<\/script>
 `
             }
         };

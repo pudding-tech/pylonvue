@@ -1,20 +1,103 @@
 # Auto Import
 
-On-demand PrimeVue components with auto imports and tree-shaking.
-
-## Example
-
-A complete example using PrimeVue with auto imports is available at the playground .
+On-demand PylonVue components with auto imports and tree-shaking.
 
 ## Overview
 
-PrimeVue components need to be imported and configured individually. In the next section, we'll cleanup the code using auto imports.
+PylonVue components can be imported and registered individually, as in this `src/main.js` example. Auto imports generate those component imports from your templates instead.
 
-```vue
-import { createApp } from "vue"; import PrimeVue from "primevue/config"; import InputText from 'primevue/inputtext'; import Button from 'primevue/button'; import App from './App.vue' const app = createApp(App); app.use(PrimeVue);
-app.component('InputText', InputText); app.component('Button', Button);
+This guide builds on the [Vite setup](/vite): install `primevue@npm:pylonvue@latest` and `@primeuix/themes@2` first. Keep the package alias so generated `primevue/...` imports resolve to PylonVue. For Nuxt, use the [module's built-in auto imports](/nuxt#autoimport).
+
+```js
+import { createApp } from 'vue';
+import PylonVue from 'primevue/config';
+import Aura from '@primeuix/themes/aura';
+import InputText from 'primevue/inputtext';
+import Button from 'primevue/button';
+import App from './App.vue';
+
+const app = createApp(App);
+
+app.use(PylonVue, {
+    theme: {
+        preset: Aura
+    }
+});
+
+app.component('InputText', InputText);
+app.component('Button', Button);
+app.mount('#app');
 ```
 
 ## Unplugin
 
-The unplugin-vue-components library can automatically import and register PrimeVue components with the help of @primevue/auto-import-resolver . Begin with installing the packages as dev dependencies. Next step would be adding the PrimeVueResolver at vite.config using the Components plugin. That's it, now the initialization code can be refactored as the following. For configuration like namespacing, visit the official documentation .
+The [unplugin-vue-components](https://github.com/unplugin/unplugin-vue-components) build plugin can import PylonVue components and directives using `@primevue/auto-import-resolver`.
+
+The resolver is a separate package maintained by PrimeVue. Use version `4.5.5`, which generates the import paths used by PylonVue 1.0.0. Its package name and `PrimeVueResolver` export remain unchanged.
+
+```sh
+# Using npm
+npm install --save-dev unplugin-vue-components @primevue/auto-import-resolver@4.5.5
+
+# Using yarn
+yarn add --dev unplugin-vue-components @primevue/auto-import-resolver@4.5.5
+
+# Using pnpm
+pnpm add -D unplugin-vue-components @primevue/auto-import-resolver@4.5.5
+```
+
+Add the plugin and resolver to your existing `vite.config.js` or `vite.config.ts`, keeping any other plugins and options. `directives: true` also enables automatic directive imports, such as Tooltip.
+
+```js
+import { defineConfig } from 'vite';
+import vue from '@vitejs/plugin-vue';
+import Components from 'unplugin-vue-components/vite';
+import { PrimeVueResolver } from '@primevue/auto-import-resolver';
+
+export default defineConfig({
+    plugins: [
+        vue(),
+        Components({
+            resolvers: [PrimeVueResolver()],
+            directives: true,
+            dts: 'src/components.d.ts'
+        })
+    ]
+});
+```
+
+Keep the PylonVue plugin and theme configuration in `src/main.js`. Component imports and global registrations are no longer needed for components used in templates.
+
+```js
+import { createApp } from 'vue';
+import PylonVue from 'primevue/config';
+import Aura from '@primeuix/themes/aura';
+import App from './App.vue';
+
+const app = createApp(App);
+
+app.use(PylonVue, {
+    theme: {
+        preset: Aura
+    }
+});
+
+app.mount('#app');
+```
+
+For example, use the following `src/App.vue` without importing InputText, Button, or Tooltip. Vue APIs such as `ref` still need their normal imports. Run `npm run dev` and enter a name, then use Clear to empty it.
+
+```vue
+<script setup>
+import { ref } from 'vue';
+
+const name = ref('');
+</script>
+
+<template>
+    <InputText v-model="name" placeholder="Your name" />
+    <Button v-tooltip="'Clear the input'" label="Clear" @click="name = ''" />
+</template>
+```
+
+The build plugin generates `src/components.d.ts` for editor and TypeScript support. Include that file in your TypeScript configuration if your existing include patterns do not already cover it. See the [plugin documentation](https://github.com/unplugin/unplugin-vue-components#configuration) for options such as component directories and namespaces.

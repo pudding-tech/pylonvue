@@ -1,63 +1,114 @@
-# Install PrimeVue with Vite
+# Install PylonVue with Vite
 
-Setting up PrimeVue in a Vite project.
+Set up PylonVue in a Vue 3 application with Vite.
+
+## Create a Project
+
+Use Node.js 22 (22.18 or later), Node.js 24 (24.11 or later), or Node.js 26 and later. Skip this step if you already have a Vue 3 project using Vite.
+
+```sh
+npm create vite@latest my-app -- --template vue
+cd my-app
+npm install
+```
+
+Use --template vue-ts for TypeScript, and src/main.ts instead of src/main.js.
 
 ## Download
 
-PrimeVue is available for download on npm registry .
+Install [PylonVue](https://www.npmjs.com/package/pylonvue) using the primevue alias to preserve primevue/... imports. The theme package uses compatible version 2 presets.
 
-```vue
-# Using npm npm install primevue @primeuix/themes # Using yarn yarn add primevue @primeuix/themes # Using pnpm pnpm add primevue @primeuix/themes
-```
+```sh
+# Using npm
+npm install primevue@npm:pylonvue@latest @primeuix/themes@2
 
-## Examples
+# Using yarn
+yarn add primevue@npm:pylonvue@latest @primeuix/themes@2
 
-We've created various samples for the popular options in the Vue ecosystem. Visit the primevue-examples repository for more samples including vite-quickstart and vite-ts-quickstart .
-
-## Next Steps
-
-Welcome to the Prime UI Ecosystem! Once you have PrimeVue up and running, we recommend exploring the following resources to gain a deeper understanding of the library. Global configuration Auto imports with tree-shaking Customization of styles Pass through attributes Getting support
-
-## Plugin
-
-PrimeVue plugin is required to be installed as an application plugin to set up the default configuration . The plugin is lightweight, and only utilized for configuration purposes.
-
-```vue
-import { createApp } from 'vue'; import PrimeVue from 'primevue/config'; const app = createApp(App); app.use(PrimeVue);
+# Using pnpm
+pnpm add primevue@npm:pylonvue@latest @primeuix/themes@2
 ```
 
 ## Plugin
 
-Configure PrimeVue to use a theme like Aura.
+Register the plugin in src/main.js before mounting the app. This minimal configuration uses unstyled mode.
 
-```vue
-import { createApp } from 'vue'; import PrimeVue from 'primevue/config'; import Aura from '@primeuix/themes/aura'; const app = createApp(App); app.use(PrimeVue, { theme: { preset: Aura } });
+```js
+import { createApp } from 'vue';
+import PylonVue from 'primevue/config';
+import App from './App.vue';
+import './style.css';
+
+const app = createApp(App);
+
+app.use(PylonVue, {
+    unstyled: true
+});
+app.mount('#app');
+```
+
+## Theme
+
+For styled components, replace src/main.js with the Aura configuration below. Register the plugin only once.
+
+```js
+import { createApp } from 'vue';
+import PylonVue from 'primevue/config';
+import Aura from '@primeuix/themes/aura';
+import App from './App.vue';
+import './style.css';
+
+const app = createApp(App);
+
+app.use(PylonVue, {
+    theme: {
+        preset: Aura
+    }
+});
+app.mount('#app');
 ```
 
 ## Verify
 
-Verify your setup by adding a component such as Button . Each component can be imported and registered individually so that you only include what you use for bundle optimization. Import path is available in the documentation of the corresponding component.
+Register Button globally before app.mount(). The complete src/main.js is:
 
-```vue
-import Button from "primevue/button" const app = createApp(App); app.component('Button', Button);
+```js
+import { createApp } from 'vue';
+import PylonVue from 'primevue/config';
+import Aura from '@primeuix/themes/aura';
+import Button from 'primevue/button';
+import App from './App.vue';
+import './style.css';
+
+const app = createApp(App);
+
+app.use(PylonVue, {
+    theme: {
+        preset: Aura
+    }
+});
+app.component('Button', Button);
+app.mount('#app');
 ```
 
-<details>
-<summary>Composition API Example</summary>
+Replace src/App.vue with:
 
 ```vue
 <template>
-    <div class="card flex justify-center">
-        <Button label="Verify" />
-    </div>
+    <Button label="PylonVue is ready" />
 </template>
-
-<script setup>
-<\/script>
 ```
 
-</details>
+Start Vite and open the URL it prints:
 
-## Video
+```sh
+npm run dev
+```
 
-Watch the short video tutorial from Çağatay Çivici to setup PrimeVue in styled mode with Create-Vue .
+## Next Steps
+
+- [Components](/components)
+- [Global configuration](/configuration)
+- [Auto imports](/autoimport)
+- [Styled mode](/theming/styled)
+- [Pass through attributes](/passthrough)

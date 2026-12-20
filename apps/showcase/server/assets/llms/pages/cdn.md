@@ -1,66 +1,88 @@
-# Install PrimeVue with CDN
+# Install PylonVue with CDN
 
-Setting up PrimeVue in a project using CDN.
+Setting up PylonVue in a project using CDN.
 
-## CreateApp
+## Scripts
 
-Create an app container element and setup the application using createApp .
+Use PylonVue directly in an HTML page with Vue 3 and a theme preset. No package manager or build step is needed. Load these scripts in this order, before your application code.
 
-```vue
-<body>
-    <script src="https://unpkg.com/vue@3/dist/vue.global.js"><\/script>
+This guide uses [UNPKG](https://unpkg.com/) with exact versions for reproducible results. The published PylonVue bundle retains the filename `umd/primevue.min.js` and the global name `PrimeVue`; these are compatibility names, not a separate installation of PrimeVue.
 
-    <div id="app">
-    </div>
+```html
+<script src="https://unpkg.com/vue@3.5.48/dist/vue.global.prod.js"></script>
+<script src="https://unpkg.com/pylonvue@1.0.0/umd/primevue.min.js"></script>
+<script src="https://unpkg.com/@primeuix/themes@2.0.3/umd/aura.js"></script>
+```
 
-    <script>
-        const { createApp, ref } = Vue;
+## Create an App
 
-        const app = createApp({
-            setup() {
+Add an application container and create a Vue app after loading the scripts above. Register the plugin and components before calling `app.mount('#app')`, as shown in the complete example below.
 
-            }
-        });
+```html
+<div id="app"></div>
 
-        app.mount('#app');
-    <\/script>
-</body>
+<script>
+    const app = Vue.createApp({});
+</script>
+```
+
+## Plugin
+
+Install the PylonVue [configuration plugin](/configuration) on the app before mounting it. The CDN bundle exposes it as `PrimeVue.Config`.
+
+This minimal configuration uses unstyled mode. Replace it with the themed configuration in the next section for styled components; install the plugin only once.
+
+```js
+app.use(PrimeVue.Config, {
+    unstyled: true
+});
+```
+
+## Theming
+
+For styled components, load one version 2 theme preset after PylonVue, then pass it to the plugin. The scripts above load Aura, available as `PrimeUIX.Themes.Aura`.
+
+To use Lara, Nora or Material instead, replace `aura.js` in the theme script URL with `lara.js`, `nora.js` or `material.js`, and use the matching `PrimeUIX.Themes.Lara`, `PrimeUIX.Themes.Nora` or `PrimeUIX.Themes.Material` preset. Only one preset is needed.
+
+```js
+app.use(PrimeVue.Config, {
+    theme: {
+        preset: PrimeUIX.Themes.Aura
+    }
+});
 ```
 
 ## Example
 
-A complete example using a PrimeVue DatePicker. You can also view this sample live at Stackblitz .
+Save this complete example as `index.html` and open it in a browser with an internet connection. It uses the published PylonVue 1.0.0 bundle with Vue 3.5.48 and the Aura 2.0.3 theme.
 
-```vue
+Register components from the `PrimeVue` global before mounting. The `p-` prefix and explicit closing tags work in browser-parsed HTML templates. This CDN build includes the full component library; use the [Vite setup](/vite) to bundle only the components you import.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <title>PrimeVue + CDN</title>
         <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>PylonVue with CDN</title>
     </head>
     <body>
-        <script src="https://unpkg.com/vue@3/dist/vue.global.js"><\/script>
-        <script src="https://unpkg.com/primevue/umd/primevue.min.js"><\/script>
-        <script src="https://unpkg.com/@primeuix/themes/umd/aura.js"><\/script>
+        <script src="https://unpkg.com/vue@3.5.48/dist/vue.global.prod.js"></script>
+        <script src="https://unpkg.com/pylonvue@1.0.0/umd/primevue.min.js"></script>
+        <script src="https://unpkg.com/@primeuix/themes@2.0.3/umd/aura.js"></script>
 
         <div id="app">
-            <p-datepicker v-model="date"></p-datepicker>
-            <br /><br />
-            {{ date }}
+            <p-datepicker v-model="date" date-format="dd-mm-yy" show-time hour-format="24"></p-datepicker>
+            <p-button label="Clear date" @click="date = null"></p-button>
+            <p>{{ date }}</p>
         </div>
 
         <script>
-            const { createApp, ref } = Vue;
-
-            const app = createApp({
+            const app = Vue.createApp({
                 setup() {
-                const date = ref();
-
-                return {
-                    date
-                };
-                },
+                    const date = Vue.ref(null);
+                    return { date };
+                }
             });
 
             app.use(PrimeVue.Config, {
@@ -68,40 +90,10 @@ A complete example using a PrimeVue DatePicker. You can also view this sample li
                     preset: PrimeUIX.Themes.Aura
                 }
             });
-
             app.component('p-datepicker', PrimeVue.DatePicker);
-
+            app.component('p-button', PrimeVue.Button);
             app.mount('#app');
-        <\/script>
+        </script>
     </body>
 </html>
-```
-
-## Plugin
-
-PrimeVue plugin is required to be installed as an application plugin to set up the default configuration .
-
-```vue
-app.use(PrimeVue.Config);
-```
-
-## Script
-
-You can use PrimeVue and Vue.js from a CDN with a script tag. This approach does not involve any build step, and is suitable for enhancing static HTML. This guide uses unpkg however other providers such as jsdeliver and cdnjs can also be used.
-
-```vue
-https://unpkg.com/vue@3/dist/vue.global.js https://unpkg.com/primevue/umd/primevue.min.js https://unpkg.com/@primeuix/themes/umd/aura.js // see theming for alternatives
-```
-
-## Theming
-
-Include the theme preset via a script element after adding PrimeVue, valid options are Aura, Lara, Nora and Material.
-
-```vue
-<!-- <script src="https://unpkg.com/@primeuix/themes/umd/{preset}.js"><\/script> -->
-
-<script src="https://unpkg.com/@primeuix/themes/umd/aura.js"><\/script>
-<script src="https://unpkg.com/@primeuix/themes/umd/lara.js"><\/script>
-<script src="https://unpkg.com/@primeuix/themes/umd/nora.js"><\/script>
-<script src="https://unpkg.com/@primeuix/themes/umd/material.js"><\/script>
 ```

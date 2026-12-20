@@ -1,6 +1,6 @@
 <template>
     <DocSectionText v-bind="$attrs">
-        <p>Configuration is managed by the Locale API imported from <i>primevue/config</i>.</p>
+        <p>The table below lists component locale keys and their default English values. Configure them with the <i>locale</i> option or update them through <i>usePrimeVue()</i> from <i>primevue/config</i>.</p>
 
         <h3>Locale Options</h3>
         <div class="doc-tablewrapper">

@@ -1,8 +1,16 @@
 <template>
     <DocSectionText v-bind="$attrs">
-        <p>Configuration is managed by the <i>PrimeVue</i> instance imported from <i>primevue/config</i>.</p>
+        <p>Import the PylonVue plugin from <i>primevue/config</i> and register it before mounting your Vue app. The example below uses the Aura theme.</p>
+        <p>
+            Install PylonVue using the <i>primevue@npm:pylonvue@latest</i> package alias and <i>@primeuix/themes@2</i>, as described in the <NuxtLink to="/vite">Vite installation guide</NuxtLink>. The <i>primevue/...</i> import paths remain unchanged
+            for compatibility.
+        </p>
+        <p>
+            Each section below shows individual configuration options. Merge the options you need into the same plugin registration; call <i>app.use(PylonVue, options)</i> only once. In Nuxt, put these options under <i>primevue.options</i> instead,
+            as shown in the <NuxtLink to="/nuxt">Nuxt guide</NuxtLink>.
+        </p>
     </DocSectionText>
-    <DocSectionCode :code="code" hideToggleCode importCode hideStackBlitz />
+    <DocSectionCode :code="code" hideToggleCode hideStackBlitz importCode />
 </template>
 
 <script>
@@ -11,10 +19,20 @@ export default {
         return {
             code: {
                 basic: `
-import PrimeVue from 'primevue/config';
+import { createApp } from 'vue';
+import PylonVue from 'primevue/config';
+import Aura from '@primeuix/themes/aura';
+import App from './App.vue';
+
 const app = createApp(App);
 
-app.use(PrimeVue, { /* options */ });
+app.use(PylonVue, {
+    theme: {
+        preset: Aura
+    }
+});
+
+app.mount('#app');
 `
             }
         };

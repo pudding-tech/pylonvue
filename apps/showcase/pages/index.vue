@@ -5,19 +5,15 @@
         <HeroSection />
         <FeaturesSection />
         <ThemeSection />
-        <BlockSection />
-        <TemplateSection />
         <FooterSection />
         <Toast />
     </div>
 </template>
 
 <script>
-import BlockSection from '@/components/landing/BlockSection.vue';
 import FeaturesSection from '@/components/landing/FeaturesSection.vue';
 import FooterSection from '@/components/landing/FooterSection.vue';
 import HeroSection from '@/components/landing/HeroSection.vue';
-import TemplateSection from '@/components/landing/TemplateSection.vue';
 import ThemeSection from '@/components/landing/ThemeSection.vue';
 
 export default {
@@ -54,8 +50,6 @@ export default {
     components: {
         HeroSection,
         ThemeSection,
-        BlockSection,
-        TemplateSection,
         FeaturesSection,
         FooterSection
     }

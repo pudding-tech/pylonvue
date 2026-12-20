@@ -1,9 +1,8 @@
 <template>
     <DocSectionText v-bind="$attrs">
-        <p>Style mode offers theming based on a design token based architecture. See the <NuxtLink to="/theming/styled">styled mode</NuxtLink> documentation for details such as building your own theme.</p>
-
-        <DocSectionCode :code="code" hideToggleCode importCode hideStackBlitz />
+        <p>Styled mode uses design tokens and theme presets from <i>@primeuix/themes@2</i>. Configure the preset and its options in the plugin registration. See <NuxtLink to="/theming/styled">styled mode</NuxtLink> for details.</p>
     </DocSectionText>
+    <DocSectionCode :code="code" hideToggleCode hideStackBlitz importCode />
 </template>
 
 <script>
@@ -12,12 +11,7 @@ export default {
         return {
             code: {
                 basic: `
-import PrimeVue from 'primevue/config';
-import Aura from '@primeuix/themes/aura';
-
-const app = createApp(App);
-
-app.use(PrimeVue, {
+app.use(PylonVue, {
     theme: {
         preset: Aura,
         options: {
@@ -26,7 +20,7 @@ app.use(PrimeVue, {
             cssLayer: false
         }
     }
- });
+});
 `
             }
         };

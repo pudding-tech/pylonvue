@@ -1,9 +1,9 @@
 <template>
     <DocSectionText v-bind="$attrs">
+        <p>Use PylonVue directly in an HTML page with Vue 3 and a theme preset. No package manager or build step is needed. Load these scripts in this order, before your application code.</p>
         <p>
-            You can use PrimeVue and Vue.js from a CDN with a script tag. This approach does not involve any build step, and is suitable for enhancing static HTML. This guide uses
-            <a href="https://www.unpkg.com/" rel="noopener noreferrer">unpkg</a> however other providers such as <a href="https://www.jsdelivr.com" target="_blank" rel="noopener noreferrer">jsdeliver</a> and
-            <a href="https://cdnjs.com" target="_blank" rel="noopener noreferrer">cdnjs</a> can also be used.
+            This guide uses <a href="https://unpkg.com/" target="_blank" rel="noopener noreferrer">UNPKG</a> with exact versions for reproducible results. The published PylonVue bundle retains the filename <i>umd/primevue.min.js</i> and the global
+            name <i>PrimeVue</i>; these are compatibility names, not a separate installation of PrimeVue.
         </p>
     </DocSectionText>
     <DocSectionCode :code="code" hideToggleCode hideStackBlitz />
@@ -15,9 +15,9 @@ export default {
         return {
             code: {
                 basic: `
-https://unpkg.com/vue@3/dist/vue.global.js
-https://unpkg.com/primevue/umd/primevue.min.js
-https://unpkg.com/@primeuix/themes/umd/aura.js  // see theming for alternatives
+<script src="https://unpkg.com/vue@3.5.48/dist/vue.global.prod.js"><\/script>
+<script src="https://unpkg.com/pylonvue@1.0.0/umd/primevue.min.js"><\/script>
+<script src="https://unpkg.com/@primeuix/themes@2.0.3/umd/aura.js"><\/script>
 `
             }
         };

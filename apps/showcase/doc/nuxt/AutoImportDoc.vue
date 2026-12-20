@@ -1,11 +1,8 @@
 <template>
     <DocSectionText v-bind="$attrs">
-        <p>
-            The <NuxtLink to="/autoimport">auto import</NuxtLink> feature registers components automatically with tree shaking support. Defaults to <i>true</i>, when disabled use include/exclude options of <i>components</i> and <i>directives</i> for
-            manual registration.
-        </p>
+        <p>The module enables automatic component and directive imports by default. Set <i>autoImport</i> to <i>false</i> for explicit registration, using the <i>components</i> and <i>directives</i> include/exclude options below.</p>
         <DocSectionCode :code="code1" hideToggleCode importCode hideStackBlitz />
-        <p>Use the <i>prefix</i> in <i>components</i> and <i>directives</i> to add a prefix for registration.</p>
+        <p>Use the <i>prefix</i> option to customize component and directive names.</p>
         <DocSectionCode :code="code2" hideToggleCode importCode hideStackBlitz />
     </DocSectionText>
 </template>
@@ -17,19 +14,21 @@ export default {
             code1: {
                 basic: `
 primevue: {
-    autoImport: true|false
+    autoImport: true
 }
 `
             },
             code2: {
                 basic: `
 primevue: {
-    autoImport: true|false,
+    autoImport: false,
     components: {
-        prefix: 'org'
+        prefix: 'Pylon',
+        include: ['Button']
     },
     directives: {
-        prefix: 'org'
+        prefix: 'p',
+        include: ['Ripple', 'Tooltip']
     }
 }
 `

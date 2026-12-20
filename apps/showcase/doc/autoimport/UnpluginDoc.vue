@@ -1,58 +1,97 @@
 <template>
     <DocSectionText v-bind="$attrs">
         <p>
-            The <a href="https://github.com/unplugin/unplugin-vue-components" target="_blank" rel="noopener noreferrer">unplugin-vue-components</a> library can automatically import and register PrimeVue components with the help of
-            <i>@primevue/auto-import-resolver</i>. Begin with installing the packages as dev dependencies.
+            The <a href="https://github.com/unplugin/unplugin-vue-components" target="_blank" rel="noopener noreferrer">unplugin-vue-components</a> build plugin can import PylonVue components and directives using
+            <i>@primevue/auto-import-resolver</i>.
         </p>
-        <DocSectionCode :code="code1" hideToggleCode importCode hideStackBlitz />
-        <p>Next step would be adding the <i>PrimeVueResolver</i> at vite.config using the <i>Components</i> plugin.</p>
-        <DocSectionCode :code="code2" hideToggleCode importCode hideStackBlitz />
-        <p>
-            That's it, now the initialization code can be refactored as the following. For configuration like namespacing, visit the
-            <a href="https://github.com/unplugin/unplugin-vue-components?tab=readme-ov-file#configuration" target="_blank" rel="noopener noreferrer">official documentation</a>.
-        </p>
-        <DocSectionCode :code="code3" hideToggleCode importCode hideStackBlitz />
+        <p>The resolver is a separate package maintained by PrimeVue. Use version <i>4.5.5</i>, which generates the import paths used by PylonVue 1.0.0. Its package name and <i>PrimeVueResolver</i> export remain unchanged.</p>
     </DocSectionText>
+    <DocSectionCode :code="code" hideToggleCode hideStackBlitz />
+    <div class="doc-section-description">
+        <p>Add the plugin and resolver to your existing <i>vite.config.js</i> or <i>vite.config.ts</i>, keeping any other plugins and options. <i>directives: true</i> also enables automatic directive imports, such as Tooltip.</p>
+    </div>
+    <DocSectionCode :code="code2" hideToggleCode hideStackBlitz importCode />
+    <div class="doc-section-description">
+        <p>Keep the PylonVue plugin and theme configuration in <i>src/main.js</i>. Component imports and global registrations are no longer needed for components used in templates.</p>
+    </div>
+    <DocSectionCode :code="code3" hideToggleCode hideStackBlitz importCode />
+    <div class="doc-section-description">
+        <p>For example, use the following <i>src/App.vue</i> without importing InputText, Button, or Tooltip. Vue APIs such as <i>ref</i> still need their normal imports. Run <i>npm run dev</i> and enter a name, then use Clear to empty it.</p>
+    </div>
+    <DocSectionCode :code="code4" hideToggleCode hideStackBlitz />
+    <div class="doc-section-description">
+        <p>
+            The build plugin generates <i>src/components.d.ts</i> for editor and TypeScript support. Include that file in your TypeScript configuration if your existing include patterns do not already cover it. See the
+            <a href="https://github.com/unplugin/unplugin-vue-components#configuration" target="_blank" rel="noopener noreferrer">plugin documentation</a> for options such as component directories and namespaces.
+        </p>
+    </div>
 </template>
 
 <script>
 export default {
     data() {
         return {
-            code1: {
+            code: {
                 basic: `
-npm i unplugin-vue-components -D
-npm i @primevue/auto-import-resolver -D
+# Using npm
+npm install --save-dev unplugin-vue-components @primevue/auto-import-resolver@4.5.5
+
+# Using yarn
+yarn add --dev unplugin-vue-components @primevue/auto-import-resolver@4.5.5
+
+# Using pnpm
+pnpm add -D unplugin-vue-components @primevue/auto-import-resolver@4.5.5
 `
             },
             code2: {
                 basic: `
-import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
+import { defineConfig } from 'vite';
+import vue from '@vitejs/plugin-vue';
 import Components from 'unplugin-vue-components/vite';
-import {PrimeVueResolver} from '@primevue/auto-import-resolver';
+import { PrimeVueResolver } from '@primevue/auto-import-resolver';
 
-// https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [
-    vue(),
-    Components({
-      resolvers: [
-        PrimeVueResolver()
-      ]
-    })
-  ]
-})
+    plugins: [
+        vue(),
+        Components({
+            resolvers: [PrimeVueResolver()],
+            directives: true,
+            dts: 'src/components.d.ts'
+        })
+    ]
+});
 `
             },
             code3: {
                 basic: `
-import { createApp } from "vue";
-import PrimeVue from "primevue/config";
-import App from './App.vue'
+import { createApp } from 'vue';
+import PylonVue from 'primevue/config';
+import Aura from '@primeuix/themes/aura';
+import App from './App.vue';
+
 const app = createApp(App);
 
-app.use(PrimeVue);
+app.use(PylonVue, {
+    theme: {
+        preset: Aura
+    }
+});
+
+app.mount('#app');
+`
+            },
+            code4: {
+                basic: `
+<script setup>
+import { ref } from 'vue';
+
+const name = ref('');
+<\/script>
+
+<template>
+    <InputText v-model="name" placeholder="Your name" />
+    <Button v-tooltip="'Clear the input'" label="Clear" @click="name = ''" />
+</template>
 `
             }
         };

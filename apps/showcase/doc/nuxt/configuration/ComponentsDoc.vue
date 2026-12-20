@@ -53,7 +53,7 @@ primevue: {
                 basic: `
 primevue: {
     components: {
-        prefix: 'Prime'
+        prefix: 'Prime',
         include: ['Button', 'DataTable']    /* Used as <PrimeButton /> and <PrimeDataTable /> */
     }
 }

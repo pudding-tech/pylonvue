@@ -1,19 +1,19 @@
 <template>
     <section class="landing-hero py-20 px-8 lg:px-20">
         <div class="flex flex-col items-center">
-            <h1 class="text-5xl font-bold text-center xl:text-left leading-tight"><span class="font-bold text-primary">PylonVue</span> · Vue components, refined</h1>
+            <h1 class="text-5xl font-bold text-center xl:text-left leading-tight"><span class="font-bold text-primary">PylonVue</span></h1>
             <p class="text-center mt-0 mb-8 text-surface-500 dark:text-surface-400 font-medium text-xl leading-relaxed lg:px-56">
                 PylonVue is a Vue component library based on PrimeVue v4, with bug fixes, usability improvements, and additional features. Independently maintained.
             </p>
-            <div class="flex items-center gap-4">
+            <div class="flex flex-wrap items-center justify-center gap-4">
                 <PrimeVueNuxtLink to="/setup" class="linkbox linkbox-primary" @click="onGetStartedClick">
                     <span>Get Started </span>
                     <i class="pi pi-arrow-right ms-4"></i>
                 </PrimeVueNuxtLink>
-                <a href="https://github.com/pudding-tech/pylonvue" target="_blank" rel="noopener noreferrer" class="linkbox">
-                    <span>Give a Star</span>
-                    <i class="pi pi-star-fill ms-4 text-yellow-500"></i>
-                </a>
+                <PrimeVueNuxtLink to="/components" class="linkbox">
+                    <span>Browse Components</span>
+                    <i class="pi pi-th-large ms-4" aria-hidden="true"></i>
+                </PrimeVueNuxtLink>
             </div>
         </div>
         <div class="w-full flex lg:hidden items-center justify-center mt-16 mb-4">

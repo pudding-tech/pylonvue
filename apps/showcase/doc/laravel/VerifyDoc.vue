@@ -1,14 +1,15 @@
 <template>
     <DocSectionText v-bind="$attrs">
-        <p>
-            Verify your setup by adding a component such as <NuxtLink to="/button">Button</NuxtLink>. Each component can be imported and registered individually so that you only include what you use for bundle optimization. Import path is available
-            in the documentation of the corresponding component.
-        </p>
+        <p>For plain Vue, put this component in <i>resources/js/App.vue</i>. For Inertia, add the button to an existing page component. The Button is registered by the shared helper.</p>
     </DocSectionText>
-    <div class="card flex justify-center">
-        <Button label="Verify" />
+    <DocSectionCode :code="code" hideToggleCode hideStackBlitz />
+    <div class="doc-section-description">
+        <p>
+            Run Vite alongside your usual Laravel development server, then open the Laravel application URL to see the styled button. Vite serves assets; opening its port alone does not serve your Laravel page. Use the build command for production
+            assets.
+        </p>
     </div>
-    <DocSectionCode :code="code" importCode />
+    <DocSectionCode :code="code2" hideToggleCode hideStackBlitz />
 </template>
 
 <script>
@@ -17,30 +18,18 @@ export default {
         return {
             code: {
                 basic: `
-import Button from "primevue/button"
-
-const app = createApp(App);
-app.component('Button', Button);
-`,
-                options: `
 <template>
-    <div class="card flex justify-center">
-        <Button label="Verify" />
-    </div>
+    <Button label="PylonVue is ready" />
 </template>
+`
+            },
+            code2: {
+                basic: `
+# Development assets
+npm run dev
 
-<script>
-<\/script>
-`,
-                composition: `
-<template>
-    <div class="card flex justify-center">
-        <Button label="Verify" />
-    </div>
-</template>
-
-<script setup>
-<\/script>
+# Production assets
+npm run build
 `
             }
         };

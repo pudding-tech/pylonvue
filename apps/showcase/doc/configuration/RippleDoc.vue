@@ -1,9 +1,8 @@
 <template>
     <DocSectionText v-bind="$attrs">
-        <p>Ripple is an optional animation for the supported components such as buttons. It is disabled by default and needs to be enabled at your app's entry file (e.g. main.js) during the PrimeVue setup.</p>
-
-        <DocSectionCode :code="code" hideToggleCode importCode hideStackBlitz />
+        <p>Ripple is an optional press animation for supported components, such as buttons. It is disabled by default. Enable it with the <i>ripple</i> option in your PylonVue configuration.</p>
     </DocSectionText>
+    <DocSectionCode :code="code" hideToggleCode hideStackBlitz importCode />
 </template>
 
 <script>
@@ -12,11 +11,9 @@ export default {
         return {
             code: {
                 basic: `
-import { createApp } from "vue";
-import PrimeVue from "primevue/config";
-const app = createApp(App);
-
-app.use(PrimeVue, { ripple: true });
+app.use(PylonVue, {
+    ripple: true
+});
 `
             }
         };
