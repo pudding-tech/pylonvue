@@ -13,7 +13,7 @@ export default {
             code: {
                 basic: `
 export default defineNuxtConfig({
-    modules: ['@primevue/nuxt-module'],
+    modules: ['pylonvue/nuxt'],
     primevue: {
         options: {
             unstyled: true

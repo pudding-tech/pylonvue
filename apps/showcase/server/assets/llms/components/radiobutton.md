@@ -5,8 +5,8 @@ RadioButton is an extension to standard radio button element with theming.
 ## Import
 
 ```javascript
-import RadioButton from 'primevue/radiobutton';
-import RadioButtonGroup from 'primevue/radiobuttongroup';
+import RadioButton from 'pylonvue/radiobutton';
+import RadioButtonGroup from 'pylonvue/radiobuttongroup';
 ```
 
 ## Accessibility
@@ -187,7 +187,7 @@ RadioButton integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();

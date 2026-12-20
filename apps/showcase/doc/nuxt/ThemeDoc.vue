@@ -14,7 +14,7 @@ export default {
 import Aura from '@primeuix/themes/aura';
 
 export default defineNuxtConfig({
-    modules: ['@primevue/nuxt-module'],
+    modules: ['pylonvue/nuxt'],
     primevue: {
         options: {
             theme: {

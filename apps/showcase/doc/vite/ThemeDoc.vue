@@ -13,7 +13,7 @@ export default {
             code: {
                 basic: `
 import { createApp } from 'vue';
-import PylonVue from 'primevue/config';
+import PylonVue from 'pylonvue/config';
 import Aura from '@primeuix/themes/aura';
 import App from './App.vue';
 import './style.css';

@@ -5,7 +5,7 @@ MultiSelect is used to select multiple items from a collection.
 ## Import
 
 ```javascript
-import MultiSelect from 'primevue/multiselect';
+import MultiSelect from 'pylonvue/multiselect';
 ```
 
 ## Accessibility
@@ -284,7 +284,7 @@ const cities = ref([
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();

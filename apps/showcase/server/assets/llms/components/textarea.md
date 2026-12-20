@@ -5,7 +5,7 @@ Textarea adds styling and autoResize functionality to standard textarea element.
 ## Import
 
 ```javascript
-import Textarea from 'primevue/textarea';
+import Textarea from 'pylonvue/textarea';
 ```
 
 ## Accessibility
@@ -226,7 +226,7 @@ Textarea integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();

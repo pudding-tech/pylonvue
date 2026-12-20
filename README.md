@@ -5,6 +5,35 @@
 
 PylonVue is a fork of [PrimeVue v4](https://github.com/primefaces/primevue) with bug fixes, usability improvements, and additional features. Based on version 4.5.5.
 
+## Installation
+
+```sh
+npm install pylonvue
+```
+
+For styled components, also install the compatible theme presets:
+
+```sh
+npm install @primeuix/themes@2
+```
+
+Import components and the plugin from `pylonvue`:
+
+```js
+import PylonVue from 'pylonvue/config';
+import Button from 'pylonvue/button';
+```
+
+### Migrating from PrimeVue
+
+You can also install PylonVue under the existing `primevue` name:
+
+```sh
+npm install primevue@npm:pylonvue@latest
+```
+
+This alias preserves existing PrimeVue v4 imports, plugin configuration, and compatible auto-import and Nuxt setups, so you do not need to rewrite your application.
+
 ## v1.1.0
 
 - **Ripple:** Fix delayed animation on mobile devices by starting on touch-down instead of release. Fix event listener and timeout cleanup when ripple is disabled or the component is unmounted.

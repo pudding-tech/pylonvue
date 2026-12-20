@@ -4,6 +4,7 @@ import resolve from '@rollup/plugin-node-resolve';
 import terser from '@rollup/plugin-terser';
 import postcss from 'rollup-plugin-postcss';
 import vue from 'rollup-plugin-vue';
+import { relativeModulePath } from './scripts/module-paths.mjs';
 
 import fs from 'fs-extra';
 import path, { dirname } from 'path';
@@ -20,7 +21,7 @@ const GLOBALS = {
 // externals
 const GLOBAL_EXTERNALS = ['vue', 'chart.js/auto', 'quill'];
 const INLINE_EXTERNALS = [/@primevue\/core\/.*/, /@primevue\/icons\/.*/, '@primeuix/styled', /@primeuix\/utils\/.*/];
-const EXTERNALS = [...GLOBAL_EXTERNALS, ...INLINE_EXTERNALS];
+const EXTERNALS = [...GLOBAL_EXTERNALS, ...INLINE_EXTERNALS, /^primevue(?:\/|$)/, '@primevue/auto-import-resolver', '@primevue/nuxt-module', 'node:url'];
 
 // alias
 const ALIAS_ENTRIES = [
@@ -137,6 +138,7 @@ const ENTRY = {
                 inlineDynamicImports: true,
                 output: [
                     {
+                        paths: (specifier) => relativeModulePath(specifier, output + '.mjs', process.env.OUTPUT_DIR),
                         format: 'es',
                         file: `${output}${minify ? '.min' : ''}.mjs`,
                         sourcemap: true,

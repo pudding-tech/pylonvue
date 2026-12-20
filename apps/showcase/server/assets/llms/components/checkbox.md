@@ -5,8 +5,8 @@ Checkbox is an extension to standard checkbox element with theming.
 ## Import
 
 ```javascript
-import Checkbox from 'primevue/checkbox';
-import CheckboxGroup from 'primevue/checkboxgroup';
+import Checkbox from 'pylonvue/checkbox';
+import CheckboxGroup from 'pylonvue/checkboxgroup';
 ```
 
 ## Accessibility
@@ -197,7 +197,7 @@ Checkbox integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();

@@ -5,11 +5,11 @@ Tabs facilitates seamless switching between different views.
 ## Import
 
 ```javascript
-import Tabs from 'primevue/tabs';
-import TabList from 'primevue/tablist';
-import Tab from 'primevue/tab';
-import TabPanels from 'primevue/tabpanels';
-import TabPanel from 'primevue/tabpanel';
+import Tabs from 'pylonvue/tabs';
+import TabList from 'pylonvue/tablist';
+import Tab from 'pylonvue/tab';
+import TabPanels from 'pylonvue/tabpanels';
+import TabPanel from 'pylonvue/tabpanel';
 ```
 
 ## Accessibility

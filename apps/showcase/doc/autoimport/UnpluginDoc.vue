@@ -4,7 +4,10 @@
             The <a href="https://github.com/unplugin/unplugin-vue-components" target="_blank" rel="noopener noreferrer">unplugin-vue-components</a> build plugin can import PylonVue components and directives using
             <i>@primevue/auto-import-resolver</i>.
         </p>
-        <p>The resolver is a separate package maintained by PrimeVue. Use version <i>4.5.5</i>, which generates the import paths used by PylonVue 1.0.0. Its package name and <i>PrimeVueResolver</i> export remain unchanged.</p>
+        <p>
+            Use <i>PylonVueResolver</i> from <i>pylonvue/resolver</i> for a normal installation. It adapts PrimeVue's separately maintained resolver to generate <i>pylonvue/...</i> imports. Install the upstream resolver at version <i>4.5.5</i>. Alias
+            installations can keep <i>PrimeVueResolver</i> from <i>@primevue/auto-import-resolver</i> without changing their existing configuration.
+        </p>
     </DocSectionText>
     <DocSectionCode :code="code" hideToggleCode hideStackBlitz />
     <div class="doc-section-description">
@@ -48,13 +51,13 @@ pnpm add -D unplugin-vue-components @primevue/auto-import-resolver@4.5.5
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import Components from 'unplugin-vue-components/vite';
-import { PrimeVueResolver } from '@primevue/auto-import-resolver';
+import { PylonVueResolver } from 'pylonvue/resolver';
 
 export default defineConfig({
     plugins: [
         vue(),
         Components({
-            resolvers: [PrimeVueResolver()],
+            resolvers: [PylonVueResolver()],
             directives: true,
             dts: 'src/components.d.ts'
         })
@@ -65,7 +68,7 @@ export default defineConfig({
             code3: {
                 basic: `
 import { createApp } from 'vue';
-import PylonVue from 'primevue/config';
+import PylonVue from 'pylonvue/config';
 import Aura from '@primeuix/themes/aura';
 import App from './App.vue';
 

@@ -1,5 +1,6 @@
 import ComponentTokens from '@primeuix/themes/tokens';
 import fs from 'fs';
+import { normalizeExampleImports } from '../utils/normalizeExampleImports.mjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -238,7 +239,7 @@ function extractCodeExamples(content) {
 function parseVueDocFile(filePath) {
     const content = fs.readFileSync(filePath, 'utf-8');
     const description = extractTextFromTemplate(content);
-    const codeExamples = extractCodeExamples(content);
+    const codeExamples = normalizeExampleImports(extractCodeExamples(content));
 
     return {
         description,

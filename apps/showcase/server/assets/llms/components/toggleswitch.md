@@ -5,7 +5,7 @@ ToggleSwitch is used to select a boolean value.
 ## Import
 
 ```javascript
-import ToggleSwitch from 'primevue/toggleswitch';
+import ToggleSwitch from 'pylonvue/toggleswitch';
 ```
 
 ## Accessibility
@@ -90,7 +90,7 @@ ToggleSwitch integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();

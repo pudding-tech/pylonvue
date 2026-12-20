@@ -5,7 +5,7 @@ Editor is rich text editor component based on Quill.
 ## Import
 
 ```javascript
-import Editor from 'primevue/editor';
+import Editor from 'pylonvue/editor';
 ```
 
 ## Accessibility
@@ -53,7 +53,7 @@ Editor integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();

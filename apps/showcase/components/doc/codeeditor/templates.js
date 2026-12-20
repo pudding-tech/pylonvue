@@ -1,5 +1,6 @@
 import pkg from '../../../package.json';
 import { services } from './services';
+import { normalizeExampleImports } from '../../../utils/normalizeExampleImports.mjs';
 
 const PylonVue = {
     version: '^4.0.0',
@@ -9,13 +10,13 @@ const PylonVue = {
 const app_dependencies = pkg ? pkg.devDependencies : {};
 
 const core_dependencies = {
-    vue: '^3.2.45',
-    '@vitejs/plugin-vue': '^4.0.0',
-    vite: '^4.0.0',
-    primevue: `npm:pylonvue@${pkg.version || 'latest'}`,
-    '@primeuix/themes': 'latest',
-    '@primevue/auto-import-resolver': '^4.5.5',
-    '@primevue/forms': '^4.5.5',
+    vue: '^3.5.0',
+    '@vitejs/plugin-vue': '^6.0.0',
+    vite: '^8.0.0',
+    pylonvue: pkg.version || 'latest',
+    '@primeuix/themes': '^2.0.3',
+    '@primevue/auto-import-resolver': '4.5.5',
+    '@primevue/forms': '4.5.5',
     primeicons: app_dependencies['primeicons'] || 'latest',
     tailwindcss: app_dependencies['tailwindcss'] || 'latest',
     autoprefixer: app_dependencies['autoprefixer'] || 'latest',
@@ -26,6 +27,7 @@ const core_dependencies = {
 
 // create-vue -> https://github.com/vuejs/create-vue
 const getVueApp = (props = {}, sourceType) => {
+    props = normalizeExampleImports(props);
     const path = 'src/';
     const { code: sources, title = 'primevue_demo', description = '', service, dependencies: deps, component, extFiles } = props;
     const dependencies = { ...core_dependencies, ...deps };
@@ -39,7 +41,7 @@ const getVueApp = (props = {}, sourceType) => {
         themeSwitchCode;
 
     if (deps !== null && component !== null) {
-        imports += `import ${component} from 'primevue/${component.toLowerCase()}';
+        imports += `import ${component} from 'pylonvue/${component.toLowerCase()}';
 `;
         element += `app.component('${component}', ${component});
 `;
@@ -72,7 +74,7 @@ const getVueApp = (props = {}, sourceType) => {
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import Components from 'unplugin-vue-components/vite';
-import {PrimeVueResolver} from '@primevue/auto-import-resolver';
+import { PylonVueResolver } from 'pylonvue/resolver';
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -80,7 +82,7 @@ export default defineConfig({
         vue(),
         Components({
             resolvers: [
-                PrimeVueResolver()
+                PylonVueResolver()
             ]
         })
     ],
@@ -134,10 +136,10 @@ import "./style.css";
 import "./flags.css";
 
 import { createApp } from "vue";
-import PrimeVue from "primevue/config";
-import ConfirmationService from 'primevue/confirmationservice'
-import DialogService from 'primevue/dialogservice'
-import ToastService from 'primevue/toastservice';
+import PrimeVue from "pylonvue/config";
+import ConfirmationService from 'pylonvue/confirmationservice'
+import DialogService from 'pylonvue/dialogservice'
+import ToastService from 'pylonvue/toastservice';
 
 import App from "./App.vue";
 import AppState from './plugins/appState.js';

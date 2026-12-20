@@ -5,7 +5,7 @@ DatePicker is a form component for date inputs.
 ## Import
 
 ```javascript
-import DatePicker from 'primevue/datepicker';
+import DatePicker from 'pylonvue/datepicker';
 ```
 
 ## Accessibility
@@ -350,7 +350,7 @@ DatePicker integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();

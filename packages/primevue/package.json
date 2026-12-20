@@ -190,6 +190,7 @@
         "./metergroup/style": "./src/metergroup/style/MeterGroupStyle.js",
         "./multiselect": "./src/multiselect/MultiSelect.vue",
         "./multiselect/style": "./src/multiselect/style/MultiSelectStyle.js",
+        "./nuxt": "./src/nuxt/Nuxt.js",
         "./orderlist": "./src/orderlist/OrderList.vue",
         "./orderlist/style": "./src/orderlist/style/OrderListStyle.js",
         "./organizationchart": "./src/organizationchart/OrganizationChart.vue",
@@ -223,6 +224,7 @@
         "./radiobuttongroup/style": "./src/radiobuttongroup/style/RadioButtonGroupStyle.js",
         "./rating": "./src/rating/Rating.vue",
         "./rating/style": "./src/rating/style/RatingStyle.js",
+        "./resolver": "./src/resolver/Resolver.js",
         "./ripple": "./src/ripple/Ripple.js",
         "./ripple/style": "./src/ripple/style/RippleStyle.js",
         "./row": "./src/row/Row.vue",
@@ -347,7 +349,8 @@
         "dev:link": "pnpm link --global && npm link",
         "test:unit": "vitest run",
         "test:unit:watch": "vitest watch",
-        "test:coverage": "vitest run --coverage"
+        "test:coverage": "vitest run --coverage",
+        "test:package": "node --test scripts/tests/module-paths.mjs scripts/tests/resolver.mjs"
     },
     "devDependencies": {
         "@vue/test-utils": "^2.0.0",
@@ -362,5 +365,17 @@
     },
     "engines": {
         "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+    },
+    "peerDependencies": {
+        "@primevue/auto-import-resolver": "4.5.5",
+        "@primevue/nuxt-module": "4.5.5"
+    },
+    "peerDependenciesMeta": {
+        "@primevue/auto-import-resolver": {
+            "optional": true
+        },
+        "@primevue/nuxt-module": {
+            "optional": true
+        }
     }
 }

@@ -1,0 +1,7 @@
+{
+    "main": "./Resolver.js",
+    "module": "./Resolver.js",
+    "types": "./Resolver.d.ts",
+    "sideEffects": false,
+    "type": "module"
+}

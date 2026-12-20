@@ -8,14 +8,16 @@ This guide assumes an existing Laravel application with Vue 3 and Vite. PylonVue
 
 Use a supported Node.js version: 22.18 or later in the 22.x line, 24.11 or later in the 24.x line, or 26 and later. Keep the PHP and Laravel requirements of your application.
 
-A Laravel Vue starter kit already configures Vue and Vite. If your app does not use Vue yet, install Vue 3 and the Vite Vue plugin, then add the plugin to your existing Vite configuration. See [Laravel's Vue integration guide](https://laravel.com/docs/vite#vue).
+A Laravel Vue starter kit already configures Vue and Vite. If your app does not use Vue yet, install Vue 3 and the Vite Vue plugin, then add the plugin to your existing Vite configuration. See
+[Laravel's Vue integration guide](https://laravel.com/docs/vite#vue).
 
 ```sh
 npm install vue@3
 npm install --save-dev @vitejs/plugin-vue
 ```
 
-For a plain Vue application, this minimal `vite.config.js` uses `resources/js/app.js` as its entry. Keep any other plugins, CSS entries and settings your application needs. Existing Inertia projects should keep their current Vite configuration, including the Inertia plugin if present.
+For a plain Vue application, this minimal `vite.config.js` uses `resources/js/app.js` as its entry. Keep any other plugins, CSS entries and settings your application needs. Existing Inertia projects should keep their current
+Vite configuration, including the Inertia plugin if present.
 
 ```js
 import { defineConfig } from 'vite';
@@ -42,29 +44,35 @@ export default defineConfig({
 
 ## Download
 
-Install [PylonVue from npm](https://www.npmjs.com/package/pylonvue) with the compatible version 2 theme presets. The alias installs PylonVue as `primevue`, preserving the imports used internally by the library and in the component documentation.
+Install [PylonVue from npm](https://www.npmjs.com/package/pylonvue), together with the compatible version 2 theme presets.
 
 ```sh
 # Using npm
-npm install primevue@npm:pylonvue@latest @primeuix/themes@2
+npm install pylonvue @primeuix/themes@2
 
 # Using yarn
-yarn add primevue@npm:pylonvue@latest @primeuix/themes@2
+yarn add pylonvue @primeuix/themes@2
 
 # Using pnpm
-pnpm add primevue@npm:pylonvue@latest @primeuix/themes@2
+pnpm add pylonvue @primeuix/themes@2
+```
+
+For an existing PrimeVue v4 application, you can instead install PylonVue with the `primevue` alias. Existing `primevue/...` imports, plugin configuration, and compatible PrimeVue auto-import or Nuxt setup can stay unchanged, so you do not need to rewrite your application.
+
+```sh
+npm install primevue@npm:pylonvue@latest @primeuix/themes@2
 ```
 
 ## Plugin and Theme
 
-Create `resources/js/pylonvue.js` to register the plugin, the Aura theme and a [Button](/button) component. The import paths remain `primevue/...` because of the package alias.
+Create `resources/js/pylonvue.js` to register the plugin, the Aura theme and a [Button](/button) component. A normal installation uses `pylonvue/...` imports. Alias installations keep their existing `primevue/...` imports.
 
 Call this helper once on your Vue app before mounting it, using either the plain Vue or Inertia setup below. Other components can be registered here or imported locally in Vue single-file components.
 
 ```js
-import PylonVue from 'primevue/config';
+import PylonVue from 'pylonvue/config';
 import Aura from '@primeuix/themes/aura';
-import Button from 'primevue/button';
+import Button from 'pylonvue/button';
 
 export function configurePylonVue(app) {
     app.use(PylonVue, {
@@ -93,9 +101,10 @@ configurePylonVue(app);
 app.mount('#app');
 ```
 
-In the Blade view served by your Laravel route, load the Vite entry and add the matching mount element. Keep any existing CSS entries in your `@vite` directive. Components belong in `App.vue`, rather than directly in the Blade template.
+In the Blade view served by your Laravel route, load the Vite entry and add the matching mount element. Keep any existing CSS entries in your `@vite` directive. Components belong in `App.vue`, rather than directly in the Blade
+template.
 
-```blade
+```js
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -114,7 +123,8 @@ In the Blade view served by your Laravel route, load the Vite entry and add the 
 
 In an existing Laravel Vue starter kit or Inertia application, configure the app that Inertia creates. Keep its routing, page resolver, existing plugins and mount process.
 
-With Inertia 3's automatic app setup, add the helper to `withApp` in your existing `resources/js/app.ts` or `app.js`. If that callback already exists, add the helper call to it. See [Inertia's app customization guide](https://inertiajs.com/client-side-setup#customizing-the-app).
+With Inertia 3's automatic app setup, add the helper to `withApp` in your existing `resources/js/app.ts` or `app.js`. If that callback already exists, add the helper call to it. See
+[Inertia's app customization guide](https://inertiajs.com/client-side-setup#customizing-the-app).
 
 ```js
 import { createInertiaApp } from '@inertiajs/vue3';
@@ -163,9 +173,10 @@ For plain Vue, put this component in `resources/js/App.vue`. For Inertia, add th
 </template>
 ```
 
-Run Vite alongside your usual Laravel development server, then open the Laravel application URL to see the styled button. Vite serves assets; opening its port alone does not serve your Laravel page. Use the build command for production assets.
+Run Vite alongside your usual Laravel development server, then open the Laravel application URL to see the styled button. Vite serves assets; opening its port alone does not serve your Laravel page. Use the build command for production
+assets.
 
-```sh
+```js
 # Development assets
 npm run dev
 
@@ -175,4 +186,14 @@ npm run build
 
 ## Next Steps
 
-Explore [components and directives](/components), [global configuration](/configuration), [automatic imports](/autoimport), [styled mode](/theming/styled) and [pass through attributes](/passthrough).
+With PylonVue running, explore the components and configuration options available in this fork.
+
+- [Browse components and directives](/components)
+
+- [Global configuration](/configuration)
+
+- [Auto imports with tree-shaking](/autoimport)
+
+- [Customization of styles](/theming/styled)
+
+- [Pass through attributes](/passthrough)

@@ -5,10 +5,10 @@ DataTable displays data in tabular format.
 ## Import
 
 ```javascript
-import DataTable from 'primevue/datatable';
-import Column from 'primevue/column';
-import ColumnGroup from 'primevue/columngroup'; // optional
-import Row from 'primevue/row'; // optional
+import DataTable from 'pylonvue/datatable';
+import Column from 'pylonvue/column';
+import ColumnGroup from 'pylonvue/columngroup'; // optional
+import Row from 'pylonvue/row'; // optional
 ```
 
 ## AccessibilityDoc
@@ -340,7 +340,7 @@ DataTable has exclusive integration with ContextMenu using the contextMenu event
 
 <script setup>
 import { ref, onMounted } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'pylonvue/usetoast';
 import { ProductService } from '@/service/ProductService';
 
 onMounted(() => {
@@ -744,7 +744,7 @@ Order of the columns and rows can be changed using drag and drop. Column reorder
 
 <script setup>
 import { ref, onMounted } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'pylonvue/usetoast';
 import { ProductService } from '@/service/ProductService';
 
 onMounted(() => {
@@ -906,7 +906,7 @@ Row expansion is controlled with expandedRows property. The column that has the 
 
 <script setup>
 import { ref, onMounted } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'pylonvue/usetoast';
 import { ProductService } from '@/service/ProductService';
 
 const products = ref();

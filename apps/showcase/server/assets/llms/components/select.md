@@ -5,7 +5,7 @@ Select is used to choose an item from a collection of options.
 ## Import
 
 ```javascript
-import Select from 'primevue/select';
+import Select from 'pylonvue/select';
 ```
 
 ## Accessibility
@@ -386,7 +386,7 @@ const cities = ref([
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();

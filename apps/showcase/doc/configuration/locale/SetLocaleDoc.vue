@@ -29,8 +29,8 @@ app.use(PylonVue, {
             code2: {
                 basic: `
 <script setup>
-import Button from 'primevue/button';
-import { usePrimeVue } from 'primevue/config';
+import Button from 'pylonvue/button';
+import { usePrimeVue } from 'pylonvue/config';
 
 const pylonvue = usePrimeVue();
 

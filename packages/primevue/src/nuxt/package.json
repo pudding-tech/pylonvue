@@ -1,0 +1,7 @@
+{
+    "main": "./Nuxt.js",
+    "module": "./Nuxt.js",
+    "types": "./Nuxt.d.ts",
+    "sideEffects": false,
+    "type": "module"
+}

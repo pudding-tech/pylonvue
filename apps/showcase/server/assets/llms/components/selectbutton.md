@@ -5,7 +5,7 @@ SelectButton is used to choose single or multiple items from a list using button
 ## Import
 
 ```javascript
-import SelectButton from 'primevue/selectbutton';
+import SelectButton from 'pylonvue/selectbutton';
 ```
 
 ## Accessibility
@@ -123,7 +123,7 @@ SelectButton integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();

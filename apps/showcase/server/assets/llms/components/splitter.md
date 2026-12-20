@@ -5,8 +5,8 @@ Splitter is utilized to separate and resize panels.
 ## Import
 
 ```javascript
-import Splitter from 'primevue/splitter';
-import SplitterPanel from 'primevue/splitterpanel';
+import Splitter from 'pylonvue/splitter';
+import SplitterPanel from 'pylonvue/splitterpanel';
 ```
 
 ## Accessibility

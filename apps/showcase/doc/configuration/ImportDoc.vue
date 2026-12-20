@@ -2,8 +2,8 @@
     <DocSectionText v-bind="$attrs">
         <p>Import the PylonVue plugin from <i>primevue/config</i> and register it before mounting your Vue app. The example below uses the Aura theme.</p>
         <p>
-            Install PylonVue using the <i>primevue@npm:pylonvue@latest</i> package alias and <i>@primeuix/themes@2</i>, as described in the <NuxtLink to="/vite">Vite installation guide</NuxtLink>. The <i>primevue/...</i> import paths remain unchanged
-            for compatibility.
+            Install <i>pylonvue</i> and <i>@primeuix/themes@2</i>, as described in the <NuxtLink to="/vite">Vite installation guide</NuxtLink>. Existing applications can use the <i>primevue@npm:pylonvue@latest</i> alias to preserve their
+            <i>primevue/...</i> imports and configuration.
         </p>
         <p>
             Each section below shows individual configuration options. Merge the options you need into the same plugin registration; call <i>app.use(PylonVue, options)</i> only once. In Nuxt, put these options under <i>primevue.options</i> instead,
@@ -20,7 +20,7 @@ export default {
             code: {
                 basic: `
 import { createApp } from 'vue';
-import PylonVue from 'primevue/config';
+import PylonVue from 'pylonvue/config';
 import Aura from '@primeuix/themes/aura';
 import App from './App.vue';
 

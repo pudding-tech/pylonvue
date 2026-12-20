@@ -5,7 +5,7 @@ Menubar also known as Navbar, is a horizontal menu component.
 ## Import
 
 ```javascript
-import Menubar from 'primevue/menubar';
+import Menubar from 'pylonvue/menubar';
 ```
 
 ## Accessibility
@@ -46,7 +46,7 @@ The command property defines the callback to run when an item is activated by cl
 
 <script setup>
 import { ref } from "vue";
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 
 const toast = useToast();
 

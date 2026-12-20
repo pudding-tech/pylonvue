@@ -5,7 +5,7 @@ TreeSelect is a form component to choose from hierarchical data.
 ## Import
 
 ```javascript
-import TreeSelect from 'primevue/treeselect';
+import TreeSelect from 'pylonvue/treeselect';
 ```
 
 ## Accessibility
@@ -322,7 +322,7 @@ TreeSelect is used with the v-model property.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 import { NodeService } from '/service/NodeService';
 

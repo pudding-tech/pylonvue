@@ -4,7 +4,9 @@ Set up PylonVue in a Vue 3 application with Vite.
 
 ## Create a Project
 
-Use Node.js 22 (22.18 or later), Node.js 24 (24.11 or later), or Node.js 26 and later. Skip this step if you already have a Vue 3 project using Vite.
+Use Node.js 22 (22.18 or later), Node.js 24 (24.11 or later), or Node.js 26 and later. These versions satisfy PylonVue's Node.js requirements.
+
+If you already have a Vue 3 project using Vite, continue with Download. Otherwise, create a project with the [Vite scaffolding tool](https://vite.dev/guide/).
 
 ```sh
 npm create vite@latest my-app -- --template vue
@@ -12,30 +14,38 @@ cd my-app
 npm install
 ```
 
-Use --template vue-ts for TypeScript, and src/main.ts instead of src/main.js.
+For TypeScript, use `--template vue-ts` instead. The setup below goes in `src/main.js`, or `src/main.ts` for TypeScript projects.
 
 ## Download
 
-Install [PylonVue](https://www.npmjs.com/package/pylonvue) using the primevue alias to preserve primevue/... imports. The theme package uses compatible version 2 presets.
+Install [PylonVue from npm](https://www.npmjs.com/package/pylonvue), together with the compatible version 2 theme presets.
 
 ```sh
 # Using npm
-npm install primevue@npm:pylonvue@latest @primeuix/themes@2
+npm install pylonvue @primeuix/themes@2
 
 # Using yarn
-yarn add primevue@npm:pylonvue@latest @primeuix/themes@2
+yarn add pylonvue @primeuix/themes@2
 
 # Using pnpm
-pnpm add primevue@npm:pylonvue@latest @primeuix/themes@2
+pnpm add pylonvue @primeuix/themes@2
+```
+
+For an existing PrimeVue v4 application, you can instead install PylonVue with the `primevue` alias. Existing `primevue/...` imports, plugin configuration, and compatible PrimeVue auto-import or Nuxt setup can stay unchanged, so you do not need to rewrite your application.
+
+```sh
+npm install primevue@npm:pylonvue@latest @primeuix/themes@2
 ```
 
 ## Plugin
 
-Register the plugin in src/main.js before mounting the app. This minimal configuration uses unstyled mode.
+Register the PylonVue plugin in `src/main.js` before mounting your application. The plugin provides the shared [configuration](/configuration).
+
+A normal installation uses `pylonvue/config`. Alias installations keep `primevue/config`. This minimal setup uses unstyled mode; add a theme in the next step for styled components.
 
 ```js
 import { createApp } from 'vue';
-import PylonVue from 'primevue/config';
+import PylonVue from 'pylonvue/config';
 import App from './App.vue';
 import './style.css';
 
@@ -49,11 +59,13 @@ app.mount('#app');
 
 ## Theme
 
-For styled components, replace src/main.js with the Aura configuration below. Register the plugin only once.
+For styled components, use a preset such as Aura from `@primeuix/themes`. Replace the previous `src/main.js` example with the following configuration; register the plugin only once.
+
+If you are providing all component styles yourself, you can keep the unstyled setup instead. See [styled mode](/theming/styled) and [unstyled mode](/theming/unstyled) for more options.
 
 ```js
 import { createApp } from 'vue';
-import PylonVue from 'primevue/config';
+import PylonVue from 'pylonvue/config';
 import Aura from '@primeuix/themes/aura';
 import App from './App.vue';
 import './style.css';
@@ -70,13 +82,13 @@ app.mount('#app');
 
 ## Verify
 
-Register Button globally before app.mount(). The complete src/main.js is:
+Import and register a component such as [Button](/button) before `app.mount()`. Here is the complete `src/main.js` setup with Aura and a globally registered Button.
 
 ```js
 import { createApp } from 'vue';
-import PylonVue from 'primevue/config';
+import PylonVue from 'pylonvue/config';
 import Aura from '@primeuix/themes/aura';
-import Button from 'primevue/button';
+import Button from 'pylonvue/button';
 import App from './App.vue';
 import './style.css';
 
@@ -91,15 +103,13 @@ app.component('Button', Button);
 app.mount('#app');
 ```
 
-Replace src/App.vue with:
-
 ```vue
 <template>
     <Button label="PylonVue is ready" />
 </template>
 ```
 
-Start Vite and open the URL it prints:
+Replace the contents of `src/App.vue` with the component example shown above, then start Vite and open the URL it prints.
 
 ```sh
 npm run dev
@@ -107,8 +117,14 @@ npm run dev
 
 ## Next Steps
 
-- [Components](/components)
+With PylonVue running, explore the components and configuration options available in this fork.
+
+- [Browse components and directives](/components)
+
 - [Global configuration](/configuration)
-- [Auto imports](/autoimport)
-- [Styled mode](/theming/styled)
+
+- [Auto imports with tree-shaking](/autoimport)
+
+- [Customization of styles](/theming/styled)
+
 - [Pass through attributes](/passthrough)

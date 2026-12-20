@@ -41,7 +41,7 @@ Application wide configuration for PrimeVue.
 Configuration is managed by the PrimeVue instance imported from primevue/config .
 
 ```vue
-import PrimeVue from 'primevue/config';
+import PrimeVue from 'pylonvue/config';
 const app = createApp(App);
 
 app.use(PrimeVue, { /* options */ });
@@ -53,7 +53,7 @@ Input fields come in two styles, default is outlined with borders around the fie
 
 ```vue
 import {createApp} from "vue";
-import PrimeVue from "primevue/config";
+import PrimeVue from "pylonvue/config";
 const app = createApp(App);
 
 app.use(PrimeVue, { inputVariant: "filled" });
@@ -65,7 +65,7 @@ Defines the shared pass through properties per component type. Visit the Pass Th
 
 ```vue
 import { createApp } from "vue";
-import PrimeVue from "primevue/config";
+import PrimeVue from "pylonvue/config";
 const app = createApp(App);
 
 app.use(PrimeVue, {
@@ -83,7 +83,7 @@ Used to configure the ptOptions properties of components and the usePassThrough 
 
 ```vue
 import { createApp } from "vue";
-import PrimeVue from "primevue/config";
+import PrimeVue from "pylonvue/config";
 const app = createApp(App);
 
 app.use(PrimeVue, {
@@ -100,7 +100,7 @@ Ripple is an optional animation for the supported components such as buttons. It
 
 ```vue
 import { createApp } from "vue";
-import PrimeVue from "primevue/config";
+import PrimeVue from "pylonvue/config";
 const app = createApp(App);
 
 app.use(PrimeVue, { ripple: true });
@@ -111,7 +111,7 @@ app.use(PrimeVue, { ripple: true });
 Style mode offers theming based on a design token based architecture. See the styled mode documentation for details such as building your own theme.
 
 ```vue
-import PrimeVue from 'primevue/config';
+import PrimeVue from 'pylonvue/config';
 import Aura from '@primeuix/themes/aura';
 
 const app = createApp(App);
@@ -134,7 +134,7 @@ Unstyled mode instructs the components not to add any built-in style classes so 
 
 ```vue
 import { createApp } from "vue";
-import PrimeVue from "primevue/config";
+import PrimeVue from "pylonvue/config";
 const app = createApp(App);
 
 app.use(PrimeVue, { unstyled: true });
@@ -146,7 +146,7 @@ ZIndexes are managed automatically to make sure layering of overlay components w
 
 ```vue
 import {createApp} from "vue";
-import PrimeVue from "primevue/config";
+import PrimeVue from "pylonvue/config";
 const app = createApp(App);
 
 app.use(PrimeVue, {
@@ -168,7 +168,7 @@ The nonce value to use on dynamically generated style elements in core.
 Locale values are stored in the global configuration that becomes accessible after installing the PrimeVue.
 
 ```vue
-import PrimeVue from 'primevue/config';
+import PrimeVue from 'pylonvue/config';
 const app = createApp(App);
 
 app.use(PrimeVue);
@@ -239,7 +239,7 @@ The options property defines the how the CSS would be generated from the design 
 The theme property is used to customize the initial theme.
 
 ```vue
-import PrimeVue from 'primevue/config';
+import PrimeVue from 'pylonvue/config';
 import Aura from '@primeuix/themes/aura';
 
 const app = createApp(App);
@@ -324,7 +324,7 @@ const MyPreset = definePreset(Aura, {
 The definePreset utility is used to customize an existing preset during the PrimeVue setup. The first parameter is the preset to customize and the second is the design tokens to override.
 
 ```vue
-import PrimeVue from 'primevue/config';
+import PrimeVue from 'pylonvue/config';
 import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
 
@@ -743,7 +743,7 @@ A global configuration can be created at application level to avoid repetition v
 
 ```vue
 import { createApp } from "vue";
-import PrimeVue from "primevue/config";
+import PrimeVue from "pylonvue/config";
 const app = createApp(App);
 
 app.use(PrimeVue, {
@@ -812,7 +812,7 @@ The global property has a css option to define custom css that belongs to a glob
 
 ```vue
 import { createApp } from "vue";
-import PrimeVue from "primevue/config";
+import PrimeVue from "pylonvue/config";
 const app = createApp(App);
 
 app.use(PrimeVue, {
@@ -841,7 +841,7 @@ Defines the shared pass through properties per component type. For example, with
 
 ```vue
 import { createApp } from "vue";
-import PrimeVue from "primevue/config";
+import PrimeVue from "pylonvue/config";
 const app = createApp(App);
 
 app.use(PrimeVue, {
@@ -1324,9 +1324,9 @@ PrimeVue components need to be imported and configured individually. In the next
 
 ```vue
 import { createApp } from "vue";
-import PrimeVue from "primevue/config";
-import InputText from 'primevue/inputtext';
-import Button from 'primevue/button';
+import PrimeVue from "pylonvue/config";
+import InputText from 'pylonvue/inputtext';
+import Button from 'pylonvue/button';
 import App from './App.vue'
 const app = createApp(App);
 
@@ -1486,7 +1486,7 @@ PrimeVue plugin is required to be installed as an application plugin to set up t
 
 ```vue
 import { createApp } from 'vue';
-import PrimeVue from 'primevue/config';
+import PrimeVue from 'pylonvue/config';
 
 const app = createApp(App);
 app.use(PrimeVue);
@@ -1498,7 +1498,7 @@ Configure PrimeVue to use a theme like Aura.
 
 ```vue
 import { createApp } from 'vue';
-import PrimeVue from 'primevue/config';
+import PrimeVue from 'pylonvue/config';
 import Aura from '@primeuix/themes/aura';
 
 const app = createApp(App);
@@ -1514,7 +1514,7 @@ app.use(PrimeVue, {
 Verify your setup by adding a component such as Button . Each component can be imported and registered individually so that you only include what you use for bundle optimization. Import path is available in the documentation of the corresponding component.
 
 ```vue
-import Button from "primevue/button"
+import Button from "pylonvue/button"
 
 const app = createApp(App);
 app.component('Button', Button);
@@ -1694,7 +1694,7 @@ PrimeVue plugin is required to be installed as an application plugin to set up t
 
 ```vue
 import { createApp } from 'vue';
-import PrimeVue from 'primevue/config';
+import PrimeVue from 'pylonvue/config';
 
 const app = createApp(App);
 app.use(PrimeVue);
@@ -1706,7 +1706,7 @@ Configure PrimeVue to use a theme like Aura.
 
 ```vue
 import { createApp } from 'vue';
-import PrimeVue from 'primevue/config';
+import PrimeVue from 'pylonvue/config';
 import Aura from '@primeuix/themes/aura';
 
 const app = createApp(App);
@@ -1722,7 +1722,7 @@ app.use(PrimeVue, {
 Verify your setup by adding a component such as Button . Each component can be imported and registered individually so that you only include what you use for bundle optimization. Import path is available in the documentation of the corresponding component.
 
 ```vue
-import Button from "primevue/button"
+import Button from "pylonvue/button"
 
 const app = createApp(App);
 app.component('Button', Button);
@@ -2275,11 +2275,11 @@ Dynamic imports enable the loading of multiple items as needed, streamlining the
 With @primevue/icons for icons and primevue for components (except Editor and Chart), multiple items can be imported together.
 
 ```vue
-import { Button, InputText } from 'primevue';
+import { Button, InputText } from 'pylonvue';
 import { SearchIcon, BellIcon } from '@primevue/icons';
 
 <script setup>
-import * as PrimeVue from 'primevue';
+import * as PrimeVue from 'pylonvue';
 
 const items = [
     { as: 'Button', class: 'my-button-class' },
@@ -2616,10 +2616,10 @@ const tabs = ref([
 **Basic Usage:**
 
 ```vue
-import Accordion from 'primevue/accordion';
-import AccordionPanel from 'primevue/accordionpanel';
-import AccordionHeader from 'primevue/accordionheader';
-import AccordionContent from 'primevue/accordioncontent';
+import Accordion from 'pylonvue/accordion';
+import AccordionPanel from 'pylonvue/accordionpanel';
+import AccordionHeader from 'pylonvue/accordionheader';
+import AccordionContent from 'pylonvue/accordioncontent';
 ```
 
 ## Multiple
@@ -3026,7 +3026,7 @@ Animation classes are defined with the enterClass and leaveClass properties. Thi
 **Basic Usage:**
 
 ```vue
-import AnimateOnScroll from 'primevue/animateonscroll';
+import AnimateOnScroll from 'pylonvue/animateonscroll';
 
 app.directive('animateonscroll', AnimateOnScroll);
 ```
@@ -3370,7 +3370,7 @@ AutoComplete integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref, onMounted } from "vue";
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 import { CountryService } from "@/service/CountryService";
 
@@ -3552,7 +3552,7 @@ const search = (event) => {
 **Basic Usage:**
 
 ```vue
-import AutoComplete from 'primevue/autocomplete';
+import AutoComplete from 'pylonvue/autocomplete';
 ```
 
 ## Invalid
@@ -4195,8 +4195,8 @@ Use the image property to display an image as an Avatar.
 **Basic Usage:**
 
 ```vue
-import Avatar from 'primevue/avatar';
-import AvatarGroup from 'primevue/avatargroup';   //Optional for grouping
+import Avatar from 'pylonvue/avatar';
+import AvatarGroup from 'pylonvue/avatargroup';   //Optional for grouping
 ```
 
 ## Label
@@ -4372,8 +4372,8 @@ Buttons have built-in support for badges to display a badge inline.
 
 ```vue
 // import as component
-import Badge from 'primevue/badge';
-import OverlayBadge from 'primevue/overlaybadge';
+import Badge from 'pylonvue/badge';
+import OverlayBadge from 'pylonvue/overlaybadge';
 ```
 
 ## Overlay
@@ -4626,7 +4626,7 @@ const blockDocument = () => {
 **Basic Usage:**
 
 ```vue
-import BlockUI from 'primevue/blockui';
+import BlockUI from 'pylonvue/blockui';
 ```
 
 ## Block U I
@@ -4691,7 +4691,7 @@ Breadcrumb requires a collection of menuitems as its model , the root item is de
 **Basic Usage:**
 
 ```vue
-import Breadcrumb from 'primevue/breadcrumb';
+import Breadcrumb from 'pylonvue/breadcrumb';
 ```
 
 ## Router
@@ -5128,7 +5128,7 @@ Icon of a button is specified with icon property and position is configured usin
 **Basic Usage:**
 
 ```vue
-import Button from 'primevue/button';
+import Button from 'pylonvue/button';
 ```
 
 ## Link
@@ -6037,7 +6037,7 @@ A simple Card is created with a title property along with the content as childre
 **Basic Usage:**
 
 ```vue
-import Card from 'primevue/card';
+import Card from 'pylonvue/card';
 ```
 
 ## Card
@@ -6287,7 +6287,7 @@ const getSeverity = (status) => {
 **Basic Usage:**
 
 ```vue
-import Carousel from 'primevue/carousel';
+import Carousel from 'pylonvue/carousel';
 ```
 
 ## Responsive
@@ -7147,7 +7147,7 @@ CascadeSelect integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from "vue";
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -7363,7 +7363,7 @@ const countries = ref([
 **Basic Usage:**
 
 ```vue
-import CascadeSelect from 'primevue/cascadeselect';
+import CascadeSelect from 'pylonvue/cascadeselect';
 ```
 
 ## Invalid
@@ -8231,7 +8231,7 @@ const setChartOptions = () => {
 **Basic Usage:**
 
 ```vue
-import Chart from 'primevue/chart';
+import Chart from 'pylonvue/chart';
 ```
 
 ## Line
@@ -9208,7 +9208,7 @@ Checkbox integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -9295,8 +9295,8 @@ const pizza = ref();
 **Basic Usage:**
 
 ```vue
-import Checkbox from 'primevue/checkbox';
-import CheckboxGroup from 'primevue/checkboxgroup';
+import Checkbox from 'pylonvue/checkbox';
+import CheckboxGroup from 'pylonvue/checkboxgroup';
 ```
 
 ## Indeterminate
@@ -9602,7 +9602,7 @@ The image property is used to display an image like an avatar.
 **Basic Usage:**
 
 ```vue
-import Chip from 'primevue/chip';
+import Chip from 'pylonvue/chip';
 ```
 
 ## StyleDoc
@@ -9834,7 +9834,7 @@ ColorPicker integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -9861,7 +9861,7 @@ const onFormSubmit = ({ valid }) => {
 **Basic Usage:**
 
 ```vue
-import ColorPicker from 'primevue/colorpicker';
+import ColorPicker from 'pylonvue/colorpicker';
 ```
 
 ## Inline
@@ -10047,8 +10047,8 @@ Headless mode is enabled by defining a container slot that lets you implement en
 </template>
 
 <script setup>
-import { useConfirm } from "primevue/useconfirm";
-import { useToast } from "primevue/usetoast";
+import { useConfirm } from "pylonvue/useconfirm";
+import { useToast } from "pylonvue/usetoast";
 
 const confirm = useConfirm();
 const toast = useToast();
@@ -10075,7 +10075,7 @@ const requireConfirmation = () => {
 **Basic Usage:**
 
 ```vue
-import ConfirmDialog from 'primevue/confirmdialog';
+import ConfirmDialog from 'pylonvue/confirmdialog';
 ```
 
 ## Position
@@ -10128,8 +10128,8 @@ The position property of the confirm options specifies the location of the Dialo
 </template>
 
 <script setup>
-import { useConfirm } from "primevue/useconfirm";
-import { useToast } from "primevue/usetoast";
+import { useConfirm } from "pylonvue/useconfirm";
+import { useToast } from "pylonvue/usetoast";
 
 const confirm = useConfirm();
 const toast = useToast();
@@ -10200,8 +10200,8 @@ Templating allows customizing the message content.
 </template>
 
 <script setup>
-import { useConfirm } from "primevue/useconfirm";
-import { useToast } from "primevue/usetoast";
+import { useConfirm } from "pylonvue/useconfirm";
+import { useToast } from "pylonvue/usetoast";
 
 const confirm = useConfirm();
 const toast = useToast();
@@ -10358,8 +10358,8 @@ Headless mode is enabled by defining a container slot that lets you implement en
 </template>
 
 <script setup>
-import { useConfirm } from "primevue/useconfirm";
-import { useToast } from "primevue/usetoast";
+import { useConfirm } from "pylonvue/useconfirm";
+import { useToast } from "pylonvue/usetoast";
 
 const confirm = useConfirm();
 const toast = useToast();
@@ -10386,7 +10386,7 @@ const requireConfirmation = (event) => {
 **Basic Usage:**
 
 ```vue
-import ConfirmPopup from 'primevue/confirmpopup';
+import ConfirmPopup from 'pylonvue/confirmpopup';
 ```
 
 ## Template
@@ -10427,8 +10427,8 @@ Templating allows customizing the message content.
 </template>
 
 <script setup>
-import { useConfirm } from "primevue/useconfirm";
-import { useToast } from "primevue/usetoast";
+import { useConfirm } from "pylonvue/useconfirm";
+import { useToast } from "pylonvue/usetoast";
 
 const confirm = useConfirm();
 const toast = useToast();
@@ -10591,7 +10591,7 @@ The command property defines the callback to run when an item is activated by cl
 
 <script setup>
 import { ref } from 'vue';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 
 const toast = useToast();
 const selectedUser = ref();
@@ -10715,7 +10715,7 @@ const items = ref([
 **Basic Usage:**
 
 ```vue
-import ContextMenu from 'primevue/contextmenu';
+import ContextMenu from 'pylonvue/contextmenu';
 ```
 
 ## Router
@@ -11346,7 +11346,7 @@ DataTable has exclusive integration with ContextMenu using the contextMenu event
 
 <script setup>
 import { ref, onMounted } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'pylonvue/usetoast';
 import { ProductService } from '@/service/ProductService';
 
 onMounted(() => {
@@ -11604,10 +11604,10 @@ const products = ref();
 **Basic Usage:**
 
 ```vue
-import DataTable from 'primevue/datatable';
-import Column from 'primevue/column';
-import ColumnGroup from 'primevue/columngroup';   // optional
-import Row from 'primevue/row';                   // optional
+import DataTable from 'pylonvue/datatable';
+import Column from 'pylonvue/column';
+import ColumnGroup from 'pylonvue/columngroup';   // optional
+import Row from 'pylonvue/row';                   // optional
 ```
 
 ## LazyLoadDoc
@@ -11845,7 +11845,7 @@ Order of the columns and rows can be changed using drag and drop. Column reorder
 
 <script setup>
 import { ref, onMounted } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'pylonvue/usetoast';
 import { ProductService } from '@/service/ProductService';
 
 onMounted(() => {
@@ -12026,7 +12026,7 @@ Row expansion is controlled with expandedRows property. The column that has the 
 
 <script setup>
 import { ref, onMounted } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'pylonvue/usetoast';
 import { ProductService } from '@/service/ProductService';
 
 const products = ref();
@@ -12966,7 +12966,7 @@ DataView requires a value to display along with a list slot for item content.
 **Basic Usage:**
 
 ```vue
-import DataView from 'primevue/dataview';
+import DataView from 'pylonvue/dataview';
 ```
 
 ## Layout
@@ -14144,7 +14144,7 @@ DatePicker integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -14262,7 +14262,7 @@ const value = ref(null);
 **Basic Usage:**
 
 ```vue
-import DatePicker from 'primevue/datepicker';
+import DatePicker from 'pylonvue/datepicker';
 ```
 
 ## Inline
@@ -14976,7 +14976,7 @@ const onDataLoad = () => {
 **Basic Usage:**
 
 ```vue
-import DeferredContent from 'primevue/deferredcontent';
+import DeferredContent from 'pylonvue/deferredcontent';
 ```
 
 ## Deferred Content
@@ -15134,7 +15134,7 @@ const visible = ref(false);
 **Basic Usage:**
 
 ```vue
-import Dialog from 'primevue/dialog';
+import Dialog from 'pylonvue/dialog';
 ```
 
 ## Long Content
@@ -15762,7 +15762,7 @@ Children are rendered within the boundaries of the divider where location of the
 **Basic Usage:**
 
 ```vue
-import Divider from 'primevue/divider';
+import Divider from 'pylonvue/divider';
 ```
 
 ## Login
@@ -16087,8 +16087,8 @@ A mock desktop UI implemented with various components in addition to Dock.
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue';
-import { useToast } from 'primevue/usetoast';
-import TerminalService from 'primevue/terminalservice';
+import { useToast } from 'pylonvue/usetoast';
+import TerminalService from 'pylonvue/terminalservice';
 import { NodeService } from '@/service/NodeService';
 import { PhotoService } from '@/service/PhotoService';
 
@@ -16367,7 +16367,7 @@ Dock requires a collection of menuitems as its model and an icon template. Defau
 **Basic Usage:**
 
 ```vue
-import Dock from 'primevue/dock';
+import Dock from 'pylonvue/dock';
 ```
 
 ---
@@ -16836,7 +16836,7 @@ const visible = ref(false);
 **Basic Usage:**
 
 ```vue
-import Drawer from 'primevue/drawer';
+import Drawer from 'pylonvue/drawer';
 ```
 
 ## Position
@@ -17104,7 +17104,7 @@ DynamicDialog uses the Dialog component internally, visit dialog for more inform
 
 ```vue
 import ProductListDemo from './ProductListDemo';
-import { useDialog } from 'primevue/usedialog';
+import { useDialog } from 'pylonvue/usedialog';
 
 const dialog = useDialog();
 
@@ -17159,9 +17159,9 @@ A sample implementation to demonstrate loading components asynchronously, nested
 
 <script setup>
 import { markRaw, defineAsyncComponent } from 'vue';
-import { useDialog } from 'primevue/usedialog';
-import { useToast } from 'primevue/usetoast';
-import Button from 'primevue/button';
+import { useDialog } from 'pylonvue/usedialog';
+import { useToast } from 'pylonvue/usetoast';
+import Button from 'pylonvue/button';
 const ProductListDemo = defineAsyncComponent(() => import('./components/ProductListDemo.vue'));
 const FooterDemo = defineAsyncComponent(() => import('./components/FooterDemo.vue'));
 
@@ -17223,7 +17223,7 @@ const showProducts = () => {
 **Basic Usage:**
 
 ```vue
-import DynamicDialog from 'primevue/dynamicdialog';
+import DynamicDialog from 'pylonvue/dynamicdialog';
 ```
 
 ## OpenDialogDoc
@@ -17299,7 +17299,7 @@ Editor integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -17326,7 +17326,7 @@ const onFormSubmit = ({ valid }) => {
 **Basic Usage:**
 
 ```vue
-import Editor from 'primevue/editor';
+import Editor from 'pylonvue/editor';
 ```
 
 ## Quill
@@ -17528,7 +17528,7 @@ A simple Fieldset is created with a legend property along with the content as ch
 **Basic Usage:**
 
 ```vue
-import Fieldset from 'primevue/fieldset';
+import Fieldset from 'pylonvue/fieldset';
 ```
 
 ## Template
@@ -17731,7 +17731,7 @@ Advanced uploader provides dragdrop support, multi file uploads, auto uploading,
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 const toast = useToast();
 
 const onAdvancedUpload = () => {
@@ -17763,7 +17763,7 @@ When auto property is enabled, a file gets uploaded instantly after selection.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 const toast = useToast();
 
 const onUpload = () => {
@@ -17830,7 +17830,7 @@ function onFileSelect(event) {
 **Basic Usage:**
 
 ```vue
-import FileUpload from 'primevue/fileupload';
+import FileUpload from 'pylonvue/fileupload';
 ```
 
 ## Template
@@ -17964,8 +17964,8 @@ Uploader UI can be customized with templating.
 
 <script setup>
 import { ref } from 'vue';
-import { usePrimeVue } from 'primevue/config';
-import { useToast } from "primevue/usetoast";
+import { usePrimeVue } from 'pylonvue/config';
+import { useToast } from "pylonvue/usetoast";
 
 const $primevue = usePrimeVue();
 const toast = useToast();
@@ -18162,7 +18162,7 @@ FloatLabel is used by wrapping the input and its label.
 **Basic Usage:**
 
 ```vue
-import FloatLabel from 'primevue/floatlabel';
+import FloatLabel from 'pylonvue/floatlabel';
 ```
 
 ## Invalid
@@ -18364,7 +18364,7 @@ Components with the fluid option like InputText have the ability to span the ful
 **Basic Usage:**
 
 ```vue
-import Fluid from 'primevue/fluid';
+import Fluid from 'pylonvue/fluid';
 ```
 
 ## Fluid
@@ -18441,7 +18441,7 @@ FocusTrap is enabled by attaching the directive with the v- prefix.
 **Basic Usage:**
 
 ```vue
-import FocusTrap from 'primevue/focustrap';
+import FocusTrap from 'pylonvue/focustrap';
 
 app.directive('focustrap', FocusTrap);
 ```
@@ -18952,7 +18952,7 @@ const prev = () => {
 **Basic Usage:**
 
 ```vue
-import Galleria from 'primevue/galleria';
+import Galleria from 'pylonvue/galleria';
 ```
 
 ## ResponsiveDoc
@@ -19451,8 +19451,8 @@ const value = ref(null);
 **Basic Usage:**
 
 ```vue
-import IconField from 'primevue/iconfield';
-import InputIcon from 'primevue/inputicon';
+import IconField from 'pylonvue/iconfield';
+import InputIcon from 'pylonvue/inputicon';
 ```
 
 ## Sizes
@@ -19615,7 +19615,7 @@ IftaLabel is used by wrapping the input and its label.
 **Basic Usage:**
 
 ```vue
-import IftaLabel from 'primevue/iftalabel';
+import IftaLabel from 'pylonvue/iftalabel';
 ```
 
 ## Invalid
@@ -19724,7 +19724,7 @@ Image is used similar to the standard img element.
 **Basic Usage:**
 
 ```vue
-import Image from 'primevue/image';
+import Image from 'pylonvue/image';
 ```
 
 ## Preview
@@ -19931,7 +19931,7 @@ Images are defined using templating with left and right slots. Use the style or 
 **Basic Usage:**
 
 ```vue
-import ImageCompare from 'primevue/imagecompare';
+import ImageCompare from 'pylonvue/imagecompare';
 ```
 
 ## Responsive
@@ -20099,7 +20099,7 @@ Any content such as an image can be placed inside an Inplace.
 **Basic Usage:**
 
 ```vue
-import Inplace from 'primevue/inplace';
+import Inplace from 'pylonvue/inplace';
 ```
 
 ## Input
@@ -20573,8 +20573,8 @@ const value = ref(10);
 **Basic Usage:**
 
 ```vue
-import InputGroup from 'primevue/inputgroup';
-import InputGroupAddon from 'primevue/inputgroupaddon';
+import InputGroup from 'pylonvue/inputgroup';
+import InputGroupAddon from 'pylonvue/inputgroupaddon';
 ```
 
 ## Multiple
@@ -20871,7 +20871,7 @@ InputMask integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -20933,7 +20933,7 @@ const value = ref(null);
 **Basic Usage:**
 
 ```vue
-import InputMask from 'primevue/inputmask';
+import InputMask from 'pylonvue/inputmask';
 ```
 
 ## Invalid
@@ -21496,7 +21496,7 @@ InputNumber integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -21557,7 +21557,7 @@ const value = ref(1);
 **Basic Usage:**
 
 ```vue
-import InputNumber from 'primevue/inputnumber';
+import InputNumber from 'pylonvue/inputnumber';
 ```
 
 ## Invalid
@@ -21994,7 +21994,7 @@ InputOtp integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -22021,7 +22021,7 @@ const onFormSubmit = ({ valid }) => {
 **Basic Usage:**
 
 ```vue
-import InputOtp from 'primevue/inputotp';
+import InputOtp from 'pylonvue/inputotp';
 ```
 
 ## Integer Only
@@ -22529,7 +22529,7 @@ InputText integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -22629,7 +22629,7 @@ const value = ref(null);
 **Basic Usage:**
 
 ```vue
-import InputText from 'primevue/inputtext';
+import InputText from 'pylonvue/inputtext';
 ```
 
 ## Invalid
@@ -22998,7 +22998,7 @@ KeyFilter is a directive and do not require any accessibility features.
 **Basic Usage:**
 
 ```vue
-import KeyFilter from 'primevue/keyfilter';
+import KeyFilter from 'pylonvue/keyfilter';
 
 app.directive('keyfilter', KeyFilter);
 ```
@@ -23259,7 +23259,7 @@ Knob integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 
@@ -23287,7 +23287,7 @@ const onFormSubmit = ({ valid }) => {
 **Basic Usage:**
 
 ```vue
-import Knob from 'primevue/knob';
+import Knob from 'pylonvue/knob';
 ```
 
 ## Min/Max
@@ -23730,7 +23730,7 @@ Listbox integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -23836,7 +23836,7 @@ const groupedCities = ref([
 **Basic Usage:**
 
 ```vue
-import Listbox from 'primevue/listbox';
+import Listbox from 'pylonvue/listbox';
 ```
 
 ## Invalid
@@ -24280,7 +24280,7 @@ The command property of a menuitem defines the callback to run when an item is a
 **Basic Usage:**
 
 ```vue
-import MegaMenu from 'primevue/megamenu';
+import MegaMenu from 'pylonvue/megamenu';
 ```
 
 ## Router
@@ -24690,7 +24690,7 @@ The command property defines the callback to run when an item is activated by cl
 
 <script setup>
 import { ref } from "vue";
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 
 const toast = useToast();
 
@@ -24774,7 +24774,7 @@ const items = ref([
 **Basic Usage:**
 
 ```vue
-import Menu from 'primevue/menu';
+import Menu from 'pylonvue/menu';
 ```
 
 ## Popup
@@ -25103,7 +25103,7 @@ The command property defines the callback to run when an item is activated by cl
 
 <script setup>
 import { ref } from "vue";
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 
 const toast = useToast();
 
@@ -25168,7 +25168,7 @@ const items = ref([
 **Basic Usage:**
 
 ```vue
-import Menubar from 'primevue/menubar';
+import Menubar from 'pylonvue/menubar';
 ```
 
 ## Router
@@ -25520,7 +25520,7 @@ Icon property and the icon slots are available to customize the icon of the mess
 **Basic Usage:**
 
 ```vue
-import Message from 'primevue/message';
+import Message from 'pylonvue/message';
 ```
 
 ## Life
@@ -25890,7 +25890,7 @@ const value = ref([
 **Basic Usage:**
 
 ```vue
-import MeterGroup from 'primevue/metergroup';
+import MeterGroup from 'pylonvue/metergroup';
 ```
 
 ## Label
@@ -26487,7 +26487,7 @@ const cities = ref([
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -26642,7 +26642,7 @@ const cities = ref([
 **Basic Usage:**
 
 ```vue
-import MultiSelect from 'primevue/multiselect';
+import MultiSelect from 'pylonvue/multiselect';
 ```
 
 ## Invalid
@@ -27130,7 +27130,7 @@ OrderList requires an array as its value bound with the v-model directive and op
 **Basic Usage:**
 
 ```vue
-import OrderList from 'primevue/orderlist';
+import OrderList from 'pylonvue/orderlist';
 ```
 
 ## Template
@@ -27401,7 +27401,7 @@ const data = ref({
 **Basic Usage:**
 
 ```vue
-import OrganizationChart from 'primevue/organizationchart';
+import OrganizationChart from 'pylonvue/organizationchart';
 ```
 
 ## Selection
@@ -27838,7 +27838,7 @@ Headless mode is enabled by defining a container slot that lets you implement en
 **Basic Usage:**
 
 ```vue
-import Paginator from 'primevue/paginator';
+import Paginator from 'pylonvue/paginator';
 ```
 
 ## Responsive
@@ -28044,7 +28044,7 @@ A simple Panel is created with a header property along with the content as child
 **Basic Usage:**
 
 ```vue
-import Panel from 'primevue/panel';
+import Panel from 'pylonvue/panel';
 ```
 
 ## Template
@@ -28118,9 +28118,9 @@ Header, icons and footer sections of the panel are customizable via templating.
 
 <script setup>
 import { ref } from 'vue';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { useRouter } from 'vue-router';
-import Menu from 'primevue/menu';
+import Menu from 'pylonvue/menu';
 
 const menu = ref(null);
 const toast = useToast();
@@ -28301,7 +28301,7 @@ The command property defines the callback to run when an item is activated by cl
 
 <script setup>
 import { ref } from "vue";
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 
 const toast = useToast();
 
@@ -28492,7 +28492,7 @@ const expandNode = (node) => {
 **Basic Usage:**
 
 ```vue
-import PanelMenu from 'primevue/panelmenu';
+import PanelMenu from 'pylonvue/panelmenu';
 ```
 
 ## Multiple
@@ -29043,7 +29043,7 @@ InputText is used with the v-model property.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -29116,7 +29116,7 @@ const value = ref(null);
 **Basic Usage:**
 
 ```vue
-import Password from 'primevue/password';
+import Password from 'pylonvue/password';
 ```
 
 ## Invalid
@@ -29697,7 +29697,7 @@ PickList requires a multidimensional array as its value bound with the v-model d
 **Basic Usage:**
 
 ```vue
-import PickList from 'primevue/picklist';
+import PickList from 'pylonvue/picklist';
 ```
 
 ## Template
@@ -30025,7 +30025,7 @@ Place the Popover outside of the data iteration components to avoid rendering it
 
 <script setup>
 import { ref, onMounted, nextTick } from "vue";
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { ProductService } from '@/service/ProductService';
 
 onMounted(() => {
@@ -30097,7 +30097,7 @@ const getSeverity = (product) => {
 **Basic Usage:**
 
 ```vue
-import Popover from 'primevue/popover';
+import Popover from 'pylonvue/popover';
 ```
 
 ## Select Data
@@ -30277,7 +30277,7 @@ Value is reactive so updating it dynamically changes the bar as well.
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from "vue";
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 
 onMounted(() => {
     startProgress();
@@ -30313,7 +30313,7 @@ const endProgress = () => {
 **Basic Usage:**
 
 ```vue
-import ProgressBar from 'primevue/progressbar';
+import ProgressBar from 'pylonvue/progressbar';
 ```
 
 ## Indeterminate
@@ -30473,7 +30473,7 @@ ProgressSpinner can be customized with styling property like style , strokeWidth
 **Basic Usage:**
 
 ```vue
-import ProgressSpinner from 'primevue/progressspinner';
+import ProgressSpinner from 'pylonvue/progressspinner';
 ```
 
 ## Progress Spinner
@@ -30709,7 +30709,7 @@ RadioButton integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -30798,8 +30798,8 @@ const ingredient = ref('');
 **Basic Usage:**
 
 ```vue
-import RadioButton from 'primevue/radiobutton';
-import RadioButtonGroup from 'primevue/radiobuttongroup';
+import RadioButton from 'pylonvue/radiobutton';
+import RadioButtonGroup from 'pylonvue/radiobuttongroup';
 ```
 
 ## Invalid
@@ -31055,7 +31055,7 @@ Rating integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -31082,7 +31082,7 @@ const onFormSubmit = ({ valid }) => {
 **Basic Usage:**
 
 ```vue
-import Rating from 'primevue/rating';
+import Rating from 'pylonvue/rating';
 ```
 
 ## Number of Stars
@@ -31269,7 +31269,7 @@ mounted() {
 <summary>Composition API Example</summary>
 
 ```vue
-import { usePrimeVue } from 'primevue/config';
+import { usePrimeVue } from 'pylonvue/config';
 
 const PrimeVue = usePrimeVue();
 
@@ -31450,7 +31450,7 @@ Scrollbar visuals can be styled for a unified look across different platforms.
 **Basic Usage:**
 
 ```vue
-import ScrollPanel from 'primevue/scrollpanel';
+import ScrollPanel from 'pylonvue/scrollpanel';
 ```
 
 ## Scroll Panel
@@ -31573,7 +31573,7 @@ Setting the target property to parent binds ScrollTop to its parent element that
 **Basic Usage:**
 
 ```vue
-import ScrollTop from 'primevue/scrolltop';
+import ScrollTop from 'pylonvue/scrolltop';
 ```
 
 ## Scroll Top
@@ -32007,7 +32007,7 @@ const cities = ref([
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -32161,7 +32161,7 @@ const cities = ref([
 **Basic Usage:**
 
 ```vue
-import Select from 'primevue/select';
+import Select from 'pylonvue/select';
 ```
 
 ## Invalid
@@ -32767,7 +32767,7 @@ SelectButton integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -32794,7 +32794,7 @@ const onFormSubmit = ({ valid }) => {
 **Basic Usage:**
 
 ```vue
-import SelectButton from 'primevue/selectbutton';
+import SelectButton from 'pylonvue/selectbutton';
 ```
 
 ## Invalid
@@ -33124,7 +33124,7 @@ const products = ref(new Array(4));
 **Basic Usage:**
 
 ```vue
-import Skeleton from 'primevue/skeleton';
+import Skeleton from 'pylonvue/skeleton';
 ```
 
 ## List
@@ -33459,7 +33459,7 @@ Slider integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -33486,7 +33486,7 @@ const onFormSubmit = ({ valid }) => {
 **Basic Usage:**
 
 ```vue
-import Slider from 'primevue/slider';
+import Slider from 'pylonvue/slider';
 ```
 
 ## Input
@@ -33718,7 +33718,7 @@ Items can be displayed around the button when type is set to circle . Additional
 
 <script setup>
 import { ref } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'pylonvue/usetoast';
 import { useRouter } from 'vue-router';
 
 const toast = useToast();
@@ -33770,7 +33770,7 @@ const items = ref([
 **Basic Usage:**
 
 ```vue
-import SpeedDial from 'primevue/speeddial';
+import SpeedDial from 'pylonvue/speeddial';
 ```
 
 ## Linear
@@ -33804,7 +33804,7 @@ SpeedDial items are defined with the model property based on MenuModel API. Defa
 
 <script setup>
 import { ref } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'pylonvue/usetoast';
 import { useRouter } from 'vue-router';
 
 const toast = useToast();
@@ -33875,7 +33875,7 @@ Adding mask property displays a modal layer behind the popup items.
 
 <script setup>
 import { ref } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'pylonvue/usetoast';
 import { useRouter } from 'vue-router';
 
 const toast = useToast();
@@ -33953,7 +33953,7 @@ Setting type as quarter-circle displays the items at one of four corners of a bu
 
 <script setup>
 import { ref } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'pylonvue/usetoast';
 import { useRouter } from 'vue-router';
 
 const toast = useToast();
@@ -34029,7 +34029,7 @@ When type is defined as semi-circle , items are displayed in a half-circle aroun
 
 <script setup>
 import { ref } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'pylonvue/usetoast';
 import { useRouter } from 'vue-router';
 
 const toast = useToast();
@@ -34135,7 +34135,7 @@ SpeedDial offers item customization with the item template that receives the men
 
 <script setup>
 import { ref } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'pylonvue/usetoast';
 import { useRouter } from 'vue-router';
 
 const toast = useToast();
@@ -34209,7 +34209,7 @@ Items display a tooltip on hover when a standalone Tooltip is present with a tar
 
 <script setup>
 import { ref } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'pylonvue/usetoast';
 import { useRouter } from 'vue-router';
 
 const toast = useToast();
@@ -34371,7 +34371,7 @@ When disabled is present, the element cannot be edited and focused.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 const toast = useToast();
 
 const items = [
@@ -34427,7 +34427,7 @@ The buttons and menuitems have support to display icons.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 const toast = useToast();
 
 const items = [
@@ -34469,7 +34469,7 @@ const save = () => {
 **Basic Usage:**
 
 ```vue
-import SplitButton from 'primevue/splitbutton';
+import SplitButton from 'pylonvue/splitbutton';
 ```
 
 ## Nested
@@ -34606,7 +34606,7 @@ Outlined buttons display a border without a background initially.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 const toast = useToast();
 
 const items = [
@@ -34676,7 +34676,7 @@ Raised buttons display a shadow to indicate elevation.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 const toast = useToast();
 
 const items = [
@@ -34744,7 +34744,7 @@ Text buttons can be displayed as raised as well for elevation.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 const toast = useToast();
 
 const items = [
@@ -34814,7 +34814,7 @@ Rounded buttons have a circular border radius.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 const toast = useToast();
 
 const items = [
@@ -34884,7 +34884,7 @@ The severity property defines the variant of a button.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 const toast = useToast();
 
 const items = [
@@ -34944,7 +34944,7 @@ SplitButton provides small and large sizes as alternatives to the standard.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 const toast = useToast();
 
 const items = [
@@ -35010,7 +35010,7 @@ Custom content inside a button is defined as children.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 const toast = useToast();
 
 const items = [
@@ -35078,7 +35078,7 @@ Text buttons are displayed as textual elements.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 const toast = useToast();
 
 const items = [
@@ -35218,8 +35218,8 @@ Splitter requires two SplitterPanel components as children which are displayed h
 **Basic Usage:**
 
 ```vue
-import Splitter from 'primevue/splitter';
-import SplitterPanel from 'primevue/splitterpanel';
+import Splitter from 'pylonvue/splitter';
+import SplitterPanel from 'pylonvue/splitterpanel';
 ```
 
 ## Nested
@@ -35493,12 +35493,12 @@ Stepper consists of a combination of StepList , Step , StepPanels and StepPanel 
 **Basic Usage:**
 
 ```vue
-import Stepper from 'primevue/stepper';
-import StepList from 'primevue/steplist';
-import StepPanels from 'primevue/steppanels';
-import StepItem from 'primevue/stepitem';
-import Step from 'primevue/step';
-import StepPanel from 'primevue/steppanel';
+import Stepper from 'pylonvue/stepper';
+import StepList from 'pylonvue/steplist';
+import StepPanels from 'pylonvue/steppanels';
+import StepItem from 'pylonvue/stepitem';
+import Step from 'pylonvue/step';
+import StepPanel from 'pylonvue/steppanel';
 ```
 
 ## Linear
@@ -36225,7 +36225,7 @@ When hideOnResize is enabled, the leave animation is triggered automatically whe
 **Basic Usage:**
 
 ```vue
-import StyleClass from 'primevue/styleclass';
+import StyleClass from 'pylonvue/styleclass';
 
 app.directive('styleclass', StyleClass);
 ```
@@ -36531,11 +36531,11 @@ const tabs = ref([
 **Basic Usage:**
 
 ```vue
-import Tabs from 'primevue/tabs';
-import TabList from 'primevue/tablist';
-import Tab from 'primevue/tab';
-import TabPanels from 'primevue/tabpanels';
-import TabPanel from 'primevue/tabpanel';
+import Tabs from 'pylonvue/tabs';
+import TabList from 'pylonvue/tablist';
+import Tab from 'pylonvue/tab';
+import TabPanels from 'pylonvue/tabpanels';
+import TabPanel from 'pylonvue/tabpanel';
 ```
 
 ## Scrollable
@@ -36884,7 +36884,7 @@ A font icon next to the value can be displayed with the icon property.
 **Basic Usage:**
 
 ```vue
-import Tag from 'primevue/tag';
+import Tag from 'pylonvue/tag';
 ```
 
 ## Pill
@@ -37087,8 +37087,8 @@ Commands are processed using an EventBus implementation called TerminalService .
 **Basic Usage:**
 
 ```vue
-import Terminal from 'primevue/terminal';
-import TerminalService from 'primevue/terminalservice'
+import Terminal from 'pylonvue/terminal';
+import TerminalService from 'pylonvue/terminalservice'
 ```
 
 ## Terminal
@@ -37385,7 +37385,7 @@ Textarea integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -37446,7 +37446,7 @@ const value = ref(null);
 **Basic Usage:**
 
 ```vue
-import Textarea from 'primevue/textarea';
+import Textarea from 'pylonvue/textarea';
 ```
 
 ## Invalid
@@ -37830,7 +37830,7 @@ The command property defines the callback to run when an item is activated by cl
 
 <script setup>
 import { ref } from "vue";
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 
 const toast = useToast();
 
@@ -37895,7 +37895,7 @@ const items = ref([
 **Basic Usage:**
 
 ```vue
-import TieredMenu from 'primevue/tieredmenu';
+import TieredMenu from 'pylonvue/tieredmenu';
 ```
 
 ## Popup
@@ -38379,7 +38379,7 @@ const events = ref(['2020', '2021', '2022', '2023']);
 **Basic Usage:**
 
 ```vue
-import Timeline from 'primevue/timeline';
+import Timeline from 'pylonvue/timeline';
 ```
 
 ## Opposite
@@ -38669,7 +38669,7 @@ Headless mode is enabled by defining a container slot that lets you implement en
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { ref, onUnmounted } from 'vue';
 const toast = useToast();
 const visible = ref(false);
@@ -38713,7 +38713,7 @@ const show = () => {
 **Basic Usage:**
 
 ```vue
-import Toast from 'primevue/toast';
+import Toast from 'pylonvue/toast';
 ```
 
 ## Multiple
@@ -38739,7 +38739,7 @@ Multiple messages are displayed by passing an array to the show method.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 const toast = useToast();
 
 const showMultiple = () => {
@@ -38787,7 +38787,7 @@ A message can be targeted to a certain Toast component by matching the group key
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 const toast = useToast();
 
 const showTopLeft = () => {
@@ -38840,7 +38840,7 @@ The severity option specifies the type of the message.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 const toast = useToast();
 
 const showSuccess = () => {
@@ -38897,7 +38897,7 @@ A message disappears after the number of milliseconds defined in the life option
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 const toast = useToast();
 
 const showSticky = () => {
@@ -38956,7 +38956,7 @@ Custom content inside a message is defined with the message template.
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { ref } from 'vue';
 const toast = useToast();
 const visible = ref(false);
@@ -39270,7 +39270,7 @@ ToggleButton integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -39298,7 +39298,7 @@ const onFormSubmit = ({ valid }) => {
 **Basic Usage:**
 
 ```vue
-import ToggleButton from 'primevue/togglebutton';
+import ToggleButton from 'pylonvue/togglebutton';
 ```
 
 ## Invalid
@@ -39545,7 +39545,7 @@ ToggleSwitch integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();
@@ -39566,7 +39566,7 @@ const resolver = ref(zodResolver(
 **Basic Usage:**
 
 ```vue
-import ToggleSwitch from 'primevue/toggleswitch';
+import ToggleSwitch from 'pylonvue/toggleswitch';
 ```
 
 ## Invalid
@@ -39858,7 +39858,7 @@ A customized toolbar with navigation bar functionality.
 **Basic Usage:**
 
 ```vue
-import Toolbar from 'primevue/toolbar';
+import Toolbar from 'pylonvue/toolbar';
 ```
 
 ## Toolbar
@@ -40037,7 +40037,7 @@ Event to display the tooltip is defined as a modifier, default event is hover.
 **Basic Usage:**
 
 ```vue
-import Tooltip from 'primevue/tooltip';
+import Tooltip from 'pylonvue/tooltip';
 
 app.directive('tooltip', Tooltip);
 ```
@@ -40275,7 +40275,7 @@ An event is provided for each type of user interaction such as expand, collapse 
 <script setup>
 import { ref, onMounted } from 'vue';
 import { NodeService } from '@/service/NodeService';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 
 const nodes = ref(null);
 const selectedKey = ref(null);
@@ -40406,7 +40406,7 @@ onMounted(() => {
 **Basic Usage:**
 
 ```vue
-import Tree from 'primevue/tree';
+import Tree from 'pylonvue/tree';
 ```
 
 ## LazyDoc
@@ -41296,7 +41296,7 @@ TreeSelect is used with the v-model property.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 import { NodeService } from '/service/NodeService';
 
@@ -41395,7 +41395,7 @@ onMounted(() => {
 **Basic Usage:**
 
 ```vue
-import TreeSelect from 'primevue/treeselect';
+import TreeSelect from 'pylonvue/treeselect';
 ```
 
 ## Invalid
@@ -42083,7 +42083,7 @@ TreeTable has exclusive integration with ContextMenu using the contextMenu event
 
 <script setup>
 import { ref, onMounted } from 'vue';
-import { useToast } from 'primevue/usetoast';
+import { useToast } from 'pylonvue/usetoast';
 import { NodeService } from '@/service/NodeService';
 
 onMounted(() => {
@@ -42524,8 +42524,8 @@ const nodes = ref();
 **Basic Usage:**
 
 ```vue
-import TreeTable from 'primevue/treetable';
-import Column from 'primevue/column';
+import TreeTable from 'pylonvue/treetable';
+import Column from 'pylonvue/column';
 ```
 
 ## LazyLoadDoc
@@ -43184,7 +43184,7 @@ const items = ref(Array.from({ length: 100000 }).map((_, i) => \`Item #\${i}\`))
 **Basic Usage:**
 
 ```vue
-import VirtualScroller from 'primevue/virtualscroller';
+import VirtualScroller from 'pylonvue/virtualscroller';
 ```
 
 ## Lazy

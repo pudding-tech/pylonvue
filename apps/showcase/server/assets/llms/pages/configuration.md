@@ -6,13 +6,14 @@ Application wide configuration for PylonVue.
 
 Import the PylonVue plugin from `primevue/config` and register it before mounting your Vue app. The example below uses the Aura theme.
 
-Install PylonVue using the `primevue@npm:pylonvue@latest` package alias and `@primeuix/themes@2`, as described in the [Vite installation guide](/vite). The `primevue/...` import paths remain unchanged for compatibility.
+Install `pylonvue` and `@primeuix/themes@2`, as described in the [Vite installation guide](/vite). Existing applications can use the `primevue@npm:pylonvue@latest` alias to preserve their `primevue/...` imports and configuration.
 
-Each section below shows individual configuration options. Merge the options you need into the same plugin registration; call `app.use(PylonVue, options)` only once. In Nuxt, put these options under `primevue.options` instead, as shown in the [Nuxt guide](/nuxt).
+Each section below shows individual configuration options. Merge the options you need into the same plugin registration; call `app.use(PylonVue, options)` only once. In Nuxt, put these options under `primevue.options` instead,
+as shown in the [Nuxt guide](/nuxt).
 
 ```js
 import { createApp } from 'vue';
-import PylonVue from 'primevue/config';
+import PylonVue from 'pylonvue/config';
 import Aura from '@primeuix/themes/aura';
 import App from './App.vue';
 
@@ -46,7 +47,8 @@ app.use(PylonVue, {
 
 ## Unstyled
 
-Enable `unstyled` to provide your own component styles, for example with Tailwind CSS or Bootstrap. Use this as an alternative to the theme preset configuration. See [unstyled mode](/theming/unstyled) for more information.
+Enable `unstyled` to provide your own component styles, for example with Tailwind CSS or Bootstrap. Use this as an alternative to the theme preset configuration. See [unstyled mode](/theming/unstyled) for more
+information.
 
 ```js
 app.use(PylonVue, {
@@ -70,7 +72,8 @@ app.use(PylonVue, {
 
 ## Pass Through Options
 
-Use `ptOptions` to control how Pass Through sections and properties are combined. `mergeSections` includes sections from the shared configuration; `mergeProps` merges properties instead of replacing them. Their defaults are `true` and `false`, respectively.
+Use `ptOptions` to control how Pass Through sections and properties are combined. `mergeSections` includes sections from the shared configuration; `mergeProps` merges properties instead of replacing them. Their defaults are
+`true` and `false`, respectively.
 
 ```js
 app.use(PylonVue, {
@@ -147,12 +150,13 @@ app.use(PylonVue, {
 });
 ```
 
-The locale configuration is reactive. Call `usePrimeVue()` during component setup, then update the returned configuration in an event handler to change labels at runtime. The composable retains its original API name for compatibility.
+The locale configuration is reactive. Call `usePrimeVue()` during component setup, then update the returned configuration in an event handler to change labels at runtime. The composable retains its original API name for
+compatibility.
 
 ```vue
 <script setup>
-import Button from 'primevue/button';
-import { usePrimeVue } from 'primevue/config';
+import Button from 'pylonvue/button';
+import { usePrimeVue } from 'pylonvue/config';
 
 const pylonvue = usePrimeVue();
 
@@ -169,13 +173,14 @@ function changeToSpanish() {
 
 ### Repository
 
-Additional translations are available in the independently maintained [PrimeLocale repository](https://github.com/primefaces/primelocale). Use a locale compatible with PrimeVue v4 and pass its settings to `locale`.
+Additional translations are available in the independently maintained [PrimeLocale repository](https://github.com/primefaces/primelocale). Use a locale compatible with PrimeVue v4 and
+pass its settings to `locale`.
 
 ### API
 
 The table below lists component locale keys and their default English values. Configure them with the `locale` option or update them through `usePrimeVue()` from `primevue/config`.
 
-### Locale Options
+#### Locale Options
 
 | Key                          | Value                                                                                                                     |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------- |

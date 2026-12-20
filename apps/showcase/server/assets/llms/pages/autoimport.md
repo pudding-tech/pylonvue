@@ -6,14 +6,15 @@ On-demand PylonVue components with auto imports and tree-shaking.
 
 PylonVue components can be imported and registered individually, as in this `src/main.js` example. Auto imports generate those component imports from your templates instead.
 
-This guide builds on the [Vite setup](/vite): install `primevue@npm:pylonvue@latest` and `@primeuix/themes@2` first. Keep the package alias so generated `primevue/...` imports resolve to PylonVue. For Nuxt, use the [module's built-in auto imports](/nuxt#autoimport).
+This guide builds on the [Vite setup](/vite): install `pylonvue` and `@primeuix/themes@2` first. For an alias installation, your existing `PrimeVueResolver` configuration and `primevue/...` imports can stay unchanged. For
+Nuxt, use the [module's built-in auto imports](/nuxt#autoimport).
 
 ```js
 import { createApp } from 'vue';
-import PylonVue from 'primevue/config';
+import PylonVue from 'pylonvue/config';
 import Aura from '@primeuix/themes/aura';
-import InputText from 'primevue/inputtext';
-import Button from 'primevue/button';
+import InputText from 'pylonvue/inputtext';
+import Button from 'pylonvue/button';
 import App from './App.vue';
 
 const app = createApp(App);
@@ -31,9 +32,10 @@ app.mount('#app');
 
 ## Unplugin
 
-The [unplugin-vue-components](https://github.com/unplugin/unplugin-vue-components) build plugin can import PylonVue components and directives using `@primevue/auto-import-resolver`.
+The [unplugin-vue-components](https://github.com/unplugin/unplugin-vue-components) build plugin can import PylonVue components and directives using
+`@primevue/auto-import-resolver`.
 
-The resolver is a separate package maintained by PrimeVue. Use version `4.5.5`, which generates the import paths used by PylonVue 1.0.0. Its package name and `PrimeVueResolver` export remain unchanged.
+Use `PylonVueResolver` from `pylonvue/resolver` for a normal installation. It adapts PrimeVue's separately maintained resolver to generate `pylonvue/...` imports. Install the upstream resolver at version `4.5.5`. Alias installations can keep `PrimeVueResolver` from `@primevue/auto-import-resolver` without changing their existing configuration.
 
 ```sh
 # Using npm
@@ -52,13 +54,13 @@ Add the plugin and resolver to your existing `vite.config.js` or `vite.config.ts
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import Components from 'unplugin-vue-components/vite';
-import { PrimeVueResolver } from '@primevue/auto-import-resolver';
+import { PylonVueResolver } from 'pylonvue/resolver';
 
 export default defineConfig({
     plugins: [
         vue(),
         Components({
-            resolvers: [PrimeVueResolver()],
+            resolvers: [PylonVueResolver()],
             directives: true,
             dts: 'src/components.d.ts'
         })
@@ -70,7 +72,7 @@ Keep the PylonVue plugin and theme configuration in `src/main.js`. Component imp
 
 ```js
 import { createApp } from 'vue';
-import PylonVue from 'primevue/config';
+import PylonVue from 'pylonvue/config';
 import Aura from '@primeuix/themes/aura';
 import App from './App.vue';
 
@@ -100,4 +102,5 @@ const name = ref('');
 </template>
 ```
 
-The build plugin generates `src/components.d.ts` for editor and TypeScript support. Include that file in your TypeScript configuration if your existing include patterns do not already cover it. See the [plugin documentation](https://github.com/unplugin/unplugin-vue-components#configuration) for options such as component directories and namespaces.
+The build plugin generates `src/components.d.ts` for editor and TypeScript support. Include that file in your TypeScript configuration if your existing include patterns do not already cover it. See the
+[plugin documentation](https://github.com/unplugin/unplugin-vue-components#configuration) for options such as component directories and namespaces.

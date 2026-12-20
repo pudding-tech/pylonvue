@@ -5,7 +5,7 @@ InputNumber is an input component to provide numerical input.
 ## Import
 
 ```javascript
-import InputNumber from 'primevue/inputnumber';
+import InputNumber from 'pylonvue/inputnumber';
 ```
 
 ## Accessibility
@@ -323,7 +323,7 @@ InputNumber integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();

@@ -33,32 +33,32 @@
 
         <div dir="ltr">
             <template v-if="codeMode === 'basic' && importCode">
-                <pre v-code.script><code>{{ code.basic }}
+                <pre v-code.script><code>{{ exampleCode.basic }}
 </code></pre>
             </template>
 
             <template v-if="codeMode === 'basic' && format === 'css'">
-                <pre v-code.css><code>{{ code.basic }}
+                <pre v-code.css><code>{{ exampleCode.basic }}
 </code></pre>
             </template>
 
             <template v-if="codeMode === 'basic' && !importCode && !format">
-                <pre v-code><code>{{ code.basic }}
+                <pre v-code><code>{{ exampleCode.basic }}
 </code></pre>
             </template>
 
             <template v-if="codeMode !== 'basic' && codeLang === 'options'">
-                <pre v-code><code>{{ code.options }}
+                <pre v-code><code>{{ exampleCode.options }}
 </code></pre>
             </template>
 
             <template v-if="codeMode !== 'basic' && codeLang === 'composition'">
-                <pre v-code><code>{{ code.composition }}
+                <pre v-code><code>{{ exampleCode.composition }}
 </code></pre>
             </template>
 
             <template v-if="codeMode !== 'basic' && codeLang === 'data'">
-                <pre v-code.json><code>{{ code.data }}
+                <pre v-code.json><code>{{ exampleCode.data }}
 </code></pre>
             </template>
         </div>
@@ -68,6 +68,7 @@
 
 <script>
 import { useStackBlitz } from './codeeditor';
+import { normalizeExampleImports } from '../../utils/normalizeExampleImports.mjs';
 
 export default {
     inheritAttrs: false,
@@ -127,8 +128,13 @@ export default {
             codeLang: this.code['options'] ? 'composition' : 'basic'
         };
     },
+    computed: {
+        exampleCode() {
+            return normalizeExampleImports(this.code);
+        }
+    },
     mounted() {
-        this.embedded && useStackBlitz(this.codeLang, this.code['composition'], this.service, this.code.pages, this.dependencies, this.component, this.extFiles, this.embedded);
+        this.embedded && useStackBlitz(this.codeLang, this.exampleCode['composition'], this.service, this.exampleCode.pages, this.dependencies, this.component, this.extFiles, this.embedded);
     },
     methods: {
         toggleCodeMode(content) {
@@ -139,10 +145,10 @@ export default {
             this.codeLang = 'data';
         },
         async copyCode() {
-            await navigator.clipboard.writeText(this.code[this.codeLang]);
+            await navigator.clipboard.writeText(this.exampleCode[this.codeLang]);
         },
         showStackblitz() {
-            useStackBlitz(this.codeLang, this.code[this.codeLang === 'data' ? 'options' : this.codeLang], this.service, this.code.pages, this.dependencies, this.component, this.extFiles);
+            useStackBlitz(this.codeLang, this.exampleCode[this.codeLang === 'data' ? 'options' : this.codeLang], this.service, this.exampleCode.pages, this.dependencies, this.component, this.extFiles);
         }
     }
 };

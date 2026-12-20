@@ -5,8 +5,8 @@ Avatar represents people using icons, labels and images.
 ## Import
 
 ```javascript
-import Avatar from 'primevue/avatar';
-import AvatarGroup from 'primevue/avatargroup'; //Optional for grouping
+import Avatar from 'pylonvue/avatar';
+import AvatarGroup from 'pylonvue/avatargroup'; //Optional for grouping
 ```
 
 ## Accessibility

@@ -5,7 +5,7 @@ Dock is a navigation component consisting of menuitems.
 ## Import
 
 ```javascript
-import Dock from 'primevue/dock';
+import Dock from 'pylonvue/dock';
 ```
 
 ## Accessibility
@@ -78,8 +78,8 @@ A mock desktop UI implemented with various components in addition to Dock.
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue';
-import { useToast } from 'primevue/usetoast';
-import TerminalService from 'primevue/terminalservice';
+import { useToast } from 'pylonvue/usetoast';
+import TerminalService from 'pylonvue/terminalservice';
 import { NodeService } from '@/service/NodeService';
 import { PhotoService } from '@/service/PhotoService';
 

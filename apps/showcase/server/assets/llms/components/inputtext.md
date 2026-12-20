@@ -5,7 +5,7 @@ InputText is an extension to standard input element with theming.
 ## Import
 
 ```javascript
-import InputText from 'primevue/inputtext';
+import InputText from 'pylonvue/inputtext';
 ```
 
 ## Accessibility
@@ -207,7 +207,7 @@ InputText integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();

@@ -5,10 +5,10 @@ Accordion groups a collection of contents in panels.
 ## Import
 
 ```javascript
-import Accordion from 'primevue/accordion';
-import AccordionPanel from 'primevue/accordionpanel';
-import AccordionHeader from 'primevue/accordionheader';
-import AccordionContent from 'primevue/accordioncontent';
+import Accordion from 'pylonvue/accordion';
+import AccordionPanel from 'pylonvue/accordionpanel';
+import AccordionHeader from 'pylonvue/accordionheader';
+import AccordionContent from 'pylonvue/accordioncontent';
 ```
 
 ## Accessibility

@@ -6,48 +6,56 @@ Set up PylonVue in a Nuxt application.
 
 Use Node.js 22 (22.18 or later), Node.js 24 (24.11 or later), or Node.js 26 and later. These versions satisfy PylonVue's Node.js requirements.
 
-If you already have a Nuxt project, continue with Download. Otherwise, create a project with the [Nuxt installer](https://nuxt.com/docs/4.x/getting-started/installation) and follow its prompts to install dependencies.
-
-The examples below use Nuxt 4's `app/` directory. In a Nuxt 3 project with the classic directory structure, use the root `app.vue` instead of `app/app.vue`.
+If you already have a Nuxt project, continue with Download. Otherwise, create a project with the [Nuxt installer](https://nuxt.com/docs/4.x/getting-started/installation) and follow its
+prompts to install dependencies.
 
 ```sh
 npm create nuxt@latest my-app
 cd my-app
 ```
 
+The examples below use Nuxt 4's `app/` directory. In a Nuxt 3 project with the classic directory structure, use the root `app.vue` instead of `app/app.vue`.
+
 ## Download
 
-Install [PylonVue](https://www.npmjs.com/package/pylonvue) using the `primevue` package alias, together with the compatible version 2 theme presets.
+Install [PylonVue](https://www.npmjs.com/package/pylonvue), the version 2 theme presets, and the upstream Nuxt module used by the `pylonvue/nuxt` adapter.
 
-This Nuxt integration currently relies on PrimeVue's separate `@primevue/nuxt-module`, which is maintained independently of PylonVue. Use version `4.5.5`; PylonVue has independent version numbers, so its version does not need to match the module's.
+The adapter directs the module's generated component, directive, service, and style imports to this PylonVue installation. The Nuxt configuration key remains `primevue`.
 
-**Compatibility:** This setup has been verified with PylonVue `1.0.0`, Nuxt `4.7.1`, and `@primevue/nuxt-module 4.5.5`. Compatibility with future versions of PylonVue, Nuxt, or the upstream module is not guaranteed. Keep the module pinned to the tested version and check compatibility before upgrading.
-
-The package alias preserves `primevue/...` imports while loading PylonVue in your application. Keep the module name and its `primevue` configuration key unchanged.
+The upstream `@primevue/nuxt-module` is maintained independently. Keep it pinned to `4.5.5`; compatibility with future upstream versions is not guaranteed. PylonVue and the module have independent version numbers.
 
 ```sh
 # Using npm
-npm install primevue@npm:pylonvue@latest @primeuix/themes@2
+npm install pylonvue @primeuix/themes@2
 npm install --save-dev --save-exact @primevue/nuxt-module@4.5.5
 
 # Using yarn
-yarn add primevue@npm:pylonvue@latest @primeuix/themes@2
+yarn add pylonvue @primeuix/themes@2
 yarn add --dev --exact @primevue/nuxt-module@4.5.5
 
 # Using pnpm
-pnpm add primevue@npm:pylonvue@latest @primeuix/themes@2
+pnpm add pylonvue @primeuix/themes@2
 pnpm add -D -E @primevue/nuxt-module@4.5.5
+```
+
+For an existing PrimeVue v4 application, you can instead install PylonVue with the `primevue` alias. Existing `primevue/...` imports, plugin configuration, and compatible PrimeVue auto-import or Nuxt setup can stay unchanged, so you do not need to rewrite your application.
+
+With an alias installation, keep your existing `@primevue/nuxt-module` entry and `primevue` options. The examples below show the normal installation using `pylonvue/nuxt`.
+
+```sh
+npm install primevue@npm:pylonvue@latest @primeuix/themes@2
+npm install --save-dev --save-exact @primevue/nuxt-module@4.5.5
 ```
 
 ## Module
 
-Add `@primevue/nuxt-module` to the modules array in `nuxt.config.ts`. The module installs the PylonVue plugin and integrates its components, directives, and server-rendered styles with Nuxt.
+Add `pylonvue/nuxt` to the modules array in `nuxt.config.ts`. It wraps the installed upstream module and ensures its imports use PylonVue, including server-rendered styles. The module installs the plugin and integrates components and directives with Nuxt.
 
 Continue with Theme for styled components, or use the alternative Unstyled Mode configuration if you are supplying all component styles yourself.
 
-```ts
+```js
 export default defineNuxtConfig({
-    modules: ['@primevue/nuxt-module']
+    modules: ['pylonvue/nuxt']
 });
 ```
 
@@ -55,11 +63,11 @@ export default defineNuxtConfig({
 
 For styled components, configure a preset such as Aura from `@primeuix/themes`. Replace the previous `nuxt.config.ts` example with this configuration.
 
-```ts
+```js
 import Aura from '@primeuix/themes/aura';
 
 export default defineNuxtConfig({
-    modules: ['@primevue/nuxt-module'],
+    modules: ['pylonvue/nuxt'],
     primevue: {
         options: {
             theme: {
@@ -76,9 +84,9 @@ As an alternative to the themed setup above, enable unstyled mode when providing
 
 See [Unstyled mode](/theming/unstyled) for more information.
 
-```ts
+```js
 export default defineNuxtConfig({
-    modules: ['@primevue/nuxt-module'],
+    modules: ['pylonvue/nuxt'],
     primevue: {
         options: {
             unstyled: true
@@ -91,13 +99,13 @@ export default defineNuxtConfig({
 
 The module makes PylonVue components available automatically. Replace `app/app.vue` with the following example; no component import or separate Nuxt plugin is needed.
 
-Start Nuxt and open the URL it prints.
-
 ```vue
 <template>
     <Button label="PylonVue is ready" />
 </template>
 ```
+
+Start Nuxt and open the URL it prints.
 
 ```sh
 npm run dev
@@ -105,13 +113,11 @@ npm run dev
 
 ## Configuration
 
-Keep the compatibility key `primevue` in nuxt.config.ts. The following options configure PylonVue through the official v4 module.
-
 ### usePrimeVue
 
 The module installs the PylonVue plugin by default. The compatibility option is still named usePrimeVue. Set it to false only when registering the plugin yourself.
 
-```ts
+```js
 export default defineNuxtConfig({
     primevue: {
         usePrimeVue: true
@@ -121,9 +127,9 @@ export default defineNuxtConfig({
 
 ### options
 
-Main configuration settings of PylonVue, refer to the [configuration](/configuration) documentation for details.
+Main configuration settings of PylonVue, refer to the configuration documentation for details.
 
-```ts
+```js
 import Aura from '@primeuix/themes/aura';
 
 export default defineNuxtConfig({
@@ -149,9 +155,7 @@ export default defineNuxtConfig({
 
 The module enables automatic component and directive imports by default. Set `autoImport` to `false` for explicit registration, using the `components` and `directives` include/exclude options below.
 
-Use the `prefix` option to customize component and directive names.
-
-```ts
+```js
 export default defineNuxtConfig({
     primevue: {
         autoImport: true
@@ -159,7 +163,9 @@ export default defineNuxtConfig({
 });
 ```
 
-```ts
+Use the `prefix` option to customize component and directive names.
+
+```js
 export default defineNuxtConfig({
     primevue: {
         autoImport: false,
@@ -179,9 +185,7 @@ export default defineNuxtConfig({
 
 Configures the global pass through import path.
 
-In Nuxt 4, `app/passthrough/mycustompt.js` defines and exports the configuration.
-
-```ts
+```js
 export default defineNuxtConfig({
     primevue: {
         importPT: { from: '@/passthrough/mycustompt.js' }
@@ -189,7 +193,9 @@ export default defineNuxtConfig({
 });
 ```
 
-```ts
+In Nuxt 4, `app/passthrough/mycustompt.js` defines and exports the configuration.
+
+```js
 const MyCustomPT = {
     button: {
         root: 'my-button'
@@ -203,9 +209,7 @@ export default MyCustomPT;
 
 Configures the theme configuration path for the customizations of a theme in styled mode.
 
-In Nuxt 4, `app/themes/mytheme.js` contains the theme configuration.
-
-```ts
+```js
 export default defineNuxtConfig({
     primevue: {
         importTheme: { from: '@/themes/mytheme.js' }
@@ -213,7 +217,9 @@ export default defineNuxtConfig({
 });
 ```
 
-```ts
+In Nuxt 4, `app/themes/mytheme.js` contains the theme configuration.
+
+```js
 import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
 
@@ -249,15 +255,7 @@ When `autoImport` is disabled, use the `include` and `exclude` for manual regist
 
 The components to import and register are defined with the `include` option using a string array. When the value is ignored or set using the `*` alias, all of the components are registered.
 
-In case all components are imported, particular components can still be excluded with the `exclude` option.
-
-By default, for compatibility reasons, Chart and Editor components are excluded. To include them simply set the `exclude` option to an empty list.
-
-Use the `prefix` option to give a prefix to the registered component names.
-
-Component registration can be customized further by implementing the `name` function that gets an object representing the import metadata. `name` is the label of the component, `as` is the default export name and `from` is the import path.
-
-```ts
+```js
 export default defineNuxtConfig({
     primevue: {
         components: {
@@ -267,7 +265,9 @@ export default defineNuxtConfig({
 });
 ```
 
-```ts
+In case all components are imported, particular components can still be excluded with the `exclude` option.
+
+```js
 export default defineNuxtConfig({
     primevue: {
         components: {
@@ -278,7 +278,9 @@ export default defineNuxtConfig({
 });
 ```
 
-```ts
+By default, for compatibility reasons, Chart and Editor components are excluded. To include them simply set the `exclude` option to an empty list.
+
+```js
 export default defineNuxtConfig({
     primevue: {
         components: {
@@ -288,7 +290,9 @@ export default defineNuxtConfig({
 });
 ```
 
-```ts
+Use the `prefix` option to give a prefix to the registered component names.
+
+```js
 export default defineNuxtConfig({
     primevue: {
         components: {
@@ -299,7 +303,10 @@ export default defineNuxtConfig({
 });
 ```
 
-```ts
+Component registration can be customized further by implementing the `name` function that gets an object representing the import metadata. `name` is the label of the component, `as` is the default export name and
+`from` is the import path.
+
+```js
 export default defineNuxtConfig({
     primevue: {
         components: {
@@ -318,9 +325,7 @@ When `autoImport` is disabled, use the `include` and `exclude` for manual regist
 
 The names of the directives to import and register are provided using the `include` property. When the value is ignored or set using the `*` alias, all of the directives are registered.
 
-Similar to components, certain directives can be excluded and name registration can be customized.
-
-```ts
+```js
 export default defineNuxtConfig({
     primevue: {
         directives: {
@@ -330,7 +335,9 @@ export default defineNuxtConfig({
 });
 ```
 
-```ts
+Similar to components, certain directives can be excluded and name registration can be customized.
+
+```js
 export default defineNuxtConfig({
     primevue: {
         directives: {
@@ -341,7 +348,7 @@ export default defineNuxtConfig({
 });
 ```
 
-```ts
+```js
 export default defineNuxtConfig({
     primevue: {
         directives: {
@@ -356,7 +363,7 @@ export default defineNuxtConfig({
 
 Determines the composables to use, when default value is ignored or set as `*` all composables are imported.
 
-```ts
+```js
 export default defineNuxtConfig({
     primevue: {
         composables: {
@@ -371,6 +378,9 @@ export default defineNuxtConfig({
 With PylonVue running, explore the components and configuration options available in this fork.
 
 - [Browse components and directives](/components)
+
 - [Global configuration](/configuration)
+
 - [Customization of styles](/theming/styled)
+
 - [Pass through attributes](/passthrough)

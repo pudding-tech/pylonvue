@@ -5,7 +5,7 @@ Rating component is a star based selection input.
 ## Import
 
 ```javascript
-import Rating from 'primevue/rating';
+import Rating from 'pylonvue/rating';
 ```
 
 ## Accessibility
@@ -80,7 +80,7 @@ Rating integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref } from 'vue';
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 
 const toast = useToast();

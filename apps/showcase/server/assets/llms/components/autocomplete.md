@@ -5,7 +5,7 @@ AutoComplete is an input component that provides real-time suggestions when bein
 ## Import
 
 ```javascript
-import AutoComplete from 'primevue/autocomplete';
+import AutoComplete from 'pylonvue/autocomplete';
 ```
 
 ## Accessibility
@@ -326,7 +326,7 @@ AutoComplete integrates seamlessly with the PrimeVue Forms library.
 <script setup>
 import { ref, onMounted } from "vue";
 import { zodResolver } from '@primevue/forms/resolvers/zod';
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 import { z } from 'zod';
 import { CountryService } from "@/service/CountryService";
 
