@@ -12,18 +12,18 @@ export default {
             code: {
                 basic: `
 mounted() {
-    this.$primevue.config.ripple = true;
+    this.$pylonvue.config.ripple = true;
 }
 `,
                 options: `
 mounted() {
-    this.$primevue.config.ripple = true;
+    this.$pylonvue.config.ripple = true;
 }
 `,
                 composition: `
-import { usePrimeVue } from 'pylonvue/config';
+import { usePylonVue } from 'pylonvue/config';
 
-const PylonVue = usePrimeVue();
+const PylonVue = usePylonVue();
 
 PylonVue.config.ripple = true;
 `

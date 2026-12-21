@@ -130,7 +130,13 @@ import type { TreeTablePassThroughOptions } from 'primevue/treetable';
 import type { VirtualScrollerPassThroughOptions } from 'primevue/virtualscroller';
 
 export * from '@primevue/core/config';
-export { default } from '@primevue/core/config';
+export { default, usePrimeVue as usePylonVue } from '@primevue/core/config';
+
+declare module 'vue' {
+    interface ComponentCustomProperties {
+        $pylonvue: ReturnType<typeof import('@primevue/core/config').usePrimeVue>;
+    }
+}
 
 export interface PrimeVueConfiguration {
     ripple?: boolean;

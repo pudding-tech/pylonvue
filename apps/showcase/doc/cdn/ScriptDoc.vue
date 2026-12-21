@@ -16,7 +16,7 @@ export default {
             code: {
                 basic: `
 <script src="https://unpkg.com/vue@3.5.48/dist/vue.global.prod.js"><\/script>
-<script src="https://unpkg.com/pylonvue@1.0.0/umd/primevue.min.js"><\/script>
+<script src="https://unpkg.com/pylonvue@1.1.0/umd/primevue.min.js"><\/script>
 <script src="https://unpkg.com/@primeuix/themes@2.0.3/umd/aura.js"><\/script>
 `
             }

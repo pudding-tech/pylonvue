@@ -13,6 +13,7 @@ const PAGES_DIR = path.resolve(__dirname, '../pages');
 const API_DOC_PATH = path.resolve(__dirname, '../doc/common/apidoc/index.json');
 const OUTPUT_DIR = path.resolve(__dirname, '../server/assets/llms');
 const MCP_DATA_DIR = path.resolve(__dirname, '../../../packages/mcp/data');
+const { version: LIBRARY_VERSION } = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../../packages/primevue/package.json'), 'utf8'));
 
 // Mapping for components where route name doesn't match API interface name
 const COMPONENT_NAME_MAP = {
@@ -607,7 +608,7 @@ function writeDocFile(file, content) {
  */
 function generateJsonOutput(components, apiDocs, guidePages = []) {
     const output = {
-        version: '1.0.0',
+        version: LIBRARY_VERSION,
         generatedAt: new Date().toISOString().split('T')[0],
         components: components.map((comp) => {
             const apiDoc = apiDocs[comp.name.toLowerCase()];

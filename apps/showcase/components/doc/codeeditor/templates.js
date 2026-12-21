@@ -806,7 +806,7 @@ export default {
             }
         },
         onRippleChange(value) {
-            this.$primevue.config.ripple = value;
+            this.$pylonvue.config.ripple = value;
         },
         onPresetChange(value) {
             this.$appState.theme = value;
@@ -824,7 +824,7 @@ export default {
     },
     computed: {
         rippleActive() {
-            return this.$primevue.config.ripple;
+            return this.$pylonvue.config.ripple;
         }
     }
 };

@@ -16,6 +16,7 @@ const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, { encoding: 'utf
 
 pkgJson.version = packageJson.version;
 pkgJson.author = packageJson.author;
+pkgJson.contributors = packageJson.contributors;
 pkgJson.homepage = packageJson.homepage;
 pkgJson.license = packageJson.license;
 pkgJson.repository = { ...pkgJson.repository, ...packageJson.repository };

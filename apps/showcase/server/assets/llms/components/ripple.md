@@ -26,7 +26,7 @@ To start with, Ripple needs to be enabled globally. See the [Configuration API](
 
 ```vue
 mounted() {
-    this.$primevue.config.ripple = true;
+    this.$pylonvue.config.ripple = true;
 }
 ```
 
@@ -34,9 +34,9 @@ mounted() {
 <summary>Composition API Example</summary>
 
 ```vue
-import { usePrimeVue } from 'pylonvue/config';
+import { usePylonVue } from 'pylonvue/config';
 
-const PylonVue = usePrimeVue();
+const PylonVue = usePylonVue();
 
 PylonVue.config.ripple = true;
 ```

@@ -1,7 +1,13 @@
 {
     "name": "@primevue/metadata",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "PrimeTek Informatics",
+    "contributors": [
+        {
+            "name": "PuddingTech",
+            "url": "https://github.com/pudding-tech"
+        }
+    ],
     "description": "",
     "homepage": "https://primevue.org/",
     "license": "MIT",

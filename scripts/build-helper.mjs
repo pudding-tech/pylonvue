@@ -32,6 +32,7 @@ export function updatePackageJson(localPackageJson) {
 
     pkg.version = packageJson.version;
     pkg.author = packageJson.author;
+    pkg.contributors = packageJson.contributors;
     pkg.homepage = packageJson.homepage;
     pkg.license = packageJson.license;
     pkg.repository = { ...pkg.repository, ...packageJson.repository };

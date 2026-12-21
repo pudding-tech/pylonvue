@@ -19760,8 +19760,8 @@
         "functions": {
             "description": "Defines the custom functions used by the module.",
             "values": {
-                "usePrimeVue": {
-                    "name": "usePrimeVue",
+                "usePylonVue": {
+                    "name": "usePylonVue",
                     "parameters": [],
                     "returnType": "Object"
                 }

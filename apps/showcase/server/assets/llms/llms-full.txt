@@ -34,7 +34,7 @@ Application wide configuration for PylonVue.
 
 ## Import
 
-Import the PylonVue plugin from primevue/config and register it before mounting your Vue app. The example below uses the Aura theme. Install pylonvue and @primeuix/themes@2 , as described in the [Vite installation guide](/vite). Existing applications can use the primevue@npm:pylonvue@latest alias to preserve their primevue/... imports and configuration. Each section below shows individual configuration options. Merge the options you need into the same plugin registration; call app.use(PylonVue, options) only once. In Nuxt, put these options under primevue.options instead, as shown in the [Nuxt guide](/nuxt).
+Import the PylonVue plugin from pylonvue/config and register it before mounting your Vue app. The example below uses the Aura theme. Install pylonvue and @primeuix/themes@2 , as described in the [Vite installation guide](/vite). Existing applications can use the primevue@npm:pylonvue@latest alias to preserve their primevue/... imports and configuration. Each section below shows individual configuration options. Merge the options you need into the same plugin registration; call app.use(PylonVue, options) only once. In Nuxt, put these options under primevue.options instead, as shown in the [Nuxt guide](/nuxt). Use usePylonVue() from pylonvue/config to access reactive configuration during setup, or this.$pylonvue in the Options API. The original usePrimeVue() and $primevue names remain available and share the same configuration.
 
 ```vue
 import { createApp } from 'vue';
@@ -160,7 +160,7 @@ app.use(PylonVue, {
 
 ## Set Locale
 
-Set locale in the plugin options to override the default component labels and date settings. The example below changes the accept and reject labels; other locale values keep their defaults. The locale configuration is reactive. Call usePrimeVue() during component setup, then update the returned configuration in an event handler to change labels at runtime. The composable retains its original API name for compatibility.
+Set locale in the plugin options to override the default component labels and date settings. The example below changes the accept and reject labels; other locale values keep their defaults. The locale configuration is reactive. Call usePylonVue() during component setup, then update the returned configuration in an event handler to change labels at runtime.
 
 ```vue
 app.use(PylonVue, {
@@ -172,9 +172,9 @@ app.use(PylonVue, {
 
 <script setup>
 import Button from 'pylonvue/button';
-import { usePrimeVue } from 'pylonvue/config';
+import { usePylonVue } from 'pylonvue/config';
 
-const pylonvue = usePrimeVue();
+const pylonvue = usePylonVue();
 
 function changeToSpanish() {
     pylonvue.config.locale.accept = 'Aceptar';
@@ -193,7 +193,7 @@ Additional translations are available in the independently maintained [PrimeLoca
 
 ## API
 
-The table below lists component locale keys and their default English values. Configure them with the locale option or update them through usePrimeVue() from primevue/config . Locale Options Key Value startsWith Starts with contains Contains notContains Not contains endsWith Ends with equals Equals notEquals Not equals noFilter No Filter lt Less than lte Less than or equal to gt Greater than gte Greater than or equal to dateIs Date is dateIsNot Date is not dateBefore Date is before dateAfter Date is after clear Clear apply Apply matchAll Match All matchAny Match Any addRule Add Rule removeRule Remove Rule accept Yes reject No choose Choose upload Upload cancel Cancel completed Completed pending Pending fileSizeTypes ['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'] dayNames ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday' dayNamesShort ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat' dayNamesMin ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa' monthNames ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December' monthNamesShort ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec' chooseYear Choose Year chooseMonth Choose Month chooseDate Choose Date prevDecade Previous Decade nextDecade Next Decade prevYear Previous Year nextYear Next Year prevMonth Previous Month nextMonth Next Month prevHour Previous Hour nextHour Next Hour prevMinute Previous Minute nextMinute Next Minute prevSecond Previous Second nextSecond Next Second am am pm pm today Today weekHeader Wk firstDayOfWeek 0 showMonthAfterYear false dateFormat mm/dd/yy weak Weak medium Medium strong Strong passwordPrompt Enter a password searchMessage {0} results are available selectionMessage {0} items selected emptySelectionMessage No selected item emptySearchMessage No results found fileChosenMessage {0} files noFileChosenMessage No file chosen emptyMessage No available options aria.trueLabel True aria.falseLabel False aria.nullLabel Not Selected aria.star 1 star aria.stars {star} stars aria.selectAll All items selected aria.unselectAll All items unselected aria.close Close aria.previous Previous aria.next Next aria.navigation Navigation aria.scrollTop Scroll Top aria.moveTop Move Top aria.moveUp Move Up aria.moveDown Move Down aria.moveBottom Move Bottom aria.moveToTarget Move to Target aria.moveToSource Move to Source aria.moveAllToTarget Move All to Target aria.moveAllToSource Move All to Source aria.pageLabel Page {page} aria.firstPageLabel First Page aria.lastPageLabel Last Page aria.nextPageLabel Next Page aria.prevPageLabel Previous Page aria.rowsPerPageLabel Rows per page aria.jumpToPageDropdownLabel Jump to Page Dropdown aria.jumpToPageInputLabel Jump to Page Input aria.selectRow Row Selected aria.unselectRow Row Unselected aria.expandRow Row Expanded aria.collapseRow Row Collapsed aria.showFilterMenu Show Filter Menu aria.hideFilterMenu Hide Filter Menu aria.filterOperator Filter Operator aria.filterConstraint Filter Constraint aria.editRow Row Edit aria.saveEdit Save Edit aria.cancelEdit Cancel Edit aria.listView List View aria.gridView Grid View aria.slide Slide aria.slideNumber {slideNumber} aria.zoomImage Zoom Image aria.zoomIn Zoom In aria.zoomOut Zoom Out aria.rotateRight Rotate Right aria.rotateLeft Rotate Left
+The table below lists component locale keys and their default English values. Configure them with the locale option or update them through usePylonVue() from pylonvue/config . Locale Options Key Value startsWith Starts with contains Contains notContains Not contains endsWith Ends with equals Equals notEquals Not equals noFilter No Filter lt Less than lte Less than or equal to gt Greater than gte Greater than or equal to dateIs Date is dateIsNot Date is not dateBefore Date is before dateAfter Date is after clear Clear apply Apply matchAll Match All matchAny Match Any addRule Add Rule removeRule Remove Rule accept Yes reject No choose Choose upload Upload cancel Cancel completed Completed pending Pending fileSizeTypes ['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'] dayNames ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday' dayNamesShort ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat' dayNamesMin ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa' monthNames ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December' monthNamesShort ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec' chooseYear Choose Year chooseMonth Choose Month chooseDate Choose Date prevDecade Previous Decade nextDecade Next Decade prevYear Previous Year nextYear Next Year prevMonth Previous Month nextMonth Next Month prevHour Previous Hour nextHour Next Hour prevMinute Previous Minute nextMinute Next Minute prevSecond Previous Second nextSecond Next Second am am pm pm today Today weekHeader Wk firstDayOfWeek 0 showMonthAfterYear false dateFormat mm/dd/yy weak Weak medium Medium strong Strong passwordPrompt Enter a password searchMessage {0} results are available selectionMessage {0} items selected emptySelectionMessage No selected item emptySearchMessage No results found fileChosenMessage {0} files noFileChosenMessage No file chosen emptyMessage No available options aria.trueLabel True aria.falseLabel False aria.nullLabel Not Selected aria.star 1 star aria.stars {star} stars aria.selectAll All items selected aria.unselectAll All items unselected aria.close Close aria.previous Previous aria.next Next aria.navigation Navigation aria.scrollTop Scroll Top aria.moveTop Move Top aria.moveUp Move Up aria.moveDown Move Down aria.moveBottom Move Bottom aria.moveToTarget Move to Target aria.moveToSource Move to Source aria.moveAllToTarget Move All to Target aria.moveAllToSource Move All to Source aria.pageLabel Page {page} aria.firstPageLabel First Page aria.lastPageLabel Last Page aria.nextPageLabel Next Page aria.prevPageLabel Previous Page aria.rowsPerPageLabel Rows per page aria.jumpToPageDropdownLabel Jump to Page Dropdown aria.jumpToPageInputLabel Jump to Page Input aria.selectRow Row Selected aria.unselectRow Row Unselected aria.expandRow Row Expanded aria.collapseRow Row Collapsed aria.showFilterMenu Show Filter Menu aria.hideFilterMenu Hide Filter Menu aria.filterOperator Filter Operator aria.filterConstraint Filter Constraint aria.editRow Row Edit aria.saveEdit Save Edit aria.cancelEdit Cancel Edit aria.listView List View aria.gridView Grid View aria.slide Slide aria.slideNumber {slideNumber} aria.zoomImage Zoom Image aria.zoomIn Zoom In aria.zoomOut Zoom Out aria.rotateRight Rotate Right aria.rotateLeft Rotate Left
 
 ---
 
@@ -1717,7 +1717,7 @@ Use PylonVue directly in an HTML page with Vue 3 and a theme preset. No package 
 
 ```vue
 <script src="https://unpkg.com/vue@3.5.48/dist/vue.global.prod.js"></script>
-<script src="https://unpkg.com/pylonvue@1.0.0/umd/primevue.min.js"></script>
+<script src="https://unpkg.com/pylonvue@1.1.0/umd/primevue.min.js"></script>
 <script src="https://unpkg.com/@primeuix/themes@2.0.3/umd/aura.js"></script>
 ```
 
@@ -1757,7 +1757,7 @@ app.use(PrimeVue.Config, {
 
 ## Example
 
-Save this complete example as index.html and open it in a browser with an internet connection. It uses the published PylonVue 1.0.0 bundle with Vue 3.5.48 and the Aura 2.0.3 theme. Register components from the PrimeVue global before mounting. The p- prefix and explicit closing tags work in browser-parsed HTML templates. This CDN build includes the full component library; use the [Vite setup](/vite) to bundle only the components you import.
+Save this complete example as index.html and open it in a browser with an internet connection. It uses the PylonVue 1.1.0 bundle with Vue 3.5.48 and the Aura 2.0.3 theme. Register components from the PrimeVue global before mounting. The p- prefix and explicit closing tags work in browser-parsed HTML templates. This CDN build includes the full component library; use the [Vite setup](/vite) to bundle only the components you import.
 
 ```vue
 <!DOCTYPE html>
@@ -1769,7 +1769,7 @@ Save this complete example as index.html and open it in a browser with an intern
     </head>
     <body>
         <script src="https://unpkg.com/vue@3.5.48/dist/vue.global.prod.js"></script>
-        <script src="https://unpkg.com/pylonvue@1.0.0/umd/primevue.min.js"></script>
+        <script src="https://unpkg.com/pylonvue@1.1.0/umd/primevue.min.js"></script>
         <script src="https://unpkg.com/@primeuix/themes@2.0.3/umd/aura.js"></script>
 
         <div id="app">
@@ -19769,10 +19769,10 @@ Uploader UI can be customized with templating.
 
 <script setup>
 import { ref } from 'vue';
-import { usePrimeVue } from 'pylonvue/config';
+import { usePylonVue } from 'pylonvue/config';
 import { useToast } from "pylonvue/usetoast";
 
-const $primevue = usePrimeVue();
+const $pylonvue = usePylonVue();
 const toast = useToast();
 
 const totalSize = ref(0);
@@ -19810,7 +19810,7 @@ const onTemplatedUpload = () => {
 const formatSize = (bytes) => {
     const k = 1024;
     const dm = 3;
-    const sizes = $primevue.config.locale.fileSizeTypes;
+    const sizes = $pylonvue.config.locale.fileSizeTypes;
 
     if (bytes === 0) {
         return `0 ${sizes[0]}`;
@@ -34004,7 +34004,7 @@ To start with, Ripple needs to be enabled globally. See the [Configuration API](
 
 ```vue
 mounted() {
-    this.$primevue.config.ripple = true;
+    this.$pylonvue.config.ripple = true;
 }
 ```
 
@@ -34012,9 +34012,9 @@ mounted() {
 <summary>Composition API Example</summary>
 
 ```vue
-import { usePrimeVue } from 'pylonvue/config';
+import { usePylonVue } from 'pylonvue/config';
 
-const PylonVue = usePrimeVue();
+const PylonVue = usePylonVue();
 
 PylonVue.config.ripple = true;
 ```

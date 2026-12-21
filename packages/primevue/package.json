@@ -1,7 +1,13 @@
 {
     "name": "pylonvue",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "PrimeTek Informatics",
+    "contributors": [
+        {
+            "name": "PuddingTech",
+            "url": "https://github.com/pudding-tech"
+        }
+    ],
     "description": "PylonVue is a Vue component library based on PrimeVue v4, with bug fixes, usability improvements, and additional features.",
     "homepage": "https://github.com/pudding-tech/pylonvue",
     "license": "MIT",
@@ -350,7 +356,7 @@
         "test:unit": "vitest run",
         "test:unit:watch": "vitest watch",
         "test:coverage": "vitest run --coverage",
-        "test:package": "node --test scripts/tests/module-paths.mjs scripts/tests/resolver.mjs"
+        "test:package": "node --test scripts/tests/module-paths.mjs scripts/tests/resolver.mjs scripts/tests/config.mjs"
     },
     "devDependencies": {
         "@vue/test-utils": "^2.0.0",

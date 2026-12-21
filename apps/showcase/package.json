@@ -1,7 +1,13 @@
 {
     "name": "showcase",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "PrimeTek Informatics",
+    "contributors": [
+        {
+            "name": "PuddingTech",
+            "url": "https://github.com/pudding-tech"
+        }
+    ],
     "description": "Documentation and examples for PylonVue.",
     "homepage": "https://github.com/pudding-tech/pylonvue",
     "type": "module",

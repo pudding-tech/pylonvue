@@ -257,10 +257,10 @@ Uploader UI can be customized with templating.
 
 <script setup>
 import { ref } from 'vue';
-import { usePrimeVue } from 'pylonvue/config';
+import { usePylonVue } from 'pylonvue/config';
 import { useToast } from "pylonvue/usetoast";
 
-const $primevue = usePrimeVue();
+const $pylonvue = usePylonVue();
 const toast = useToast();
 
 const totalSize = ref(0);
@@ -298,7 +298,7 @@ const onTemplatedUpload = () => {
 const formatSize = (bytes) => {
     const k = 1024;
     const dm = 3;
-    const sizes = $primevue.config.locale.fileSizeTypes;
+    const sizes = $pylonvue.config.locale.fileSizeTypes;
 
     if (bytes === 0) {
         return `0 ${sizes[0]}`;

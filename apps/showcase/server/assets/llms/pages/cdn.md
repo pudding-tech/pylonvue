@@ -8,7 +8,7 @@ Use PylonVue directly in an HTML page with Vue 3 and a theme preset. No package 
 
 ```vue
 <script src="https://unpkg.com/vue@3.5.48/dist/vue.global.prod.js"></script>
-<script src="https://unpkg.com/pylonvue@1.0.0/umd/primevue.min.js"></script>
+<script src="https://unpkg.com/pylonvue@1.1.0/umd/primevue.min.js"></script>
 <script src="https://unpkg.com/@primeuix/themes@2.0.3/umd/aura.js"></script>
 ```
 
@@ -48,7 +48,7 @@ app.use(PrimeVue.Config, {
 
 ## Example
 
-Save this complete example as index.html and open it in a browser with an internet connection. It uses the published PylonVue 1.0.0 bundle with Vue 3.5.48 and the Aura 2.0.3 theme. Register components from the PrimeVue global before mounting. The p- prefix and explicit closing tags work in browser-parsed HTML templates. This CDN build includes the full component library; use the [Vite setup](/vite) to bundle only the components you import.
+Save this complete example as index.html and open it in a browser with an internet connection. It uses the PylonVue 1.1.0 bundle with Vue 3.5.48 and the Aura 2.0.3 theme. Register components from the PrimeVue global before mounting. The p- prefix and explicit closing tags work in browser-parsed HTML templates. This CDN build includes the full component library; use the [Vite setup](/vite) to bundle only the components you import.
 
 ```vue
 <!DOCTYPE html>
@@ -60,7 +60,7 @@ Save this complete example as index.html and open it in a browser with an intern
     </head>
     <body>
         <script src="https://unpkg.com/vue@3.5.48/dist/vue.global.prod.js"></script>
-        <script src="https://unpkg.com/pylonvue@1.0.0/umd/primevue.min.js"></script>
+        <script src="https://unpkg.com/pylonvue@1.1.0/umd/primevue.min.js"></script>
         <script src="https://unpkg.com/@primeuix/themes@2.0.3/umd/aura.js"></script>
 
         <div id="app">
