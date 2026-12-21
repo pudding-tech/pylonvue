@@ -5,8 +5,13 @@
 </template>
 
 <script>
+import { useRequestURL } from '#app';
+
 export default {
     name: 'DocCopyMarkdown',
+    setup() {
+        return { baseUrl: useRequestURL().origin };
+    },
     props: {
         componentName: {
             type: String,
@@ -45,42 +50,44 @@ export default {
         };
     },
     computed: {
-        baseUrl() {
-            if (typeof window !== 'undefined') {
-                return window.location.origin;
-            }
-            return 'https://primevue.org';
-        },
         pageName() {
             const segments = this.$route.path.split('/').filter(Boolean);
+
             return segments[segments.length - 1] || segments[0];
         },
         markdownLink() {
             if (this.docType === 'page') {
                 return `${this.baseUrl}/llms/pages/${this.pageName}.md`;
             }
+
             // For components, use the llms/components path
             return `${this.baseUrl}/llms/components/${this.pageName}.md`;
         },
         githubLink() {
             const name = this.componentName || this.pageName;
+
             if (name) {
                 if (this.docType === 'page') {
                     const fullPath = this.$route.path.split('/').filter(Boolean).join('/');
-                    return `https://github.com/primefaces/primevue/tree/master/apps/showcase/pages/${fullPath}/`;
+
+                    return `https://github.com/pudding-tech/pylonvue/tree/master/apps/showcase/pages/${fullPath}/`;
                 }
-                return `https://github.com/primefaces/primevue/tree/master/apps/showcase/doc/${name}/`;
+
+                return `https://github.com/pudding-tech/pylonvue/tree/master/apps/showcase/doc/${name}/`;
             }
-            return 'https://github.com/primefaces/primevue/tree/master/apps/showcase/';
+
+            return 'https://github.com/pudding-tech/pylonvue/tree/master/apps/showcase/';
         },
         chatGPTLink() {
             const urlMessage = `Read ${this.markdownLink}, I want to ask questions about it.`;
             const encodedUrlMessage = encodeURIComponent(urlMessage);
+
             return `https://chatgpt.com/?hints=search&q=${encodedUrlMessage}`;
         },
         claudeLink() {
             const urlMessage = `Read ${this.markdownLink}, I want to ask questions about it.`;
             const encodedUrlMessage = encodeURIComponent(urlMessage);
+
             return `https://claude.ai/new?q=${encodedUrlMessage}`;
         }
     },
@@ -94,13 +101,15 @@ export default {
                 this.markdownContent = await $fetch(this.markdownLink, {
                     responseType: 'text'
                 });
+
                 return;
-            } catch (error) {
+            } catch {
                 // Fallback to regular fetch
             }
 
             try {
                 const response = await fetch(this.markdownLink);
+
                 if (response.ok) {
                     this.markdownContent = await response.text();
                 }
@@ -118,6 +127,7 @@ export default {
                 if (!this.markdownContent) {
                     console.warn('No markdown content to copy');
                     alert('Failed to load markdown content. Please try again.');
+
                     return;
                 }
 
@@ -139,6 +149,7 @@ export default {
         async copyMarkdownLink() {
             try {
                 await navigator.clipboard.writeText(this.markdownLink);
+
                 if (this.$toast) {
                     this.$toast.add({
                         severity: 'success',

@@ -1,13 +1,14 @@
 <template>
     <Head>
-        <Title>Install PrimeVue with PrimeCLT</Title>
-        <Meta name="description" content="Install PrimeVue with PrimeCLT" />
+        <Title>PrimeCLT Reference - PylonVue</Title>
+        <Meta name="description" content="Upstream PrimeCLT reference for PylonVue users." />
     </Head>
     <div class="doc">
         <div class="doc-main">
             <div class="doc-intro">
-                <h1>Install PrimeVue with CLT</h1>
+                <h1>Upstream PrimeCLT Reference</h1>
                 <p>PrimeCLT is a command line utility for Prime UI libraries. It is currently in beta state.</p>
+                <p>This upstream tool installs PrimeVue. To install PylonVue, use the <NuxtLink to="/setup">PylonVue installation guides</NuxtLink>.</p>
             </div>
             <DocSections :docs="docs" />
         </div>

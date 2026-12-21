@@ -10,7 +10,7 @@ import SpeedDial from 'pylonvue/speeddial';
 
 ## Accessibility
 
-Screen Reader SpeedDial component renders a native button element that implicitly includes any passed prop. Text to describe the button can be defined with the aria-labelledby or aria-label props. Addititonally the button includes includes aria-haspopup , aria-expanded for states along with aria-controls to define the relation between the popup and the button. The popup overlay uses menu role on the list and each action item has a menuitem role with an aria-label as the menuitem label. The id of the menu refers to the aria-controls of the button. Menu Button Keyboard Support Key Function enter Toggles the visibility of the menu. space Toggles the visibility of the menu. down arrow Opens the menu and moves focus to the first item. up arrow Opens the menu and moves focus to the last item. right arrow Opens the menu and moves focus to the last item. left arrow Opens the menu and moves focus to the first item. escape Closes the menu. Menu Keyboard Support Key Function enter Actives the menuitem, closes the menu and sets focus on the menu button. space Actives the menuitem, closes the menu and sets focus on the menu button. escape Closes the menu and sets focus on the menu button. arrow keys Navigates between the menu items. home Moves focus to the first item. end Moves focus to the last item.
+Screen Reader SpeedDial component renders a native button element that implicitly includes any passed prop. Text to describe the button can be defined with the aria-labelledby or aria-label props. Addititonally the button includes includes aria-haspopup , aria-expanded for states along with aria-controls to define the relation between the popup and the button. The popup overlay uses menu role on the list and each action item has a menuitem role with an aria-label as the menuitem label. The id of the menu refers to the aria-controls of the button. Menu Button Keyboard Support Key Function enter Toggles the visibility of the menu. space Toggles the visibility of the menu. down arrow Opens the menu and moves focus to the first item. up arrow Opens the menu and moves focus to the last item. right arrow Opens the menu and moves focus to the last item. left arrow Opens the menu and moves focus to the first item. escape Closes the menu.
 
 ```vue
 <SpeedDial aria-label="Options" />
@@ -82,9 +82,8 @@ const items = ref([
         }
     }
 ])
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Linear
@@ -159,9 +158,8 @@ const items = ref([
         }
     }
 ])
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Mask
@@ -229,9 +227,8 @@ const items = ref([
         }
     }
 ])
-<\/script>
+</script>
 ```
-
 </details>
 
 ## QuarterCircleDoc
@@ -306,9 +303,8 @@ const items = ref([
         }
     }
 ])
-<\/script>
+</script>
 ```
-
 </details>
 
 ## SemiCircleDoc
@@ -381,9 +377,8 @@ const items = ref([
         }
     }
 ])
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Template
@@ -486,9 +481,8 @@ const items = ref([
         }
     }
 ])
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Tooltip
@@ -559,74 +553,92 @@ const items = ref([
         }
     }
 ])
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Speed Dial
 
 ### Props
 
-| Name               | Type                                                                                                        | Default | Description                                                                                                                                |
-| ------------------ | ----------------------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| model              | MenuItem[]                                                                                                  | -       | MenuModel instance to define the action items.                                                                                             |
-| visible            | boolean                                                                                                     | false   | Specifies the visibility of the overlay.                                                                                                   |
-| direction          | HintedString<"left" \| "right" \| "up" \| "down" \| "up-left" \| "up-right" \| "down-left" \| "down-right"> | up      | Specifies the opening direction of actions.                                                                                                |
-| transitionDelay    | number                                                                                                      | 30      | Transition delay step for each action item.                                                                                                |
-| type               | HintedString<"circle" \| "linear" \| "semi-circle" \| "quarter-circle">                                     | linear  | Specifies the opening type of actions.                                                                                                     |
-| radius             | number                                                                                                      | 0       | Radius for \*circle types.                                                                                                                 |
-| mask               | boolean                                                                                                     | false   | Whether to show a mask element behind the speeddial.                                                                                       |
-| disabled           | boolean                                                                                                     | false   | Whether the component is disabled.                                                                                                         |
-| hideOnClickOutside | boolean                                                                                                     | true    | Whether the actions close when clicked outside.                                                                                            |
-| buttonClass        | any                                                                                                         | -       | Style class of the button element.                                                                                                         |
-| maskStyle          | any                                                                                                         | -       | Inline style of the mask element.                                                                                                          |
-| maskClass          | string                                                                                                      | -       | Style class of the mask element.                                                                                                           |
-| showIcon           | string                                                                                                      | -       | Show icon of the button element.                                                                                                           |
-| hideIcon           | string                                                                                                      | -       | Hide icon of the button element.                                                                                                           |
-| rotateAnimation    | boolean                                                                                                     | true    | Defined to rotate showIcon when hideIcon is not present.                                                                                   |
-| class              | any                                                                                                         | -       | Style class of the element.                                                                                                                |
-| style              | any                                                                                                         | -       | Inline style of the element.                                                                                                               |
-| tooltipOptions     | SpeedDialTooltipOptions                                                                                     | -       | Whether to display the tooltip on items. The modifiers of Tooltip can be used like an object in it. Valid keys are 'event' and 'position'. |
-| buttonProps        | object                                                                                                      | -       | Used to pass all properties of the ButtonProps to the button component.                                                                    |
-| actionButtonProps  | object                                                                                                      | -       | Used to pass all properties of the ButtonProps to the item component.                                                                      |
-| ariaLabel          | string                                                                                                      | -       | Defines a string value that labels an interactive list element.                                                                            |
-| ariaLabelledby     | string                                                                                                      | -       | Identifier of the underlying list element.                                                                                                 |
-| dt                 | any                                                                                                         | -       | It generates scoped CSS variables using design tokens for the component.                                                                   |
-| pt                 | PassThrough<SpeedDialPassThroughOptions>                                                                    | -       | Used to pass attributes to DOM elements inside the component.                                                                              |
-| ptOptions          | any                                                                                                         | -       | Used to configure passthrough(pt) options of the component.                                                                                |
-| unstyled           | boolean                                                                                                     | false   | When enabled, it removes component related styles in the core.                                                                             |
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| model | MenuItem[] | - | MenuModel instance to define the action items. |
+| visible | boolean | false | Specifies the visibility of the overlay. |
+| direction | HintedString<"left" \| "right" \| "up" \| "down" \| "up-left" \| "up-right" \| "down-left" \| "down-right"> | up | Specifies the opening direction of actions. |
+| transitionDelay | number | 30 | Transition delay step for each action item. |
+| type | HintedString<"circle" \| "linear" \| "semi-circle" \| "quarter-circle"> | linear | Specifies the opening type of actions. |
+| radius | number | 0 | Radius for *circle types. |
+| mask | boolean | false | Whether to show a mask element behind the speeddial. |
+| disabled | boolean | false | Whether the component is disabled. |
+| hideOnClickOutside | boolean | true | Whether the actions close when clicked outside. |
+| buttonClass | any | - | Style class of the button element. |
+| maskStyle | any | - | Inline style of the mask element. |
+| maskClass | string | - | Style class of the mask element. |
+| showIcon | string | - | Show icon of the button element. |
+| hideIcon | string | - | Hide icon of the button element. |
+| rotateAnimation | boolean | true | Defined to rotate showIcon when hideIcon is not present. |
+| class | any | - | Style class of the element. |
+| style | any | - | Inline style of the element. |
+| tooltipOptions | SpeedDialTooltipOptions | - | Whether to display the tooltip on items. The modifiers of Tooltip can be used like an object in it. Valid keys are 'event' and 'position'. |
+| buttonProps | object | - | Used to pass all properties of the ButtonProps to the button component. |
+| actionButtonProps | object | - | Used to pass all properties of the ButtonProps to the item component. |
+| ariaLabel | string | - | Defines a string value that labels an interactive list element. |
+| ariaLabelledby | string | - | Identifier of the underlying list element. |
+| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<SpeedDialPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| unstyled | boolean | false | When enabled, it removes component related styles in the core. |
+
+### Slots
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| item | scope: { item: MenuItem, // Menuitem instance onClick: (event: Event) => void, // Item click function toggleCallback: (event: Event) => void, // Button click function } | Custom content for each item. |
+| button | scope: { visible: boolean, // Visible state of the item toggleCallback: (event: Event) => void, // Button click function } | Custom button template. |
+| icon | scope: { visible: boolean, // Visible state of the item } | Custom icon template. |
+| itemicon | scope: { item: MenuItem, // Menuitem instance class: any, // Style class of the icon template } | Custom icon template. |
+
+### Emits
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| click | event: Event | Fired when the button element clicked. |
+| show |  | Fired when the actions are visible. |
+| hide |  | Fired when the actions are hidden. |
+| focus | event: Event | Callback to invoke when the component receives focus. |
+| blur | event: Event | Callback to invoke when the component loses focus. |
 
 ## Pass Through Options
 
-| Name       | Type                           | Description                                               |
-| ---------- | ------------------------------ | --------------------------------------------------------- |
-| root       | SpeedDialPassThroughOptionType | Used to pass attributes to the root's DOM element.        |
-| pcButton   | any                            | Used to pass attributes to the Button component.          |
-| list       | SpeedDialPassThroughOptionType | Used to pass attributes to the list's DOM element.        |
-| item       | SpeedDialPassThroughOptionType | Used to pass attributes to the item's DOM element.        |
-| pcAction   | any                            | Used to pass attributes to the action's Button component. |
+| Name | Type | Description |
+|------|------|-------------|
+| root | SpeedDialPassThroughOptionType | Used to pass attributes to the root's DOM element. |
+| pcButton | ButtonPassThroughOptions<SpeedDialSharedPassThroughMethodOptions> | Used to pass attributes to the Button component. |
+| list | SpeedDialPassThroughOptionType | Used to pass attributes to the list's DOM element. |
+| item | SpeedDialPassThroughOptionType | Used to pass attributes to the item's DOM element. |
+| pcAction | ButtonPassThroughOptions<SpeedDialSharedPassThroughMethodOptions> | Used to pass attributes to the action's Button component. |
 | actionIcon | SpeedDialPassThroughOptionType | Used to pass attributes to the action icon's DOM element. |
-| mask       | SpeedDialPassThroughOptionType | Used to pass attributes to the mask's DOM element.        |
-| hooks      | any                            | Used to manage all lifecycle hooks.                       |
+| mask | SpeedDialPassThroughOptionType | Used to pass attributes to the mask's DOM element. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 
 ### CSS Classes
 
-| Class                   | Description                           |
-| ----------------------- | ------------------------------------- |
-| p-speeddial             | Class name of the root element        |
-| p-speeddial-button      | Class name of the button element      |
-| p-speeddial-list        | Class name of the list element        |
-| p-speeddial-item        | Class name of the item element        |
-| p-speeddial-action      | Class name of the action element      |
+| Class | Description |
+|-------|-------------|
+| p-speeddial | Class name of the root element |
+| p-speeddial-button | Class name of the button element |
+| p-speeddial-list | Class name of the list element |
+| p-speeddial-item | Class name of the item element |
+| p-speeddial-action | Class name of the action element |
 | p-speeddial-action-icon | Class name of the action icon element |
-| p-speeddial-mask        | Class name of the mask element        |
+| p-speeddial-mask | Class name of the mask element |
 
 ### Design Tokens
 
-| Token                         | CSS Variable                      | Description                 |
-| ----------------------------- | --------------------------------- | --------------------------- |
-| speeddial.gap                 | --p-speeddial-gap                 | Gap of root                 |
+| Token | CSS Variable | Description |
+|-------|--------------|-------------|
+| speeddial.gap | --p-speeddial-gap | Gap of root |
 | speeddial.transition.duration | --p-speeddial-transition-duration | Transition duration of root |

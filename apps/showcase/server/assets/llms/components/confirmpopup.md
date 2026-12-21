@@ -10,7 +10,31 @@ import ConfirmPopup from 'pylonvue/confirmpopup';
 
 ## Accessibility
 
-Screen Reader ConfirmPopup component uses alertdialog role and since any attribute is passed to the root element you may define attributes like aria-label or aria-labelledby to describe the popup contents. In addition aria-modal is added since focus is kept within the popup. When require method of the $confirm instance is used and a trigger is passed as a parameter, ConfirmPopup adds aria-expanded state attribute and aria-controls to the trigger so that the relation between the trigger and the dialog is defined. Overlay Keyboard Support Key Function tab Moves focus to the next the focusable element within the popup. shift + tab Moves focus to the previous the focusable element within the popup. escape Closes the popup and moves focus to the trigger. Buttons Keyboard Support Key Function enter Triggers the action, closes the popup and moves focus to the trigger. space Triggers the action, closes the popup and moves focus to the trigger.
+Screen Reader ConfirmPopup component uses alertdialog role and since any attribute is passed to the root element you may define attributes like aria-label or aria-labelledby to describe the popup contents. In addition aria-modal is added since focus is kept within the popup. When require method of the $confirm instance is used and a trigger is passed as a parameter, ConfirmPopup adds aria-expanded state attribute and aria-controls to the trigger so that the relation between the trigger and the dialog is defined. Overlay Keyboard Support Key Function tab Moves focus to the next the focusable element within the popup. shift + tab Moves focus to the previous the focusable element within the popup. escape Closes the popup and moves focus to the trigger.
+
+```vue
+<ConfirmPopup id="confirm" aria-label="popup" />
+
+<Button @click="openPopup($event)" label="Confirm" id="confirmButton" :aria-expanded="isVisible" :aria-controls="isVisible ? 'confirm' : null" />
+
+<script setup>
+const confirm = useConfirm();
+const isVisible = ref(false);
+const openPopup = (event) => {
+    confirm.require({
+        target: event.currentTarget,
+        message: 'Are you sure you want to proceed?',
+        header: 'Confirmation',
+        onShow: () => {
+            isVisible.value = true;
+        },
+        onHide: () => {
+            isVisible.value = false;
+        }
+    });
+}
+</script>
+```
 
 ## Basic
 
@@ -24,7 +48,19 @@ ConfirmPopup is displayed by calling the require method of the $confirm instance
 
 ## ConfirmationServiceDoc
 
-ConfirmPopup is controlled via the ConfirmationService that needs to be installed as an application plugin.
+ConfirmPopup is controlled via the ConfirmationService that needs to be installed as an application plugin. The service is available with the useConfirm function for Composition API or using the $confirm property of the application for Options API.
+
+```vue
+import {createApp} from 'vue';
+import ConfirmationService from 'pylonvue/confirmationservice';
+
+const app = createApp(App);
+app.use(ConfirmationService);
+
+import { useConfirm } from "pylonvue/useconfirm";
+
+const confirm = useConfirm();
+```
 
 ## Headless
 
@@ -87,9 +123,8 @@ const requireConfirmation = (event) => {
         }
     });
 }
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Template
@@ -157,65 +192,74 @@ const showTemplate = (event) => {
         }
     });
 }
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Confirm Popup
 
 ### Props
 
-| Name      | Type                                        | Default | Description                                                                                             |
-| --------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| group     | string                                      | -       | Optional key to match the key of the confirmation, useful to target a specific confirm dialog instance. |
-| dt        | any                                         | -       | It generates scoped CSS variables using design tokens for the component.                                |
-| pt        | PassThrough<ConfirmPopupPassThroughOptions> | -       | Used to pass attributes to DOM elements inside the component.                                           |
-| ptOptions | any                                         | -       | Used to configure passthrough(pt) options of the component.                                             |
-| unstyled  | boolean                                     | false   | When enabled, it removes component related styles in the core.                                          |
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| group | string | - | Optional key to match the key of the confirmation, useful to target a specific confirm dialog instance. |
+| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<ConfirmPopupPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| unstyled | boolean | false | When enabled, it removes component related styles in the core. |
+
+### Slots
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| message | scope: { message: ConfirmationOptions, // Message of the component } | Custom message template. |
+| icon | scope: { class: any, // Style class of the icon template } | Custom icon template. |
+| accepticon |  | Custom icon template. |
+| rejecticon |  | Custom icon template. |
+| container | scope: { message: any, // Message of the component acceptCallback: () => void, // Accept function of the component rejectCallback: () => void, // Reject function of the component } | Custom container slot. |
 
 ## Pass Through Options
 
-| Name           | Type                                  | Description                                           |
-| -------------- | ------------------------------------- | ----------------------------------------------------- |
-| root           | ConfirmPopupPassThroughOptionType     | Used to pass attributes to the root's DOM element.    |
-| content        | ConfirmPopupPassThroughOptionType     | Used to pass attributes to the content's DOM element. |
-| icon           | ConfirmPopupPassThroughOptionType     | Used to pass attributes to the icon's DOM element.    |
-| message        | ConfirmPopupPassThroughOptionType     | Used to pass attributes to the message's DOM element. |
-| footer         | ConfirmPopupPassThroughOptionType     | Used to pass attributes to the footer's DOM element.  |
-| pcRejectButton | any                                   | Used to pass attributes to the Button component.      |
-| pcAcceptButton | any                                   | Used to pass attributes to the Button component.      |
-| hooks          | any                                   | Used to manage all lifecycle hooks.                   |
-| transition     | ConfirmPopupPassThroughTransitionType | Used to control Vue Transition API.                   |
+| Name | Type | Description |
+|------|------|-------------|
+| root | ConfirmPopupPassThroughOptionType | Used to pass attributes to the root's DOM element. |
+| content | ConfirmPopupPassThroughOptionType | Used to pass attributes to the content's DOM element. |
+| icon | ConfirmPopupPassThroughOptionType | Used to pass attributes to the icon's DOM element. |
+| message | ConfirmPopupPassThroughOptionType | Used to pass attributes to the message's DOM element. |
+| footer | ConfirmPopupPassThroughOptionType | Used to pass attributes to the footer's DOM element. |
+| pcRejectButton | ButtonPassThroughOptions<ConfirmPopupSharedPassThroughMethodOptions> | Used to pass attributes to the Button component. |
+| pcAcceptButton | ButtonPassThroughOptions<ConfirmPopupSharedPassThroughMethodOptions> | Used to pass attributes to the Button component. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
+| transition | ConfirmPopupPassThroughTransitionType | Used to control Vue Transition API. |
 
 ## Theming
 
 ### CSS Classes
 
-| Class                        | Description                             |
-| ---------------------------- | --------------------------------------- |
-| p-confirmpopup               | Class name of the root element          |
-| p-confirmpopup-content       | Class name of the content element       |
-| p-confirmpopup-icon          | Class name of the icon element          |
-| p-confirmpopup-message       | Class name of the message element       |
-| p-confirmpopup-footer        | Class name of the footer element        |
+| Class | Description |
+|-------|-------------|
+| p-confirmpopup | Class name of the root element |
+| p-confirmpopup-content | Class name of the content element |
+| p-confirmpopup-icon | Class name of the icon element |
+| p-confirmpopup-message | Class name of the message element |
+| p-confirmpopup-footer | Class name of the footer element |
 | p-confirmpopup-reject-button | Class name of the reject button element |
 | p-confirmpopup-accept-button | Class name of the accept button element |
 
 ### Design Tokens
 
-| Token                        | CSS Variable                     | Description           |
-| ---------------------------- | -------------------------------- | --------------------- |
-| confirmpopup.background      | --p-confirmpopup-background      | Background of root    |
-| confirmpopup.border.color    | --p-confirmpopup-border-color    | Border color of root  |
-| confirmpopup.color           | --p-confirmpopup-color           | Color of root         |
-| confirmpopup.border.radius   | --p-confirmpopup-border-radius   | Border radius of root |
-| confirmpopup.shadow          | --p-confirmpopup-shadow          | Shadow of root        |
-| confirmpopup.gutter          | --p-confirmpopup-gutter          | Gutter of root        |
-| confirmpopup.arrow.offset    | --p-confirmpopup-arrow-offset    | Arrow offset of root  |
-| confirmpopup.content.padding | --p-confirmpopup-content-padding | Padding of content    |
-| confirmpopup.content.gap     | --p-confirmpopup-content-gap     | Gap of content        |
-| confirmpopup.icon.size       | --p-confirmpopup-icon-size       | Size of icon          |
-| confirmpopup.icon.color      | --p-confirmpopup-icon-color      | Color of icon         |
-| confirmpopup.footer.gap      | --p-confirmpopup-footer-gap      | Gap of footer         |
-| confirmpopup.footer.padding  | --p-confirmpopup-footer-padding  | Padding of footer     |
+| Token | CSS Variable | Description |
+|-------|--------------|-------------|
+| confirmpopup.background | --p-confirmpopup-background | Background of root |
+| confirmpopup.border.color | --p-confirmpopup-border-color | Border color of root |
+| confirmpopup.color | --p-confirmpopup-color | Color of root |
+| confirmpopup.border.radius | --p-confirmpopup-border-radius | Border radius of root |
+| confirmpopup.shadow | --p-confirmpopup-shadow | Shadow of root |
+| confirmpopup.gutter | --p-confirmpopup-gutter | Gutter of root |
+| confirmpopup.arrow.offset | --p-confirmpopup-arrow-offset | Arrow offset of root |
+| confirmpopup.content.padding | --p-confirmpopup-content-padding | Padding of content |
+| confirmpopup.content.gap | --p-confirmpopup-content-gap | Gap of content |
+| confirmpopup.icon.size | --p-confirmpopup-icon-size | Size of icon |
+| confirmpopup.icon.color | --p-confirmpopup-icon-color | Color of icon |
+| confirmpopup.footer.gap | --p-confirmpopup-footer-gap | Gap of footer |
+| confirmpopup.footer.padding | --p-confirmpopup-footer-padding | Padding of footer |

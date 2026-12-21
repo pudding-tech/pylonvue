@@ -59,7 +59,7 @@ A mock desktop UI implemented with various components in addition to Dock.
                 </Dock>
 
                 <Dialog v-model:visible="displayTerminal" header="Terminal" :breakpoints="{ '960px': '50vw' }" :style="{ width: '40vw' }" :maximizable="true">
-                    <Terminal welcomeMessage="Welcome to PrimeVue(cmd: 'date', 'greet {0}' and 'random')" prompt="primevue $" />
+                    <Terminal welcomeMessage="Welcome to PylonVue(cmd: 'date', 'greet {0}' and 'random')" prompt="pylonvue $" />
                 </Dialog>
 
                 <Dialog v-model:visible="displayFinder" header="Finder" :breakpoints="{ '960px': '50vw' }" :style="{ width: '40vw' }" :maximizable="true">
@@ -136,7 +136,7 @@ const items = ref([
     {
         label: 'GitHub',
         icon: 'https://primefaces.org/cdn/primevue/images/dock/github.svg',
-        url: 'https://github.com/primefaces/primevue'
+        url: 'https://github.com/pudding-tech/pylonvue'
     },
     {
         label: 'Trash',
@@ -318,7 +318,7 @@ const commandHandler = (text) => {
 
     TerminalService.emit('response', response);
 };
-<\/script>
+</script>
 
 <style scoped>
 .dock-demo > .dock-window {
@@ -337,7 +337,6 @@ const commandHandler = (text) => {
 }
 </style>
 ```
-
 </details>
 
 ## Basic
@@ -351,3 +350,83 @@ Dock requires a collection of menuitems as its model and an icon template. Defau
     </template>
 </Dock>
 ```
+
+## Dock
+
+### Props
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| model | MenuItem[] | - | MenuModel instance to define the action items. |
+| position | HintedString<"left" \| "right" \| "top" \| "bottom"> | bottom | Position of element. |
+| class | any | - | Style class of the element. |
+| style | any | - | Inline style of the element. |
+| breakpoint | string | 960px | The breakpoint to define the maximum width boundary. |
+| tooltipOptions | DockTooltipOptions | - | Whether to display the tooltip on items. The modifiers of Tooltip can be used like an object in it. Valid keys are 'event' and 'position'. |
+| menuId | string | - | Unique identifier of the menu. |
+| tabindex | string \| number | - | Index of the element in tabbing order. |
+| ariaLabelledby | string | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
+| ariaLabel | string | - | Establishes a string value that labels the component. |
+| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<DockPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| unstyled | boolean | false | When enabled, it removes component related styles in the core. |
+
+### Slots
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| item | scope: { item: MenuItem, // Custom content for item. index: number, // Index of the menuitem label: undefined, // Label property of the menuitem props: DockRouterBindProps, // Binding properties of the menuitem } | Custom item content. |
+| icon | scope: { item: MenuItem, // Custom content for item icon. } |  |
+| itemicon | scope: { item: MenuItem, // Custom content for item icon. } | Custom icon content. |
+
+### Emits
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| focus | event: Event | Callback to invoke when the component receives focus. |
+| blur | event: Event | Callback to invoke when the component loses focus. |
+
+## Pass Through Options
+
+| Name | Type | Description |
+|------|------|-------------|
+| root | DockPassThroughOptionType | Used to pass attributes to the root's DOM element. |
+| listContainer | DockPassThroughOptionType | Used to pass attributes to the list container's DOM element. |
+| list | DockPassThroughOptionType | Used to pass attributes to the list's DOM element. |
+| item | DockPassThroughOptionType | Used to pass attributes to the  item's DOM element. |
+| itemContent | DockPassThroughOptionType | Used to pass attributes to the item content's DOM element. |
+| itemLink | DockPassThroughOptionType | Used to pass attributes to the item link's DOM element. |
+| itemIcon | DockPassThroughOptionType | Used to pass attributes to the item icon's DOM element. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
+
+## Theming
+
+### CSS Classes
+
+| Class | Description |
+|-------|-------------|
+| p-dock | Class name of the root element |
+| p-dock-list-container | Class name of the list container element |
+| p-dock-list | Class name of the list element |
+| p-dock-item | Class name of the item element |
+| p-dock-item-content | Class name of the item content element |
+| p-dock-item-link | Class name of the item link element |
+| p-dock-item-icon | Class name of the item icon element |
+
+### Design Tokens
+
+| Token | CSS Variable | Description |
+|-------|--------------|-------------|
+| dock.background | --p-dock-background | Background of root |
+| dock.border.color | --p-dock-border-color | Border color of root |
+| dock.padding | --p-dock-padding | Padding of root |
+| dock.border.radius | --p-dock-border-radius | Border radius of root |
+| dock.item.border.radius | --p-dock-item-border-radius | Border radius of item |
+| dock.item.padding | --p-dock-item-padding | Padding of item |
+| dock.item.size | --p-dock-item-size | Size of item |
+| dock.item.focus.ring.width | --p-dock-item-focus-ring-width | Focus ring width of item |
+| dock.item.focus.ring.style | --p-dock-item-focus-ring-style | Focus ring style of item |
+| dock.item.focus.ring.color | --p-dock-item-focus-ring-color | Focus ring color of item |
+| dock.item.focus.ring.offset | --p-dock-item-focus-ring-offset | Focus ring offset of item |
+| dock.item.focus.ring.shadow | --p-dock-item-focus-ring-shadow | Focus ring shadow of item |

@@ -102,9 +102,8 @@ const items = ref([
         }
     }
 ]);
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Controlled
@@ -223,9 +222,8 @@ const expandNode = (node) => {
         }
     }
 };
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Multiple
@@ -327,9 +325,8 @@ const items = ref([
         ]
     }
 ]);
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Router
@@ -425,9 +422,8 @@ const items = ref([
         ]
     }
 ]);
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Template
@@ -532,7 +528,116 @@ const items = ref([
         ]
     }
 ]);
-<\/script>
+</script>
 ```
-
 </details>
+
+## Panel Menu
+
+### Props
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| model | MenuItem[] | - | An array of menuitems. |
+| expandedKeys | PanelMenuExpandedKeys | - | A map of keys to represent the expansion state in controlled mode. |
+| multiple | boolean | false | When enabled, multiple root menuitems can be activated at the same time. |
+| tabindex | string \| number | - | Index of the element in tabbing order. |
+| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<PanelMenuPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| unstyled | boolean | false | When enabled, it removes component related styles in the core. |
+
+### Slots
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| item | scope: { item: MenuItem, // Menuitem instance root: boolean, // Whether there is a root menuitem active: boolean, // Current active state of the menuitem label: undefined, // Label property of the menuitem props: PanelMenuRouterBindProps, // Binding properties of the menuitem hasSubmenu: boolean, // Whether or not there is a submenu } | Custom content for each item. |
+| submenuicon | scope: { active: boolean, // Whether item is active } | Custom submenu icon template. |
+| headericon | scope: { item: MenuItem, // Menuitem instance class: any, // Style class of the item icon element. } | Custom header icon template. |
+| itemicon | scope: { item: MenuItem, // Menuitem instance class: any, // Style class of the item icon element. } | Custom item icon template. |
+
+### Emits
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| update:expandedKeys | value: any | Emitted when the expandedKeys changes. |
+| panel-open | event: PanelMenuPanelOpenEvent | Callback to invoke when a panel gets expanded. |
+| panel-close | event: PanelMenuPanelCloseEvent | Callback to invoke when an active panel is collapsed by clicking on the header. |
+
+## Pass Through Options
+
+| Name | Type | Description |
+|------|------|-------------|
+| root | PanelMenuPassThroughOptionType | Used to pass attributes to the root's DOM element. |
+| panel | PanelMenuPassThroughOptionType | Used to pass attributes to the panel's DOM element. |
+| header | PanelMenuPassThroughOptionType | Used to pass attributes to the header's DOM element. |
+| headerContent | PanelMenuPassThroughOptionType | Used to pass attributes to the header content's DOM element. |
+| headerLink | PanelMenuPassThroughOptionType | Used to pass attributes to the header link's DOM element. |
+| submenuIcon | PanelMenuPassThroughOptionType | Used to pass attributes to the submenuIcon's DOM element. |
+| headerIcon | PanelMenuPassThroughOptionType | Used to pass attributes to the header icon's DOM element. |
+| headerLabel | PanelMenuPassThroughOptionType | Used to pass attributes to the header label's DOM element. |
+| contentContainer | PanelMenuPassThroughOptionType | Used to pass attributes to the content container's DOM element. |
+| content | PanelMenuPassThroughOptionType | Used to pass attributes to the content's DOM element. |
+| rootList | PanelMenuPassThroughOptionType | Used to pass attributes to the root list's DOM element. |
+| item | PanelMenuPassThroughOptionType | Used to pass attributes to the list item's DOM element. |
+| itemContent | PanelMenuPassThroughOptionType | Used to pass attributes to the item content's DOM element. |
+| itemLink | PanelMenuPassThroughOptionType | Used to pass attributes to the item link's DOM element. |
+| itemIcon | PanelMenuPassThroughOptionType | Used to pass attributes to the item icon's DOM element. |
+| itemLabel | PanelMenuPassThroughOptionType | Used to pass attributes to the item label's DOM element. |
+| submenu | PanelMenuPassThroughOptionType | Used to pass attributes to the submenu's DOM element. |
+| separator | PanelMenuPassThroughOptionType | Used to pass attributes to the separator's DOM element. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
+| transition | PanelMenuPassThroughTransitionType | Used to control Vue Transition API. |
+
+## Theming
+
+### CSS Classes
+
+| Class | Description |
+|-------|-------------|
+| p-panelmenu | Class name of the root element |
+| p-panelmenu-panel | Class name of the panel element |
+| p-panelmenu-header | Class name of the header element |
+| p-panelmenu-header-content | Class name of the header content element |
+| p-panelmenu-header-link | Class name of the header link element |
+| p-panelmenu-header-icon | Class name of the header icon element |
+| p-panelmenu-header-label | Class name of the header label element |
+| p-panelmenu-content-container | Class name of the content container element |
+| p-panelmenu-content | Class name of the content element |
+| p-panelmenu-root-list | Class name of the root list element |
+| p-panelmenu-item | Class name of the item element |
+| p-panelmenu-item-content | Class name of the item content element |
+| p-panelmenu-item-link | Class name of the item link element |
+| p-panelmenu-item-icon | Class name of the item icon element |
+| p-panelmenu-item-label | Class name of the item label element |
+| p-panelmenu-submenu-icon | Class name of the submenu icon element |
+| p-panelmenu-submenu | Class name of the submenu element |
+| p-menuitem-separator |  |
+
+### Design Tokens
+
+| Token | CSS Variable | Description |
+|-------|--------------|-------------|
+| panelmenu.gap | --p-panelmenu-gap | Gap of root |
+| panelmenu.transition.duration | --p-panelmenu-transition-duration | Transition duration of root |
+| panelmenu.panel.background | --p-panelmenu-panel-background | Background of panel |
+| panelmenu.panel.border.color | --p-panelmenu-panel-border-color | Border color of panel |
+| panelmenu.panel.border.width | --p-panelmenu-panel-border-width | Border width of panel |
+| panelmenu.panel.color | --p-panelmenu-panel-color | Color of panel |
+| panelmenu.panel.padding | --p-panelmenu-panel-padding | Padding of panel |
+| panelmenu.panel.border.radius | --p-panelmenu-panel-border-radius | Border radius of panel |
+| panelmenu.panel.first.border.width | --p-panelmenu-panel-first-border-width | First border width of panel |
+| panelmenu.panel.first.top.border.radius | --p-panelmenu-panel-first-top-border-radius | First top border radius of panel |
+| panelmenu.panel.last.border.width | --p-panelmenu-panel-last-border-width | Last border width of panel |
+| panelmenu.panel.last.bottom.border.radius | --p-panelmenu-panel-last-bottom-border-radius | Last bottom border radius of panel |
+| panelmenu.item.focus.background | --p-panelmenu-item-focus-background | Focus background of item |
+| panelmenu.item.color | --p-panelmenu-item-color | Color of item |
+| panelmenu.item.focus.color | --p-panelmenu-item-focus-color | Focus color of item |
+| panelmenu.item.gap | --p-panelmenu-item-gap | Gap of item |
+| panelmenu.item.padding | --p-panelmenu-item-padding | Padding of item |
+| panelmenu.item.border.radius | --p-panelmenu-item-border-radius | Border radius of item |
+| panelmenu.item.icon.color | --p-panelmenu-item-icon-color | Icon color of item |
+| panelmenu.item.icon.focus.color | --p-panelmenu-item-icon-focus-color | Icon focus color of item |
+| panelmenu.submenu.indent | --p-panelmenu-submenu-indent | Indent of submenu |
+| panelmenu.submenu.icon.color | --p-panelmenu-submenu-icon-color | Color of submenu icon |
+| panelmenu.submenu.icon.focus.color | --p-panelmenu-submenu-icon-focus-color | Focus color of submenu icon |

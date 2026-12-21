@@ -4,9 +4,7 @@ Next-generation UI Component suite for Vue.
 
 ## Overview
 
-PylonVue is a UI component library for Vue 3, based on PrimeVue 4.5.5. It provides reusable components that can be themed and customized to fit your application.
-
-This fork adds bug fixes, usability improvements, and additional features. The original PrimeVue library was created by [PrimeTek](https://www.primetek.com.tr); PylonVue is maintained independently at [pudding-tech/pylonvue](https://github.com/pudding-tech/pylonvue).
+PylonVue is a UI component library for Vue 3, based on PrimeVue 4.5.5. It provides reusable components that can be themed and customized to fit your application. This fork adds bug fixes, usability improvements, and additional features. The original PrimeVue library was created by [PrimeTek](https://www.primetek.com.tr); PylonVue is maintained independently at [pudding-tech/pylonvue](https://github.com/pudding-tech/pylonvue).
 
 ## Theming
 

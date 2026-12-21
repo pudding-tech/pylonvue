@@ -84,10 +84,9 @@ The delay property adds a threshold to wait in milliseconds during scrolling for
 <script setup>
 import { ref } from 'vue';
 
-const items = ref(Array.from({ length: 100000 }).map((_, i) => \`Item #\${i}\`));
-<\/script>
+const items = ref(Array.from({ length: 100000 }).map((_, i) => `Item #${i}`));
+</script>
 ```
-
 </details>
 
 ## Grid
@@ -127,10 +126,9 @@ Scrolling can be enabled vertically and horizontally when orientation is set as 
 <script setup>
 import { ref } from 'vue';
 
-const items = ref(Array.from({ length: 1000 }).map((_, i) => Array.from({ length: 1000 }).map((_j, j) => \`Item #\${i}_\${j}\`)));
-<\/script>
+const items = ref(Array.from({ length: 1000 }).map((_, i) => Array.from({ length: 1000 }).map((_j, j) => `Item #${i}_${j}`)));
+</script>
 ```
-
 </details>
 
 ## Horizontal
@@ -162,10 +160,9 @@ Setting orientation to horizontal enables scrolling horizontally. In this case, 
 <script setup>
 import { ref } from 'vue';
 
-const items = ref(Array.from({ length: 100000 }).map((_, i) => \`Item #\${i}\`));
-<\/script>
+const items = ref(Array.from({ length: 100000 }).map((_, i) => `Item #${i}`));
+</script>
 ```
-
 </details>
 
 ## Lazy
@@ -213,7 +210,7 @@ const onLazyLoad = (event) => {
         const _lazyItems = [...lazyItems.value];
 
         for (let i = first; i < last; i++) {
-            _lazyItems[i] = \`Item #\${i}\`;
+            _lazyItems[i] = `Item #${i}`;
         }
 
         lazyItems.value = _lazyItems;
@@ -221,9 +218,8 @@ const onLazyLoad = (event) => {
 
     }, Math.random() * 1000 + 250);
 };
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Loading
@@ -282,72 +278,89 @@ Busy state is enabled by adding showLoader property which blocks the UI with a m
 <script setup>
 import { ref } from 'vue';
 
-const items = ref(Array.from({ length: 100000 }).map((_, i) => \`Item #\${i}\`));
-<\/script>
+const items = ref(Array.from({ length: 100000 }).map((_, i) => `Item #${i}`));
+</script>
 ```
-
 </details>
 
 ## Virtual Scroller
 
 ### Props
 
-| Name              | Type                                               | Default                                     | Description                                                                                                                                                                                                     |
-| ----------------- | -------------------------------------------------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| id                | string                                             | -                                           | Unique identifier of the element.                                                                                                                                                                               |
-| style             | any                                                | -                                           | Inline style of the component.                                                                                                                                                                                  |
-| class             | any                                                | -                                           | Style class of the component.                                                                                                                                                                                   |
-| items             | null \| any[] \| any[][]                           | -                                           | An array of objects to display.                                                                                                                                                                                 |
-| itemSize          | number \| number[]                                 | -                                           | The height/width of item according to orientation.                                                                                                                                                              |
-| scrollHeight      | string                                             | -                                           | Height of the scroll viewport.                                                                                                                                                                                  |
-| scrollWidth       | string                                             | -                                           | Width of the scroll viewport.                                                                                                                                                                                   |
-| orientation       | HintedString<"both" \| "horizontal" \| "vertical"> | vertical                                    | The orientation of scrollbar.                                                                                                                                                                                   |
-| numToleratedItems | number                                             | half the number of items shown in the view. | Determines how many additional elements to add to the DOM outside of the view. According to the scrolls made up and down, extra items are added in a certain algorithm in the form of multiples of this number. |
-| delay             | number                                             | 0                                           | Delay in scroll before new data is loaded.                                                                                                                                                                      |
-| resizeDelay       | number                                             | 10                                          | Delay after window's resize finishes.                                                                                                                                                                           |
-| lazy              | boolean                                            | false                                       | Defines if data is loaded and interacted with in lazy manner.                                                                                                                                                   |
-| disabled          | boolean                                            | false                                       | If disabled, the VirtualScroller feature is eliminated and the content is displayed directly.                                                                                                                   |
-| loaderDisabled    | boolean                                            | false                                       | Used to implement a custom loader instead of using the loader feature in the VirtualScroller.                                                                                                                   |
-| showLoader        | boolean                                            | false                                       | Whether to show loader.                                                                                                                                                                                         |
-| showSpacer        | boolean                                            | true                                        | Used to implement a custom spacer instead of using the spacer feature in the VirtualScroller.                                                                                                                   |
-| loading           | boolean                                            | false                                       | Whether to load items.                                                                                                                                                                                          |
-| tabindex          | string \| number                                   | 0                                           | Index of the element in tabbing order.                                                                                                                                                                          |
-| inline            | boolean                                            | false                                       | When enabled, positions the content as inline.                                                                                                                                                                  |
-| step              | number                                             | 0                                           | Used to specify how many items to load in each load method in lazy mode.                                                                                                                                        |
-| appendOnly        | boolean                                            | false                                       | Used to append each loaded item to top without removing any items from the DOM. Using very large data may cause the browser to crash.                                                                           |
-| autoSize          | boolean                                            | false                                       | Whether to dynamically change the height or width of scrollable container.                                                                                                                                      |
-| dt                | any                                                | -                                           | It generates scoped CSS variables using design tokens for the component.                                                                                                                                        |
-| pt                | PassThrough<VirtualScrollerPassThroughOptions>     | -                                           | Used to pass attributes to DOM elements inside the component.                                                                                                                                                   |
-| ptOptions         | any                                                | -                                           | Used to configure passthrough(pt) options of the component.                                                                                                                                                     |
-| unstyled          | boolean                                            | false                                       | When enabled, it removes component related styles in the core.                                                                                                                                                  |
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| id | string | - | Unique identifier of the element. |
+| style | any | - | Inline style of the component. |
+| class | any | - | Style class of the component. |
+| items | null \| any[] \| any[][] | - | An array of objects to display. |
+| itemSize | number \| number[] | - | The height/width of item according to orientation. |
+| scrollHeight | string | - | Height of the scroll viewport. |
+| scrollWidth | string | - | Width of the scroll viewport. |
+| orientation | HintedString<"both" \| "horizontal" \| "vertical"> | vertical | The orientation of scrollbar. |
+| numToleratedItems | number | half the number of items shown in the view. | Determines how many additional elements to add to the DOM outside of the view. According to the scrolls made up and down, extra items are added in a certain algorithm in the form of multiples of this number. |
+| delay | number | 0 | Delay in scroll before new data is loaded. |
+| resizeDelay | number | 10 | Delay after window's resize finishes. |
+| lazy | boolean | false | Defines if data is loaded and interacted with in lazy manner. |
+| disabled | boolean | false | If disabled, the VirtualScroller feature is eliminated and the content is displayed directly. |
+| loaderDisabled | boolean | false | Used to implement a custom loader instead of using the loader feature in the VirtualScroller. |
+| showLoader | boolean | false | Whether to show loader. |
+| showSpacer | boolean | true | Used to implement a custom spacer instead of using the spacer feature in the VirtualScroller. |
+| loading | boolean | false | Whether to load items. |
+| tabindex | string \| number | 0 | Index of the element in tabbing order. |
+| inline | boolean | false | When enabled, positions the content as inline. |
+| step | number | 0 | Used to specify how many items to load in each load method in lazy mode. |
+| appendOnly | boolean | false | Used to append each loaded item to top without removing any items from the DOM. Using very large data may cause the browser to crash. |
+| autoSize | boolean | false | Whether to dynamically change the height or width of scrollable container. |
+| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<VirtualScrollerPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| unstyled | boolean | false | When enabled, it removes component related styles in the core. |
+
+### Slots
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| content | scope: { items: any, // An array of objects to display for virtualscroller styleClass: string, // Style class of the content contentRef: (el: any) => void, // Referance of the content getItemOptions: (index: number) => VirtualScrollerItemOptions, // Options of the items loading: boolean, // Whether the data is loaded. getLoaderOptions: (index: number, ext: any) => VirtualScrollerLoaderOptions, // Loader options of the items while the data is loading. itemSize: undefined, // The height/width of item according to orientation. rows: undefined, // The number of the rendered rows. columns: undefined, // The number of the rendered columns. spacerStyle: any, // The style of spacer element. contentStyle: any, // The style of content element. vertical: boolean, // Whether the orientation is vertical. horizontal: boolean, // Whether the orientation is horizontal. both: boolean, // Whether the orientation is both. } | Custom content template. |
+| item | scope: { item: any, // Item data. options: VirtualScrollerItemOptions, // Item options. } | Custom item template. |
+| loader | scope: { options: VirtualScrollerLoaderOptions, // Loader options. } | Custom loader template. |
+| loadingicon | scope: { class: string, // Style class of the icon. } | Custom loading icon template. |
+
+### Emits
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| update:numToleratedItems | value: number | Emitted when the numToleratedItems changes. |
+| scroll | event: Event | Callback to invoke when scroll position changes. |
+| scroll-index-change | event: VirtualScrollerScrollIndexChangeEvent | Callback to invoke when scroll position and item's range in view changes. |
+| lazy-load | event: VirtualScrollerLazyEvent | Callback to invoke in lazy mode to load new data. |
 
 ## Pass Through Options
 
-| Name        | Type                                 | Description                                                |
-| ----------- | ------------------------------------ | ---------------------------------------------------------- |
-| root        | VirtualScrollerPassThroughOptionType | Used to pass attributes to the root's DOM element.         |
-| content     | VirtualScrollerPassThroughOptionType | Used to pass attributes to the content's DOM element.      |
-| loader      | VirtualScrollerPassThroughOptionType | Used to pass attributes to the loader's DOM element.       |
+| Name | Type | Description |
+|------|------|-------------|
+| root | VirtualScrollerPassThroughOptionType | Used to pass attributes to the root's DOM element. |
+| content | VirtualScrollerPassThroughOptionType | Used to pass attributes to the content's DOM element. |
+| loader | VirtualScrollerPassThroughOptionType | Used to pass attributes to the loader's DOM element. |
 | loadingIcon | VirtualScrollerPassThroughOptionType | Used to pass attributes to the loading icon's DOM element. |
-| spacer      | VirtualScrollerPassThroughOptionType | Used to pass attributes to the spacer's DOM element.       |
-| hooks       | any                                  | Used to manage all lifecycle hooks.                        |
+| spacer | VirtualScrollerPassThroughOptionType | Used to pass attributes to the spacer's DOM element. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 
 ### CSS Classes
 
-| Class                          | Description                            |
-| ------------------------------ | -------------------------------------- |
-| p-virtualscroller              | Class name of the root element         |
-| p-virtualscroller-content      | Class name of the content element      |
-| p-virtualscroller-spacer       | Class name of the spacer element       |
-| p-virtualscroller-loader       | Class name of the loader element       |
+| Class | Description |
+|-------|-------------|
+| p-virtualscroller | Class name of the root element |
+| p-virtualscroller-content | Class name of the content element |
+| p-virtualscroller-spacer | Class name of the spacer element |
+| p-virtualscroller-loader | Class name of the loader element |
 | p-virtualscroller-loading-icon | Class name of the loading icon element |
 
 ### Design Tokens
 
-| Token                                  | CSS Variable                               | Description               |
-| -------------------------------------- | ------------------------------------------ | ------------------------- |
+| Token | CSS Variable | Description |
+|-------|--------------|-------------|
 | virtualscroller.loader.mask.background | --p-virtualscroller-loader-mask-background | Background of loader mask |
-| virtualscroller.loader.mask.color      | --p-virtualscroller-loader-mask-color      | Color of loader mask      |
-| virtualscroller.loader.icon.size       | --p-virtualscroller-loader-icon-size       | Size of the loader icon   |
+| virtualscroller.loader.mask.color | --p-virtualscroller-loader-mask-color | Color of loader mask |
+| virtualscroller.loader.icon.size | --p-virtualscroller-loader-icon-size | Size of the loader icon |

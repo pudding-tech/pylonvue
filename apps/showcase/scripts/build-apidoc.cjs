@@ -689,9 +689,9 @@ const getTypeDoc = (typeDocOptions) => {
 };
 
 const inlineDocs = getTypeDoc({
-    name: 'PrimeVue',
+    name: 'PylonVue',
     entryPoints: ['../../packages/primevue', '../../packages/forms']
 });
 
 !fs.existsSync(outputPath) && fs.mkdirSync(outputPath);
-fs.writeFileSync(path.resolve(outputPath, 'index.json'), JSON.stringify({ ...inlineDocs }, null, 4));
+fs.writeFileSync(path.resolve(outputPath, 'index.json'), JSON.stringify({ ...inlineDocs }, (_key, value) => (typeof value === 'string' ? value.replace(/\r\n/g, '\n') : value), 4) + '\n');

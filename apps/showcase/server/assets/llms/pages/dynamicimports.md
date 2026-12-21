@@ -4,13 +4,14 @@ Dynamic imports enable the loading of multiple items as needed, streamlining the
 
 ## Overview
 
-With @primevue/icons for icons and primevue for components (except Editor and Chart), multiple items can be imported together.
+With @primevue/icons for icons and pylonvue for components (except Editor and Chart), multiple items can be imported together.
 
 ```vue
-import { Button, InputText } from 'primevue'; import { SearchIcon, BellIcon } from '@primevue/icons';
+import { Button, InputText } from 'pylonvue';
+import { SearchIcon, BellIcon } from '@primevue/icons';
 
 <script setup>
-import * as PrimeVue from 'primevue';
+import * as PylonVue from 'pylonvue';
 
 const items = [
     { as: 'Button', class: 'my-button-class' },
@@ -19,6 +20,6 @@ const items = [
 </script>
 
 <template>
-    <component v-for="item of items" :is="PrimeVue[item.as]" :class="item.class" />
+    <component v-for="item of items" :is="PylonVue[item.as]" :class="item.class" />
 </template>
 ```

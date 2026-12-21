@@ -1,7 +1,7 @@
 <template>
     <Head>
-        <Title>Tailwind CSS - PrimeVue</Title>
-        <Meta name="description" content="Integration between PrimeVue and Tailwind CSS both in styled and unstyled modes" />
+        <Title>Tailwind CSS - PylonVue</Title>
+        <Meta name="description" content="Integration between PylonVue and Tailwind CSS both in styled and unstyled modes" />
     </Head>
     <div class="doc">
         <div class="doc-main">
@@ -9,7 +9,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
                     <div class="flex-1">
                         <h1>Tailwind CSS</h1>
-                        <p>Integration between PrimeVue and Tailwind CSS both in styled and unstyled modes.</p>
+                        <p>Integration between PylonVue and Tailwind CSS both in styled and unstyled modes.</p>
                     </div>
                     <DocCopyMarkdown docType="page" class="flex-shrink-0" />
                 </div>
@@ -28,7 +28,6 @@ import ExtensionsDoc from '@/doc/tailwind/ExtensionsDoc.vue';
 import OverrideDoc from '@/doc/tailwind/OverrideDoc.vue';
 import OverviewDoc from '@/doc/tailwind/OverviewDoc.vue';
 import PluginDoc from '@/doc/tailwind/PluginDoc.vue';
-import VoltDoc from '@/doc/tailwind/VoltDoc.vue';
 import ColorPaletteDoc from '@/doc/tailwind/samples/ColorPaletteDoc.vue';
 import FormDoc from '@/doc/tailwind/samples/FormDoc.vue';
 import HeadlessDoc from '@/doc/tailwind/samples/HeadlessDoc.vue';
@@ -43,11 +42,6 @@ export default {
                     id: 'overview',
                     label: 'Overview',
                     component: OverviewDoc
-                },
-                {
-                    id: 'volt',
-                    label: 'Volt UI',
-                    component: VoltDoc
                 },
                 {
                     id: 'plugin',
@@ -72,7 +66,7 @@ export default {
                 {
                     id: 'samples',
                     label: 'Samples',
-                    description: 'Example uses cases with PrimeVue and Tailwind CSS.',
+                    description: 'Example uses cases with PylonVue and Tailwind CSS.',
                     children: [
                         {
                             id: 'colorpalette',

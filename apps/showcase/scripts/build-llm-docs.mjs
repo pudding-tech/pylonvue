@@ -2,6 +2,7 @@ import ComponentTokens from '@primeuix/themes/tokens';
 import fs from 'fs';
 import { normalizeExampleImports } from '../utils/normalizeExampleImports.mjs';
 import path from 'path';
+import { getDocExamples, getDocSections } from './llm-doc-source.mjs';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -33,7 +34,8 @@ function getApiComponentName(apiDoc, componentName) {
 
     // If we have the API doc, find the actual Props interface name
     if (apiDoc && apiDoc.interfaces && apiDoc.interfaces.values) {
-        const propsInterfaceKey = Object.keys(apiDoc.interfaces.values).find((key) => key.endsWith('Props') && !key.includes('PassThrough') && !key.includes('Event'));
+        const names = Object.keys(apiDoc.interfaces.values);
+        const propsInterfaceKey = names.find((key) => key.toLowerCase() === lowerName + 'props') || names.find((key) => key.endsWith('Props') && !key.includes('PassThrough') && !key.includes('Event'));
 
         if (propsInterfaceKey) {
             // Remove 'Props' suffix to get component name
@@ -60,11 +62,12 @@ function extractTextFromTemplate(template) {
     text = text.replace(/<template>/gi, '');
     text = text.replace(/<\/template>/gi, '');
 
-    const docTextMatches = text.matchAll(/<DocSectionText[^>]*>([\s\S]*?)<\/DocSectionText>/gi);
+    const docTextMatches = text.matchAll(/<(?:DocSectionText[^>]*|div class="doc-section-description")>([\s\S]*?)<\/(?:DocSectionText|div)>/gi);
     let descriptions = [];
 
     for (const match of docTextMatches) {
         const content = match[1]
+            .replace(/<(?:a|NuxtLink)\b[^>]*(?:href|to)="([^"]+)"[^>]*>([\s\S]*?)<\/(?:a|NuxtLink)>/gi, (_match, url, label) => '[' + label.replace(/<[^>]+>/g, '').trim() + '](' + url + ')')
             .replace(/<[^>]+>/g, ' ')
             .replace(/\s+/g, ' ')
             .trim();
@@ -146,91 +149,7 @@ function extractCodeFromPreBlocks(content) {
  * Handles escaped backticks properly to avoid cutting off code
  */
 function extractCodeExamples(content) {
-    // First try to extract from code: {} object (component docs pattern)
-    const scriptMatch = content.match(/<script>([\s\S]*?)<\/script>/i);
-
-    if (scriptMatch) {
-        const scriptContent = scriptMatch[1];
-
-        // Find the code object with proper brace matching
-        const codeStartMatch = scriptContent.match(/code:\s*{/);
-
-        if (codeStartMatch) {
-            const startIndex = codeStartMatch.index + codeStartMatch[0].length;
-            let braceDepth = 1;
-            let endIndex = -1;
-
-            // Find the matching closing brace for the code object
-            for (let i = startIndex; i < scriptContent.length; i++) {
-                if (scriptContent[i] === '{') {
-                    braceDepth++;
-                } else if (scriptContent[i] === '}') {
-                    braceDepth--;
-
-                    if (braceDepth === 0) {
-                        endIndex = i;
-                        break;
-                    }
-                }
-            }
-
-            if (endIndex !== -1) {
-                const codeContent = scriptContent.substring(startIndex, endIndex);
-                const examples = {};
-
-                // Helper function to extract content between backticks, handling escaped backticks
-                function extractBetweenBackticks(text, prefix) {
-                    const startPattern = prefix + '\\s*`';
-                    const startMatch = text.match(new RegExp(startPattern));
-
-                    if (!startMatch) return null;
-
-                    const startIndex = startMatch.index + startMatch[0].length;
-                    let endIndex = -1;
-
-                    // Find the matching closing backtick, counting escaped backticks
-                    for (let i = startIndex; i < text.length; i++) {
-                        if (text[i] === '\\' && text[i + 1] === '`') {
-                            // Skip escaped backtick
-                            i++;
-                            continue;
-                        }
-
-                        if (text[i] === '`') {
-                            // Check if this is followed by comma, closing brace, or end of content (can be on next line)
-                            const after = text.substring(i + 1).match(/^[\s\n]*([,}]|$)/);
-
-                            if (after) {
-                                endIndex = i;
-                                break;
-                            }
-                        }
-                    }
-
-                    if (endIndex === -1) return null;
-
-                    return text.substring(startIndex, endIndex).trim();
-                }
-
-                const basic = extractBetweenBackticks(codeContent, 'basic:');
-                const options = extractBetweenBackticks(codeContent, 'options:');
-                const composition = extractBetweenBackticks(codeContent, 'composition:');
-                const data = extractBetweenBackticks(codeContent, 'data:');
-
-                if (basic) examples.basic = basic;
-                if (options) examples.options = options;
-                if (composition) examples.composition = composition;
-                if (data) examples.data = data;
-
-                if (Object.keys(examples).length > 0) {
-                    return examples;
-                }
-            }
-        }
-    }
-
-    // Fallback: Try to extract from <pre v-code> blocks (guide pages pattern)
-    return extractCodeFromPreBlocks(content);
+    return getDocExamples(content) || extractCodeFromPreBlocks(content);
 }
 
 /**
@@ -340,7 +259,7 @@ function getAllComponents() {
     const components = [];
 
     // Directories to exclude (non-component documentation)
-    const excludeDirs = ['common', 'guides', 'theming', 'clt', 'forms', 'autoimport', 'cdn', 'configuration', 'contribution', 'customicons', 'icons', 'introduction', 'laravel', 'llms', 'nuxt', 'passthrough', 'setup', 'tailwind', 'vite'];
+    const excludeDirs = ['common', 'guides', 'theming', 'clt', 'forms', 'autoimport', 'cdn', 'configuration', 'contribution', 'customicons', 'icons', 'introduction', 'laravel', 'llms', 'mcp', 'nuxt', 'passthrough', 'setup', 'tailwind', 'vite'];
 
     for (const entry of entries) {
         const componentDir = path.join(DOCS_DIR, entry);
@@ -371,6 +290,20 @@ function loadApiDocs() {
     return JSON.parse(fs.readFileSync(API_DOC_PATH, 'utf-8'));
 }
 
+// API metadata contains markup intended for the showcase's visual tables.
+function plainApiText(value = '') {
+    return value
+        .replace(/<\/?(?:span|a|div|p|i|b|code|pre)\b[^>]*>/g, '')
+        .replace(/&rArr;/g, '=>')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&amp;/g, '&')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
 /**
  * Get Props from API interfaces
  */
@@ -383,10 +316,22 @@ function getPropsFromApi(apiDoc, componentName) {
 
     return propsInterface.props.map((prop) => ({
         name: prop.name,
-        type: prop.type,
+        type: plainApiText(prop.type),
         default: prop.default || '-',
         description: prop.description || ''
     }));
+}
+
+function getCallableOptions(apiInterface) {
+    if (!apiInterface) return null;
+    const props = (apiInterface.props || []).map((prop) => ({ name: prop.name, parameters: plainApiText(prop.type), description: prop.description || '' }));
+    const methods = (apiInterface.methods || []).map((method) => ({
+        name: method.name,
+        parameters: (method.parameters || []).map((parameter) => parameter.name + (parameter.optional ? '?' : '') + ': ' + plainApiText(parameter.type)).join(', '),
+        description: method.description || ''
+    }));
+
+    return [...props, ...methods];
 }
 
 /**
@@ -395,15 +340,7 @@ function getPropsFromApi(apiDoc, componentName) {
 function getSlotsFromApi(apiDoc, componentName) {
     if (!apiDoc || !apiDoc.interfaces || !apiDoc.interfaces.values) return null;
 
-    const slotsInterface = apiDoc.interfaces.values[`${componentName}Slots`];
-
-    if (!slotsInterface || !slotsInterface.props) return null;
-
-    return slotsInterface.props.map((slot) => ({
-        name: slot.name,
-        parameters: slot.type,
-        description: slot.description || ''
-    }));
+    return getCallableOptions(apiDoc.interfaces.values[`${componentName}Slots`]);
 }
 
 /**
@@ -412,15 +349,7 @@ function getSlotsFromApi(apiDoc, componentName) {
 function getEmitsFromApi(apiDoc, componentName) {
     if (!apiDoc || !apiDoc.interfaces || !apiDoc.interfaces.values) return null;
 
-    const emitsInterface = apiDoc.interfaces.values[`${componentName}EmitsOptions`];
-
-    if (!emitsInterface || !emitsInterface.props) return null;
-
-    return emitsInterface.props.map((emit) => ({
-        name: emit.name,
-        parameters: emit.type,
-        description: emit.description || ''
-    }));
+    return getCallableOptions(apiDoc.interfaces.values[`${componentName}EmitsOptions`]);
 }
 
 /**
@@ -435,7 +364,7 @@ function getPTOptionsFromApi(apiDoc, componentName) {
 
     return ptInterface.props.map((pt) => ({
         name: pt.name,
-        type: pt.type,
+        type: plainApiText(pt.type),
         description: pt.description || ''
     }));
 }
@@ -507,7 +436,7 @@ function generateApiSection(apiDocs, componentName, includeRelated = true) {
 
         // Add related components, but avoid duplicates
         for (const rc of relatedComponents) {
-            const relatedName = rc.charAt(0).toUpperCase() + rc.slice(1);
+            const relatedName = getApiComponentName(apiDocs[rc], rc);
 
             if (!components.includes(relatedName)) {
                 components.push(relatedName);
@@ -663,6 +592,16 @@ function generateThemingSection(apiDocs, componentName) {
     return markdown;
 }
 
+function writeDocFile(file, content) {
+    const normalized =
+        content
+            .replace(/\r\n/g, '\n')
+            .replace(/[ \t]+$/gm, '')
+            .trimEnd() + '\n';
+
+    fs.writeFileSync(file, normalized, 'utf-8');
+}
+
 /**
  * Generate JSON output for MCP server
  */
@@ -710,7 +649,7 @@ function generateJsonOutput(components, apiDocs, guidePages = []) {
 
     const outputPath = path.join(OUTPUT_DIR, 'components.json');
 
-    fs.writeFileSync(outputPath, JSON.stringify(output, null, 2), 'utf-8');
+    writeDocFile(outputPath, JSON.stringify(output, null, 4));
     console.log(`✓ Generated JSON output: ${outputPath}`);
 
     // Also write to MCP data directory
@@ -720,7 +659,7 @@ function generateJsonOutput(components, apiDocs, guidePages = []) {
 
     const mcpOutputPath = path.join(MCP_DATA_DIR, 'components.json');
 
-    fs.writeFileSync(mcpOutputPath, JSON.stringify(output, null, 2), 'utf-8');
+    writeDocFile(mcpOutputPath, JSON.stringify(output, null, 4));
     console.log(`✓ Generated JSON output: ${mcpOutputPath}`);
 
     return output;
@@ -730,7 +669,7 @@ function generateJsonOutput(components, apiDocs, guidePages = []) {
  * Generate Markdown output for AI context
  */
 function generateMarkdownOutput(components, apiDocs, guidePages = []) {
-    let markdown = '# PrimeVue Documentation\n\n';
+    let markdown = '# PylonVue Documentation\n\n';
 
     markdown += `Generated: ${new Date().toISOString().split('T')[0]}\n\n`;
     markdown += '---\n\n';
@@ -820,10 +759,19 @@ function generateMarkdownOutput(components, apiDocs, guidePages = []) {
 
     const outputPath = path.join(OUTPUT_DIR, 'llms-full.txt');
 
-    fs.writeFileSync(outputPath, markdown, 'utf-8');
+    writeDocFile(outputPath, markdown);
     console.log(`✓ Generated Markdown output: ${outputPath}`);
 
     return markdown;
+}
+
+// Only remove obsolete generated Markdown files from the two output directories.
+function removeStaleMarkdown(directory, names) {
+    const expected = new Set(names.map((name) => name + '.md'));
+
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+        if (entry.isFile() && entry.name.endsWith('.md') && !expected.has(entry.name)) fs.unlinkSync(path.join(directory, entry.name));
+    }
 }
 
 /**
@@ -887,9 +835,13 @@ function generateIndividualMarkdownFiles(components, apiDocs) {
 
         const outputPath = path.join(componentsDir, `${comp.name}.md`);
 
-        fs.writeFileSync(outputPath, markdown, 'utf-8');
+        writeDocFile(outputPath, markdown);
     }
 
+    removeStaleMarkdown(
+        componentsDir,
+        components.map((component) => component.name)
+    );
     console.log(`✓ Generated ${components.length} individual markdown files`);
 }
 
@@ -898,9 +850,8 @@ function generateIndividualMarkdownFiles(components, apiDocs) {
 const GUIDE_PAGES = [
     'introduction',
     'configuration',
-    'theming',
-    'styled',
-    'unstyled',
+    'theming/styled',
+    'theming/unstyled',
     'passthrough',
     'icons',
     'customicons',
@@ -918,7 +869,6 @@ const GUIDE_PAGES = [
     'guides/accessibility',
     'guides/animations',
     'guides/dynamicimports',
-    'guides/migration/v4',
     'guides/rtl'
 ];
 
@@ -926,7 +876,7 @@ const GUIDE_PAGES = [
  * Get page metadata from pages directory
  */
 function getPageMetadata(pageName) {
-    // Handle nested paths like 'guides/accessibility' or 'guides/migration/v4'
+    // Handle nested paths like 'guides/accessibility'.
     let pagePath = path.join(PAGES_DIR, pageName, 'index.vue');
 
     // Check nested pages (like theming/styled, theming/unstyled)
@@ -961,23 +911,6 @@ function getPageMetadata(pageName) {
     const descPropMatch = content.match(/description="([^"]+)"/);
     const headerPropMatch = content.match(/header="([^"]+)"/);
 
-    // Extract docs array to find sections
-    const docsMatch = content.match(/docs:\s*\[([\s\S]*?)\]\s*[,}]/);
-    let sections = [];
-
-    if (docsMatch) {
-        const docsContent = docsMatch[1];
-        // Match both flat sections and nested children
-        const sectionMatches = docsContent.matchAll(/{\s*id:\s*['"]([^'"]+)['"]\s*,\s*label:\s*['"]([^'"]+)['"]/g);
-
-        for (const match of sectionMatches) {
-            sections.push({
-                id: match[1],
-                label: match[2]
-            });
-        }
-    }
-
     // Prefer h1 content, then header prop, then title tag (cleaned)
     let title = pageName;
 
@@ -986,7 +919,7 @@ function getPageMetadata(pageName) {
     } else if (headerPropMatch) {
         title = headerPropMatch[1];
     } else if (titleTagMatch) {
-        title = (titleTagMatch[1] || '').replace(' - PrimeVue', '').trim();
+        title = (titleTagMatch[1] || '').replace(/ - (?:PylonVue|PrimeVue)$/, '').trim();
     }
 
     // Prefer intro paragraph, then meta description, then description prop
@@ -1010,7 +943,7 @@ function getPageMetadata(pageName) {
         title: title,
         description: description,
         header: h1Match ? h1Match[1].trim() : title,
-        sections
+        sections: getDocSections(content, pagePath, path.resolve(__dirname, '..'))
     };
 }
 
@@ -1051,41 +984,17 @@ function processGuidePage(pageName) {
         sections: []
     };
 
-    // Process doc files recursively
-    function processDocDir(dir, prefix = '') {
-        const entries = fs.readdirSync(dir);
+    // Follow the page's section list so removed or unused docs are not published.
+    for (const section of metadata.sections) {
+        const docData = section.componentPath ? parseVueDocFile(section.componentPath) : null;
 
-        for (const entry of entries) {
-            const entryPath = path.join(dir, entry);
-            const stat = fs.statSync(entryPath);
-
-            if (stat.isDirectory()) {
-                // Recurse into subdirectories
-                processDocDir(entryPath, entry + '/');
-            } else if (entry.endsWith('.vue') && entry.includes('Doc')) {
-                const sectionId = entry.replace('Doc.vue', '').toLowerCase();
-                const docData = parseVueDocFile(entryPath);
-
-                if (docData.description || docData.codeExamples) {
-                    const sectionInfo = metadata.sections.find((s) => s.id === sectionId);
-
-                    page.sections.push({
-                        id: prefix + sectionId,
-                        label: sectionInfo
-                            ? sectionInfo.label
-                            : entry
-                                  .replace('Doc.vue', '')
-                                  .replace(/([A-Z])/g, ' $1')
-                                  .trim(),
-                        description: docData.description,
-                        examples: docData.codeExamples
-                    });
-                }
-            }
-        }
+        page.sections.push({
+            id: section.id,
+            label: section.label,
+            description: [section.description, docData?.description].filter(Boolean).join(' '),
+            examples: docData?.codeExamples || null
+        });
     }
-
-    processDocDir(docDir);
 
     return page;
 }
@@ -1150,9 +1059,13 @@ function generateGuideMarkdownFiles(pages) {
 
         const outputPath = path.join(pagesDir, `${page.name}.md`);
 
-        fs.writeFileSync(outputPath, markdown, 'utf-8');
+        writeDocFile(outputPath, markdown);
     }
 
+    removeStaleMarkdown(
+        pagesDir,
+        pages.map((page) => page.name)
+    );
     console.log(`✓ Generated ${pages.length} guide/page markdown files`);
 }
 
@@ -1160,7 +1073,7 @@ function generateGuideMarkdownFiles(pages) {
  * Update llms.txt to include guide pages
  */
 function generateLlmsTxtWithGuides(components, guidePages) {
-    let content = '# PrimeVue\n\n';
+    let content = '# PylonVue\n\n';
 
     // Guides section
     content += '## Guides\n\n';
@@ -1170,9 +1083,9 @@ function generateLlmsTxtWithGuides(components, guidePages) {
         const urlPath = page.fullPath || page.name;
 
         if (page.description) {
-            content += `- [${page.title}](https://primevue.org/${urlPath}): ${page.description}\n`;
+            content += `- [${page.title}](/${urlPath}.md): ${page.description}\n`;
         } else {
-            content += `- [${page.title}](https://primevue.org/${urlPath})\n`;
+            content += `- [${page.title}](/${urlPath}.md)\n`;
         }
     }
 
@@ -1183,12 +1096,12 @@ function generateLlmsTxtWithGuides(components, guidePages) {
     const sorted = [...components].sort((a, b) => a.title.localeCompare(b.title));
 
     for (const comp of sorted) {
-        content += `- [${comp.title}](https://primevue.org/${comp.name}): ${comp.description}\n`;
+        content += `- [${comp.title}](/${comp.name}.md): ${comp.description}\n`;
     }
 
     const outputPath = path.join(OUTPUT_DIR, 'llms.txt');
 
-    fs.writeFileSync(outputPath, content, 'utf-8');
+    writeDocFile(outputPath, content);
     console.log(`✓ Generated llms.txt: ${outputPath}`);
 }
 
@@ -1196,7 +1109,7 @@ function generateLlmsTxtWithGuides(components, guidePages) {
  * Main execution
  */
 function main() {
-    console.log('🚀 Building PrimeVue LLM Documentation (Enhanced)...\n');
+    console.log('🚀 Building PylonVue LLM Documentation (Enhanced)...\n');
 
     console.log('📖 Parsing component documentation...');
     const components = getAllComponents();

@@ -1,15 +1,15 @@
 <template>
     <Head>
-        <Title>MCP Server - PrimeVue</Title>
-        <Meta name="description" content="Model Context Protocol (MCP) server for PrimeVue component library." />
+        <Title>MCP Reference - PylonVue</Title>
+        <Meta name="description" content="Upstream PrimeVue MCP server reference for PylonVue users." />
     </Head>
     <div class="doc">
         <div class="doc-main">
             <div class="doc-intro">
                 <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
                     <div class="flex-1">
-                        <h1>MCP Server</h1>
-                        <p>Model Context Protocol (MCP) server for PrimeVue component library. Provides AI assistants with comprehensive access to PrimeVue component documentation.</p>
+                        <h1>Upstream MCP Reference</h1>
+                        <p>Setup reference for the upstream PrimeVue MCP server. It provides PrimeVue documentation, rather than PylonVue documentation.</p>
                     </div>
                     <DocCopyMarkdown docType="page" class="flex-shrink-0" />
                 </div>
@@ -44,7 +44,7 @@ export default {
                 },
                 {
                     id: 'installation',
-                    label: 'Installation',
+                    label: 'Upstream Setup',
                     children: [
                         {
                             id: 'claudecode',
@@ -80,7 +80,7 @@ export default {
                 },
                 {
                     id: 'tools',
-                    label: 'Available Tools',
+                    label: 'Upstream Tools',
                     component: ToolsDoc
                 },
                 {

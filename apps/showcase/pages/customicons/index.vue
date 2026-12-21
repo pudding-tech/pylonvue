@@ -1,8 +1,8 @@
 <template>
     <div>
         <Head>
-            <Title>Vue Icon Library - PrimeVue</Title>
-            <Meta name="description" content="PrimeVue components can be used with any icon library using the templating features." />
+            <Title>Vue Icon Library - PylonVue</Title>
+            <Meta name="description" content="PylonVue components can be used with any icon library using the templating features." />
         </Head>
 
         <div class="doc">
@@ -11,7 +11,7 @@
                     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
                         <div class="flex-1">
                             <h1>Custom Icons</h1>
-                            <p>PrimeVue components can be used with any icon library using the templating features.</p>
+                            <p>PylonVue components can be used with any icon library using the templating features.</p>
                         </div>
                         <DocCopyMarkdown docType="page" class="flex-shrink-0" />
                     </div>

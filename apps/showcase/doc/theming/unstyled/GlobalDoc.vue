@@ -16,10 +16,10 @@ export default {
             code: {
                 basic: `
 import { createApp } from "vue";
-import PrimeVue from "primevue/config";
+import PylonVue from "pylonvue/config";
 const app = createApp(App);
 
-app.use(PrimeVue, {
+app.use(PylonVue, {
     unstyled: true,
     pt: {
         button: {

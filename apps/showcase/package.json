@@ -37,7 +37,8 @@
         "postinstall": "nuxt prepare",
         "build:prebuild": "node ./scripts/prebuild.mjs",
         "build:apidoc": "node ./scripts/build-apidoc.cjs",
-        "build:llmdocs": "node ./scripts/build-llm-docs.mjs"
+        "build:llmdocs": "node ./scripts/build-apidoc.cjs && node ./scripts/build-llm-docs.mjs",
+        "test:llmdocs": "node --test ./scripts/tests/llm-doc-source.mjs"
     },
     "dependencies": {
         "@docsearch/js": "catalog:app",

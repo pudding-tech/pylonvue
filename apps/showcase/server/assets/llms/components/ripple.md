@@ -2,25 +2,44 @@
 
 Ripple directive adds ripple effect to the host element.
 
+## Import
+
+```javascript
+import { createApp } from 'vue';
+import PylonVue from 'pylonvue/config';
+const app = createApp(App);
+
+app.use(PylonVue, { ripple: true });
+
+import Ripple from 'pylonvue/ripple';
+
+app.directive('ripple', Ripple);
+```
+
 ## Accessibility
 
 Screen Reader Ripple element has the aria-hidden attribute as true so that it gets ignored by the screen readers. Keyboard Support Component does not include any interactive elements.
 
 ## Configuration
 
-To start with, Ripple needs to be enabled globally. See the Configuration API for details.
+To start with, Ripple needs to be enabled globally. See the [Configuration API](/configuration/#ripple) for details.
 
 ```vue
-mounted() { this.$primevue.config.ripple = true; }
+mounted() {
+    this.$primevue.config.ripple = true;
+}
 ```
 
 <details>
 <summary>Composition API Example</summary>
 
 ```vue
-import { usePrimeVue } from 'pylonvue/config'; const PrimeVue = usePrimeVue(); PrimeVue.config.ripple = true;
-```
+import { usePrimeVue } from 'pylonvue/config';
 
+const PylonVue = usePrimeVue();
+
+PylonVue.config.ripple = true;
+```
 </details>
 
 ## Custom
@@ -54,7 +73,6 @@ Default styling of the animation adds a shade of white. This can easily be custo
 }
 </style>
 ```
-
 </details>
 
 ## Default
@@ -76,7 +94,7 @@ Ripple is enabled by adding add p-ripple class to the target and attach the dire
 </template>
 
 <script setup>
-<\/script>
+</script>
 
 <style scoped>
 .ripple-box {
@@ -90,30 +108,29 @@ Ripple is enabled by adding add p-ripple class to the target and attach the dire
     border: 1px solid var(--p-content-border-color);
     border-radius: var(--p-content-border-radius);
 }
-<\/style>
+</style>
 ```
-
 </details>
 
 ## Ripple
 
 ## Pass Through Options
 
-| Name  | Type                                 | Description                                        |
-| ----- | ------------------------------------ | -------------------------------------------------- |
-| root  | RippleDirectivePassThroughOptionType | Used to pass attributes to the root's DOM element. |
-| hooks | any                                  | Used to manage all lifecycle hooks.                |
+| Name | Type | Description |
+|------|------|-------------|
+| root | RippleDirectivePassThroughOptionType | Used to pass attributes to the root's DOM element. |
+| hooks | DirectiveHooks<any, any> | Used to manage all lifecycle hooks. |
 
 ## Theming
 
 ### CSS Classes
 
-| Class | Description                    |
-| ----- | ------------------------------ |
+| Class | Description |
+|-------|-------------|
 | p-ink | Class name of the root element |
 
 ### Design Tokens
 
-| Token             | CSS Variable          | Description        |
-| ----------------- | --------------------- | ------------------ |
+| Token | CSS Variable | Description |
+|-------|--------------|-------------|
 | ripple.background | --p-ripple-background | Background of root |

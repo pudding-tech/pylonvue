@@ -73,9 +73,8 @@ const money = ref(null);
 const hex = ref(null);
 const alphabetic = ref(null);
 const alphanumeric = ref(null);
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Regex (Single Keypress)
@@ -83,7 +82,7 @@ const alphanumeric = ref(null);
 In addition to the presets, a regular expression can be configured for customization of blocking a single key press.
 
 ```vue
-<InputText v-model="spacekey" v-keyfilter="/[^\s]/" />
+<InputText v-model="spacekey" v-keyfilter="/[^s]/" />
 <InputText v-model="chars" v-keyfilter="/^[^<>*!]+$/" />
 ```
 
@@ -95,7 +94,7 @@ In addition to the presets, a regular expression can be configured for customiza
     <div class="card flex flex-wrap gap-3">
         <div class="flex-auto">
             <label for="spacekey" class="font-bold block mb-2"> Block Space </label>
-            <InputText id="spacekey" v-model="spacekey" v-keyfilter="/[^\s]/" fluid />
+            <InputText id="spacekey" v-model="spacekey" v-keyfilter="/[^s]/" fluid />
         </div>
         <div class="flex-auto">
             <label for="chars" class="font-bold block mb-2"> Block &lt; &gt; * ! </label>
@@ -109,9 +108,8 @@ import { ref } from 'vue';
 
 const spacekey = ref(null);
 const chars = ref(null);
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Regex (Whole Word)
@@ -119,7 +117,7 @@ const chars = ref(null);
 In addition to the presets, a regular expression can be used to validate the entire word using validateOnly option.
 
 ```vue
-<InputText v-model="text" v-keyfilter="{ pattern: /^[+]?(\d{1,12})?$/, validateOnly: true }" />
+<InputText v-model="text" v-keyfilter="{ pattern: /^[+]?(d{1,12})?$/, validateOnly: true }" />
 ```
 
 <details>
@@ -130,7 +128,7 @@ In addition to the presets, a regular expression can be used to validate the ent
     <div class="card flex justify-center">
         <div>
             <label for="numkeys" class="font-bold block mb-2"> Block Numeric (allow "+" only once at start) </label>
-            <InputText id="numkeys" v-model="text" v-keyfilter="{ pattern: /^[+]?(\d{1,12})?$/, validateOnly: true }" />
+            <InputText id="numkeys" v-model="text" v-keyfilter="{ pattern: /^[+]?(d{1,12})?$/, validateOnly: true }" />
         </div>
     </div>
 </template>
@@ -139,9 +137,8 @@ In addition to the presets, a regular expression can be used to validate the ent
 import { ref } from 'vue';
 
 const text = ref(null);
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Keyfilter

@@ -11,12 +11,12 @@ export default {
         return {
             code: {
                 basic: `
-import PrimeVue from 'primevue/config';
+import PylonVue from 'pylonvue/config';
 import Aura from '@primeuix/themes/aura';
 
 const app = createApp(App);
 
-app.use(PrimeVue, {
+app.use(PylonVue, {
     // Default theme configuration
     theme: {
         preset: Aura,

@@ -10,7 +10,7 @@ import DeferredContent from 'pylonvue/deferredcontent';
 
 ## Accessibility
 
-Screen Reader DeferredContent can be utilized in many use cases as a result no role is enforced, in fact a role may not be necessary if the card is used for presentational purposes only. Any valid attribute is passed to the container element so you have full control over the roles like landmark and attributes like aria-live . Keyboard Support Component does not include any interactive elements.
+Screen Reader DeferredContent can be utilized in many use cases as a result no role is enforced, in fact a role may not be necessary if the card is used for presentational purposes only. Any valid attribute is passed to the container element so you have full control over the roles like [landmark](https://www.w3.org/TR/wai-aria/#landmark) and attributes like aria-live . Keyboard Support Component does not include any interactive elements.
 
 ```vue
 <DeferredContent role="region" aria-live="polite" aria-label="Content loaded after page scrolled down">
@@ -73,25 +73,36 @@ const onDataLoad = () => {
     ProductService.getProductsSmall().then((data) => (products.value = data));
     toast.add({ severity: 'success', summary: 'Data Initialized', detail: 'Render Completed', life: 2000 });
 };
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Deferred Content
 
 ### Props
 
-| Name      | Type                                           | Default | Description                                                              |
-| --------- | ---------------------------------------------- | ------- | ------------------------------------------------------------------------ |
-| dt        | any                                            | -       | It generates scoped CSS variables using design tokens for the component. |
-| pt        | PassThrough<DeferredContentPassThroughOptions> | -       | Used to pass attributes to DOM elements inside the component.            |
-| ptOptions | any                                            | -       | Used to configure passthrough(pt) options of the component.              |
-| unstyled  | boolean                                        | false   | When enabled, it removes component related styles in the core.           |
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<DeferredContentPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| unstyled | boolean | false | When enabled, it removes component related styles in the core. |
+
+### Slots
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| default |  | Default content slot. |
+
+### Emits
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| load |  | Callback to invoke when deferred content is loaded. |
 
 ## Pass Through Options
 
-| Name  | Type                                 | Description                                        |
-| ----- | ------------------------------------ | -------------------------------------------------- |
-| root  | DeferredContentPassThroughOptionType | Used to pass attributes to the root's DOM element. |
-| hooks | any                                  | Used to manage all lifecycle hooks.                |
+| Name | Type | Description |
+|------|------|-------------|
+| root | DeferredContentPassThroughOptionType | Used to pass attributes to the root's DOM element. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |

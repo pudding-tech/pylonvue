@@ -78,7 +78,7 @@ export default {
                         },
                         {
                             id: 'formfield-non-primevue',
-                            label: 'Non PrimeVue',
+                            label: 'Non PylonVue',
                             component: NonPrimeVueDoc
                         },
                         {

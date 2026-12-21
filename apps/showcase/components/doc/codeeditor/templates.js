@@ -29,7 +29,7 @@ const core_dependencies = {
 const getVueApp = (props = {}, sourceType) => {
     props = normalizeExampleImports(props);
     const path = 'src/';
-    const { code: sources, title = 'primevue_demo', description = '', service, dependencies: deps, component, extFiles } = props;
+    const { code: sources, title = 'pylonvue_demo', description = '', service, dependencies: deps, component, extFiles } = props;
     const dependencies = { ...core_dependencies, ...deps };
 
     const fileExtension = '.vue';
@@ -136,7 +136,7 @@ import "./style.css";
 import "./flags.css";
 
 import { createApp } from "vue";
-import PrimeVue from "pylonvue/config";
+import PylonVue from "pylonvue/config";
 import ConfirmationService from 'pylonvue/confirmationservice'
 import DialogService from 'pylonvue/dialogservice'
 import ToastService from 'pylonvue/toastservice';
@@ -149,7 +149,7 @@ ${imports}
 
 const app = createApp(App);
 
-app.use(PrimeVue, {
+app.use(PylonVue, {
     theme: {
         preset: Noir,
         options: {

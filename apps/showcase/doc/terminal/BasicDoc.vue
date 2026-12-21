@@ -7,7 +7,7 @@
     </DocSectionText>
     <div class="card">
         <p>Enter "<strong>date</strong>" to display the current date, "<strong>greet {0}</strong>" for a message and "<strong>random</strong>" to get a random number.</p>
-        <Terminal welcomeMessage="Welcome to PrimeVue" prompt="primevue $" aria-label="PrimeVue Terminal Service" />
+        <Terminal welcomeMessage="Welcome to PylonVue" prompt="pylonvue $" aria-label="PylonVue Terminal Service" />
     </div>
     <DocSectionCode :code="code" />
 </template>
@@ -21,9 +21,9 @@ export default {
             code: {
                 basic: `
 <Terminal
-    welcomeMessage="Welcome to PrimeVue"
-    prompt="primevue $"
-    aria-label="PrimeVue Terminal Service"
+    welcomeMessage="Welcome to PylonVue"
+    prompt="pylonvue $"
+    aria-label="PylonVue Terminal Service"
 />
 `,
                 options: `
@@ -31,15 +31,15 @@ export default {
     <div>
         <p>Enter "date" to display the current date, "greet {0}" for a message and "random" to get a random number.</p>
         <Terminal
-            welcomeMessage="Welcome to PrimeVue"
-            prompt="primevue $"
-            aria-label="PrimeVue Terminal Service"
+            welcomeMessage="Welcome to PylonVue"
+            prompt="pylonvue $"
+            aria-label="PylonVue Terminal Service"
         />
     </div>
 </template>
 
 <script>
-import TerminalService from "primevue/terminalservice";
+import TerminalService from "pylonvue/terminalservice";
 
 export default {
     methods: {
@@ -82,16 +82,16 @@ export default {
     <div>
         <p>Enter "date" to display the current date, "greet {0}" for a message and "random" to get a random number.</p>
         <Terminal
-            welcomeMessage="Welcome to PrimeVue"
-            prompt="primevue $"
-            aria-label="PrimeVue Terminal Service"
+            welcomeMessage="Welcome to PylonVue"
+            prompt="pylonvue $"
+            aria-label="PylonVue Terminal Service"
         />
     </div>
 </template>
 
 <script setup>
 import { onMounted, onBeforeUnmount } from 'vue';
-import TerminalService from "primevue/terminalservice";
+import TerminalService from "pylonvue/terminalservice";
 
 onMounted(() => {
     TerminalService.on('command', commandHandler);

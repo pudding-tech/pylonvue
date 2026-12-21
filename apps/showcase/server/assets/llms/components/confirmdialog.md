@@ -10,7 +10,31 @@ import ConfirmDialog from 'pylonvue/confirmdialog';
 
 ## Accessibility
 
-Screen Reader ConfirmDialog component uses alertdialog role along with aria-labelledby referring to the header element however any attribute is passed to the root element so you may use aria-labelledby to override this default behavior. In addition aria-modal is added since focus is kept within the popup. When require method of the $confirm instance is used and a trigger is passed as a parameter, ConfirmDialog adds aria-expanded state attribute and aria-controls to the trigger so that the relation between the trigger and the dialog is defined. Overlay Keyboard Support Key Function tab Moves focus to the next the focusable element within the dialog. shift + tab Moves focus to the previous the focusable element within the dialog. escape Closes the dialog. Buttons Keyboard Support Key Function enter Closes the dialog. space Closes the dialog.
+Screen Reader ConfirmDialog component uses alertdialog role along with aria-labelledby referring to the header element however any attribute is passed to the root element so you may use aria-labelledby to override this default behavior. In addition aria-modal is added since focus is kept within the popup. When require method of the $confirm instance is used and a trigger is passed as a parameter, ConfirmDialog adds aria-expanded state attribute and aria-controls to the trigger so that the relation between the trigger and the dialog is defined. Overlay Keyboard Support Key Function tab Moves focus to the next the focusable element within the dialog. shift + tab Moves focus to the previous the focusable element within the dialog. escape Closes the dialog.
+
+```vue
+<ConfirmDialog id="confirm" />
+
+<Button @click="openDialog()" label="Confirm" :aria-expanded="visible" :aria-controls="visible ? 'confirm' : null"></Button>
+
+<script setup>
+const confirm = useConfirm();
+const isVisible = ref(false);
+
+const openDialog = () => {
+    confirm.require({
+        message: 'Are you sure you want to proceed?',
+        header: 'Confirmation',
+        onShow: () => {
+            isVisible.value = true;
+        },
+        onHide: () => {
+            isVisible.value = false;
+        }
+    });
+};
+</script>
+```
 
 ## Basic
 
@@ -24,7 +48,19 @@ ConfirmDialog is displayed by calling the require method of the $confirm instanc
 
 ## ConfirmationServiceDoc
 
-ConfirmDialog is controlled via the ConfirmationService that needs to be installed as an application plugin.
+ConfirmDialog is controlled via the ConfirmationService that needs to be installed as an application plugin. The service is available with the useConfirm function for Composition API or using the $confirm property of the application for Options API.
+
+```vue
+import {createApp} from 'vue';
+import ConfirmationService from 'pylonvue/confirmationservice';
+
+const app = createApp(App);
+app.use(ConfirmationService);
+
+import { useConfirm } from "pylonvue/useconfirm";
+
+const confirm = useConfirm();
+```
 
 ## Headless
 
@@ -95,9 +131,8 @@ const requireConfirmation = () => {
         }
     });
 };
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Position
@@ -178,9 +213,8 @@ const confirmPosition = (position) => {
         }
     });
 };
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Template
@@ -250,60 +284,69 @@ const showTemplate = () => {
         }
     });
 };
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Confirm Dialog
 
 ### Props
 
-| Name        | Type                                         | Default | Description                                                                                             |
-| ----------- | -------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| group       | string                                       | -       | Optional key to match the key of the confirmation, useful to target a specific confirm dialog instance. |
-| breakpoints | ConfirmDialogBreakpoints                     | -       | Object literal to define widths per screen size.                                                        |
-| draggable   | boolean                                      | true    | Enables dragging to change the position using header.                                                   |
-| dt          | any                                          | -       | It generates scoped CSS variables using design tokens for the component.                                |
-| pt          | PassThrough<ConfirmDialogPassThroughOptions> | -       | Used to pass attributes to DOM elements inside the component.                                           |
-| ptOptions   | any                                          | -       | Used to configure passthrough(pt) options of the component.                                             |
-| unstyled    | boolean                                      | false   | When enabled, it removes component related styles in the core.                                          |
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| group | string | - | Optional key to match the key of the confirmation, useful to target a specific confirm dialog instance. |
+| breakpoints | ConfirmDialogBreakpoints | - | Object literal to define widths per screen size. |
+| draggable | boolean | true | Enables dragging to change the position using header. |
+| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<ConfirmDialogPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| unstyled | boolean | false | When enabled, it removes component related styles in the core. |
+
+### Slots
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| message | scope: { message: ConfirmationOptions, // Message of the component } | Custom message template. |
+| icon | scope: { class: any, // Style class of the icon template } | Custom icon template. |
+| accepticon |  | Custom icon template. |
+| rejecticon |  | Custom icon template. |
+| container | scope: { message: any, // Message of the component closeCallback: () => void, // Close dialog function. acceptCallback: () => void, // Accept function of the component rejectCallback: () => void, // Reject function of the component initDragCallback: (event: Event) => void, // Initialize drag function for custom container elements. } | Custom container slot. |
 
 ## Pass Through Options
 
-| Name           | Type                               | Description                                                 |
-| -------------- | ---------------------------------- | ----------------------------------------------------------- |
-| root           | ConfirmDialogPassThroughOptionType | Used to pass attributes to the root's DOM element.          |
-| header         | ConfirmDialogPassThroughOptionType | Used to pass attributes to the header's DOM element.        |
-| title          | ConfirmDialogPassThroughOptionType | Used to pass attributes to the header title's DOM element.  |
-| headerActions  | ConfirmDialogPassThroughOptionType | Used to pass attributes to the header actions' DOM element. |
-| pcCloseButton  | ConfirmDialogPassThroughOptionType | Used to pass attributes to the close button's component.    |
-| content        | ConfirmDialogPassThroughOptionType | Used to pass attributes to the content's DOM element.       |
-| icon           | ConfirmDialogPassThroughOptionType | Used to pass attributes to the icon's DOM element.          |
-| message        | ConfirmDialogPassThroughOptionType | Used to pass attributes to the message's DOM element.       |
-| footer         | ConfirmDialogPassThroughOptionType | Used to pass attributes to the footer's DOM element.        |
-| mask           | ConfirmDialogPassThroughOptionType | Used to pass attributes to the mask's DOM element.          |
-| pcRejectButton | any                                | Used to pass attributes to the Button component.            |
-| pcAcceptButton | any                                | Used to pass attributes to the Button component.            |
-| hooks          | any                                | Used to manage all lifecycle hooks.                         |
-| transition     | ConfirmDialogPassThroughOptionType | Used to control Vue Transition API.                         |
+| Name | Type | Description |
+|------|------|-------------|
+| root | ConfirmDialogPassThroughOptionType | Used to pass attributes to the root's DOM element. |
+| header | ConfirmDialogPassThroughOptionType | Used to pass attributes to the header's DOM element. |
+| title | ConfirmDialogPassThroughOptionType | Used to pass attributes to the header title's DOM element. |
+| headerActions | ConfirmDialogPassThroughOptionType | Used to pass attributes to the header actions' DOM element. |
+| pcCloseButton | ConfirmDialogPassThroughOptionType | Used to pass attributes to the close button's component. |
+| content | ConfirmDialogPassThroughOptionType | Used to pass attributes to the content's DOM element. |
+| icon | ConfirmDialogPassThroughOptionType | Used to pass attributes to the icon's DOM element. |
+| message | ConfirmDialogPassThroughOptionType | Used to pass attributes to the message's DOM element. |
+| footer | ConfirmDialogPassThroughOptionType | Used to pass attributes to the footer's DOM element. |
+| mask | ConfirmDialogPassThroughOptionType | Used to pass attributes to the mask's DOM element. |
+| pcRejectButton | ButtonPassThroughOptions<ConfirmDialogSharedPassThroughMethodOptions> | Used to pass attributes to the Button component. |
+| pcAcceptButton | ButtonPassThroughOptions<ConfirmDialogSharedPassThroughMethodOptions> | Used to pass attributes to the Button component. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
+| transition | ConfirmDialogPassThroughOptionType | Used to control Vue Transition API. |
 
 ## Theming
 
 ### CSS Classes
 
-| Class                         | Description                             |
-| ----------------------------- | --------------------------------------- |
-| p-confirmdialog               | Class name of the root element          |
-| p-confirmdialog-icon          | Class name of the icon element          |
-| p-confirmdialog-message       | Class name of the message element       |
+| Class | Description |
+|-------|-------------|
+| p-confirmdialog | Class name of the root element |
+| p-confirmdialog-icon | Class name of the icon element |
+| p-confirmdialog-message | Class name of the message element |
 | p-confirmdialog-reject-button | Class name of the reject button element |
 | p-confirmdialog-accept-button | Class name of the accept button element |
 
 ### Design Tokens
 
-| Token                     | CSS Variable                  | Description    |
-| ------------------------- | ----------------------------- | -------------- |
-| confirmdialog.icon.size   | --p-confirmdialog-icon-size   | Size of icon   |
-| confirmdialog.icon.color  | --p-confirmdialog-icon-color  | Color of icon  |
+| Token | CSS Variable | Description |
+|-------|--------------|-------------|
+| confirmdialog.icon.size | --p-confirmdialog-icon-size | Size of icon |
+| confirmdialog.icon.color | --p-confirmdialog-icon-color | Color of icon |
 | confirmdialog.content.gap | --p-confirmdialog-content-gap | Gap of content |

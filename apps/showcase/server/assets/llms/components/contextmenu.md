@@ -34,7 +34,7 @@ The command property defines the callback to run when an item is activated by cl
         @contextmenu="onRightClick($event, user)"
     >
         <div class="flex flex-1 items-center gap-2">
-            <img :alt="user.name" :src="\`https://primefaces.org/cdn/primevue/images/avatar/\${user.image}\`" class="w-8 h-8" />
+            <img :alt="user.name" :src="`https://primefaces.org/cdn/primevue/images/avatar/${user.image}`" class="w-8 h-8" />
             <span class="font-bold">{{ user.name }}</span>
         </div>
         <Tag :value="user.role" :severity="getBadge(user)" />
@@ -58,7 +58,7 @@ The command property defines the callback to run when an item is activated by cl
                 @contextmenu="onRightClick($event, user)"
             >
                 <div class="flex flex-1 items-center gap-2">
-                    <img :alt="user.name" :src="\`https://primefaces.org/cdn/primevue/images/avatar/\${user.image}\`" class="w-8 h-8" />
+                    <img :alt="user.name" :src="`https://primefaces.org/cdn/primevue/images/avatar/${user.image}`" class="w-8 h-8" />
                     <span class="font-bold">{{ user.name }}</span>
                 </div>
                 <Tag :value="user.role" :severity="getBadge(user)" />
@@ -127,14 +127,13 @@ const getBadge = (user) => {
     else if (user.role === 'Guest') return 'warn';
     else return null;
 }
-<\/script>
+</script>
 ```
-
 </details>
 
 ## DataTable
 
-DataTable has built-in support for ContextMenu, see the ContextMenu demo for an example.
+DataTable has built-in support for ContextMenu, see the [ContextMenu](/datatable/#contextmenu) demo for an example.
 
 ## Document
 
@@ -185,9 +184,8 @@ const items = ref([
         icon: 'pi pi-print'
     }
 ]);
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Router
@@ -282,9 +280,8 @@ const items = ref([
 const onRightClick = (event) => {
     routemenu.value.show(event);
 };
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Template
@@ -308,7 +305,7 @@ ContextMenu offers item customization with the item template that receives the m
                     <span>{{ product.category }}</span>
                 </div>
             </div>
-            <span class="font-bold ml-8">\${{ product.price }}</span>
+            <span class="font-bold ml-8">${{ product.price }}</span>
         </div>
     </li>
 </ul>
@@ -347,7 +344,7 @@ ContextMenu offers item customization with the item template that receives the m
                             <span>{{ product.category }}</span>
                         </div>
                     </div>
-                    <span class="font-bold ml-8">\${{ product.price }}</span>
+                    <span class="font-bold ml-8">${{ product.price }}</span>
                 </div>
             </li>
         </ul>
@@ -414,7 +411,109 @@ const onRightClick = (event, id) => {
     menu.value.show(event);
 };
 
-<\/script>
+</script>
 ```
-
 </details>
+
+## Context Menu
+
+### Props
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| model | MenuItem[] | - | An array of menuitems. |
+| breakpoint | string | 960px | The breakpoint to define the maximum width boundary. |
+| global | boolean | false | Attaches the menu to document instead of a particular item. |
+| appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
+| autoZIndex | boolean | true | Whether to automatically manage layering. |
+| baseZIndex | number | 0 | Base zIndex value to use in layering. |
+| tabindex | string \| number | - | Index of the element in tabbing order. |
+| ariaLabel | string | - | Defines a string value that labels an interactive element. |
+| ariaLabelledby | string | - | Identifier of the underlying menu element. |
+| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<ContextMenuPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| unstyled | boolean | false | When enabled, it removes component related styles in the core. |
+
+### Slots
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| item | scope: { item: MenuItem, // Menuitem instance label: undefined, // Label property of the menuitem hasSubmenu: boolean, // Whether or not there is a submenu props: ContextMenuRouterBindProps, // Binding properties of the menuitem } | Custom item template. |
+| itemicon | scope: { item: MenuItem, // Menuitem instance class: any, // Style class of the item icon element. } | Custom item icon template. |
+| submenuicon | scope: { active: boolean, // Whether item is active } | Custom submenu icon template. |
+
+### Emits
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| focus | event: Event | Callback to invoke when the component receives focus. |
+| blur | event: Event | Callback to invoke when the component loses focus. |
+| before-show |  | Callback to invoke before the popup is shown. |
+| before-hide |  | Callback to invoke before the popup is hidden. |
+| show |  | Callback to invoke when the popup is shown. |
+| hide |  | Callback to invoke when the popup is hidden. |
+
+## Pass Through Options
+
+| Name | Type | Description |
+|------|------|-------------|
+| root | ContextMenuPassThroughOptionType | Used to pass attributes to the root's DOM element. |
+| rootList | ContextMenuPassThroughOptionType | Used to pass attributes to the root list's DOM element. |
+| item | ContextMenuPassThroughOptionType | Used to pass attributes to the item's DOM element. |
+| itemContent | ContextMenuPassThroughOptionType | Used to pass attributes to the item content's DOM element. |
+| itemLink | ContextMenuPassThroughOptionType | Used to pass attributes to the item link's DOM element. |
+| itemIcon | ContextMenuPassThroughOptionType | Used to pass attributes to the item icon's DOM element. |
+| itemLabel | ContextMenuPassThroughOptionType | Used to pass attributes to the item label's DOM element. |
+| submenuIcon | ContextMenuPassThroughOptionType | Used to pass attributes to the submenu icon's DOM element. |
+| separator | ContextMenuPassThroughOptionType | Used to pass attributes to the separator's DOM element. |
+| submenu | ContextMenuPassThroughOptionType | Used to pass attributes to the submenu's DOM element. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
+| transition | ContextMenuPassThroughTransitionType | Used to control Vue Transition API. |
+
+## Theming
+
+### CSS Classes
+
+| Class | Description |
+|-------|-------------|
+| p-contextmenu | Class name of the root element |
+| p-contextmenu-root-list | Class name of the root list element |
+| p-contextmenu-item | Class name of the item element |
+| p-contextmenu-item-content | Class name of the item content element |
+| p-contextmenu-item-link | Class name of the item link element |
+| p-contextmenu-item-icon | Class name of the item icon element |
+| p-contextmenu-item-label | Class name of the item label element |
+| p-contextmenu-submenu-icon | Class name of the submenu icon element |
+| p-contextmenu-submenu | Class name of the submenu element |
+| p-contextmenu-separator | Class name of the separator element |
+
+### Design Tokens
+
+| Token | CSS Variable | Description |
+|-------|--------------|-------------|
+| contextmenu.background | --p-contextmenu-background | Background of root |
+| contextmenu.border.color | --p-contextmenu-border-color | Border color of root |
+| contextmenu.color | --p-contextmenu-color | Color of root |
+| contextmenu.border.radius | --p-contextmenu-border-radius | Border radius of root |
+| contextmenu.shadow | --p-contextmenu-shadow | Shadow of root |
+| contextmenu.transition.duration | --p-contextmenu-transition-duration | Transition duration of root |
+| contextmenu.list.padding | --p-contextmenu-list-padding | Padding of list |
+| contextmenu.list.gap | --p-contextmenu-list-gap | Gap of list |
+| contextmenu.item.focus.background | --p-contextmenu-item-focus-background | Focus background of item |
+| contextmenu.item.active.background | --p-contextmenu-item-active-background | Active background of item |
+| contextmenu.item.color | --p-contextmenu-item-color | Color of item |
+| contextmenu.item.focus.color | --p-contextmenu-item-focus-color | Focus color of item |
+| contextmenu.item.active.color | --p-contextmenu-item-active-color | Active color of item |
+| contextmenu.item.padding | --p-contextmenu-item-padding | Padding of item |
+| contextmenu.item.border.radius | --p-contextmenu-item-border-radius | Border radius of item |
+| contextmenu.item.gap | --p-contextmenu-item-gap | Gap of item |
+| contextmenu.item.icon.color | --p-contextmenu-item-icon-color | Icon color of item |
+| contextmenu.item.icon.focus.color | --p-contextmenu-item-icon-focus-color | Icon focus color of item |
+| contextmenu.item.icon.active.color | --p-contextmenu-item-icon-active-color | Icon active color of item |
+| contextmenu.submenu.mobile.indent | --p-contextmenu-submenu-mobile-indent | Mobile indent of submenu |
+| contextmenu.submenu.icon.size | --p-contextmenu-submenu-icon-size | Size of submenu icon |
+| contextmenu.submenu.icon.color | --p-contextmenu-submenu-icon-color | Color of submenu icon |
+| contextmenu.submenu.icon.focus.color | --p-contextmenu-submenu-icon-focus-color | Focus color of submenu icon |
+| contextmenu.submenu.icon.active.color | --p-contextmenu-submenu-icon-active-color | Active color of submenu icon |
+| contextmenu.separator.border.color | --p-contextmenu-separator-border-color | Border color of separator |

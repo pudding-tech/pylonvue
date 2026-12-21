@@ -141,9 +141,8 @@ Panels can be controlled programmatically using value property as a model.
 import { ref } from 'vue';
 
 const active = ref('0');
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Disabled
@@ -227,9 +226,8 @@ Enabling disabled property of an AccordionPanel prevents user interaction.
 </template>
 
 <script setup>
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Dynamic
@@ -272,9 +270,8 @@ const tabs = ref([
     { title: 'Title 2', content: 'Content 2', value: '1' },
     { title: 'Title 3', content: 'Content 3', value: '2' }
 ]);
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Multiple
@@ -352,9 +349,8 @@ Only one tab at a time can be active by default, enabling multiple property chan
 </template>
 
 <script setup>
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Template
@@ -468,80 +464,97 @@ Custom content for a header is defined with the default slot. The optional as pr
 </template>
 
 <script setup>
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Accordion
 
 ### Props
 
-| Name          | Type                                             | Default | Description                                                                                    |
-| ------------- | ------------------------------------------------ | ------- | ---------------------------------------------------------------------------------------------- |
-| value         | null \| string \| number \| string[] \| number[] | null    | Value of the active panel or an array of values in multiple mode.                              |
-| multiple      | boolean                                          | false   | When enabled, multiple tabs can be activated at the same time.                                 |
-| activeIndex   | null \| number \| number[]                       | null    | Index of the active tab or an array of indexes in multiple mode.                               |
-| lazy          | boolean                                          | false   | When enabled, hidden tabs are not rendered at all. Defaults to false that hides tabs with css. |
-| expandIcon    | string                                           | -       | Icon of a collapsed tab.                                                                       |
-| collapseIcon  | string                                           | -       | Icon of an expanded tab.                                                                       |
-| tabindex      | number                                           | 0       | Index of the element in tabbing order.                                                         |
-| selectOnFocus | boolean                                          | false   | When enabled, the focused tab is activated.                                                    |
-| dt            | any                                              | -       | It generates scoped CSS variables using design tokens for the component.                       |
-| pt            | PassThrough<AccordionPassThroughOptions>         | -       | Used to pass attributes to DOM elements inside the component.                                  |
-| ptOptions     | any                                              | -       | Used to configure passthrough(pt) options of the component.                                    |
-| unstyled      | boolean                                          | false   | When enabled, it removes component related styles in the core.                                 |
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| value | null \| string \| number \| string[] \| number[] | null | Value of the active panel or an array of values in multiple mode. |
+| multiple | boolean | false | When enabled, multiple tabs can be activated at the same time. |
+| activeIndex | null \| number \| number[] | null | Index of the active tab or an array of indexes in multiple mode. |
+| lazy | boolean | false | When enabled, hidden tabs are not rendered at all. Defaults to false that hides tabs with css. |
+| expandIcon | string | - | Icon of a collapsed tab. |
+| collapseIcon | string | - | Icon of an expanded tab. |
+| tabindex | number | 0 | Index of the element in tabbing order. |
+| selectOnFocus | boolean | false | When enabled, the focused tab is activated. |
+| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<AccordionPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| unstyled | boolean | false | When enabled, it removes component related styles in the core. |
+
+### Slots
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| default |  | Default slot to detect AccordionTab components. |
+| collapseicon |  | Custom collapse icon template. |
+| expandicon |  | Custom expand icon template. |
+
+### Emits
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| update:value | value: undefined \| null \| string \| string[] | Emitted when the active panel changes. |
+| update:activeIndex | value: undefined \| number | Emitted when the active tab changes. |
+| tab-open | event: AccordionTabOpenEvent | Callback to invoke when a tab gets expanded. |
+| tab-close | event: AccordionTabCloseEvent | Callback to invoke when an active tab is collapsed by clicking on the header. |
+| tab-click | event: AccordionClickEvent | Callback to invoke when an active tab is clicked. |
 
 ## Pass Through Options
 
-| Name  | Type                           | Description                                        |
-| ----- | ------------------------------ | -------------------------------------------------- |
-| root  | AccordionPassThroughOptionType | Used to pass attributes to the root's DOM element. |
-| hooks | any                            | Used to manage all lifecycle hooks.                |
+| Name | Type | Description |
+|------|------|-------------|
+| root | AccordionPassThroughOptionType | Used to pass attributes to the root's DOM element. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 
 ### CSS Classes
 
-| Class       | Description                    |
-| ----------- | ------------------------------ |
+| Class | Description |
+|-------|-------------|
 | p-accordion | Class name of the root element |
 
 ### Design Tokens
 
-| Token                                             | CSS Variable                                          | Description                                |
-| ------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------ |
-| accordion.transition.duration                     | --p-accordion-transition-duration                     | Transition duration of root                |
-| accordion.panel.border.width                      | --p-accordion-panel-border-width                      | Border width of panel                      |
-| accordion.panel.border.color                      | --p-accordion-panel-border-color                      | Border color of panel                      |
-| accordion.header.color                            | --p-accordion-header-color                            | Color of header                            |
-| accordion.header.hover.color                      | --p-accordion-header-hover-color                      | Hover color of header                      |
-| accordion.header.active.color                     | --p-accordion-header-active-color                     | Active color of header                     |
-| accordion.header.active.hover.color               | --p-accordion-header-active-hover-color               | Active hover color of header               |
-| accordion.header.padding                          | --p-accordion-header-padding                          | Padding of header                          |
-| accordion.header.font.weight                      | --p-accordion-header-font-weight                      | Font weight of header                      |
-| accordion.header.border.radius                    | --p-accordion-header-border-radius                    | Border radius of header                    |
-| accordion.header.border.width                     | --p-accordion-header-border-width                     | Border width of header                     |
-| accordion.header.border.color                     | --p-accordion-header-border-color                     | Border color of header                     |
-| accordion.header.background                       | --p-accordion-header-background                       | Background of header                       |
-| accordion.header.hover.background                 | --p-accordion-header-hover-background                 | Hover background of header                 |
-| accordion.header.active.background                | --p-accordion-header-active-background                | Active background of header                |
-| accordion.header.active.hover.background          | --p-accordion-header-active-hover-background          | Active hover background of header          |
-| accordion.header.focus.ring.width                 | --p-accordion-header-focus-ring-width                 | Focus ring width of header                 |
-| accordion.header.focus.ring.style                 | --p-accordion-header-focus-ring-style                 | Focus ring style of header                 |
-| accordion.header.focus.ring.color                 | --p-accordion-header-focus-ring-color                 | Focus ring color of header                 |
-| accordion.header.focus.ring.offset                | --p-accordion-header-focus-ring-offset                | Focus ring offset of header                |
-| accordion.header.focus.ring.shadow                | --p-accordion-header-focus-ring-shadow                | Focus ring shadow of header                |
-| accordion.header.toggle.icon.color                | --p-accordion-header-toggle-icon-color                | Toggle icon color of header                |
-| accordion.header.toggle.icon.hover.color          | --p-accordion-header-toggle-icon-hover-color          | Toggle icon hover color of header          |
-| accordion.header.toggle.icon.active.color         | --p-accordion-header-toggle-icon-active-color         | Toggle icon active color of header         |
-| accordion.header.toggle.icon.active.hover.color   | --p-accordion-header-toggle-icon-active-hover-color   | Toggle icon active hover color of header   |
-| accordion.header.first.top.border.radius          | --p-accordion-header-first-top-border-radius          | First top border radius of header          |
-| accordion.header.first.border.width               | --p-accordion-header-first-border-width               | First border width of header               |
-| accordion.header.last.bottom.border.radius        | --p-accordion-header-last-bottom-border-radius        | Last bottom border radius of header        |
+| Token | CSS Variable | Description |
+|-------|--------------|-------------|
+| accordion.transition.duration | --p-accordion-transition-duration | Transition duration of root |
+| accordion.panel.border.width | --p-accordion-panel-border-width | Border width of panel |
+| accordion.panel.border.color | --p-accordion-panel-border-color | Border color of panel |
+| accordion.header.color | --p-accordion-header-color | Color of header |
+| accordion.header.hover.color | --p-accordion-header-hover-color | Hover color of header |
+| accordion.header.active.color | --p-accordion-header-active-color | Active color of header |
+| accordion.header.active.hover.color | --p-accordion-header-active-hover-color | Active hover color of header |
+| accordion.header.padding | --p-accordion-header-padding | Padding of header |
+| accordion.header.font.weight | --p-accordion-header-font-weight | Font weight of header |
+| accordion.header.border.radius | --p-accordion-header-border-radius | Border radius of header |
+| accordion.header.border.width | --p-accordion-header-border-width | Border width of header |
+| accordion.header.border.color | --p-accordion-header-border-color | Border color of header |
+| accordion.header.background | --p-accordion-header-background | Background of header |
+| accordion.header.hover.background | --p-accordion-header-hover-background | Hover background of header |
+| accordion.header.active.background | --p-accordion-header-active-background | Active background of header |
+| accordion.header.active.hover.background | --p-accordion-header-active-hover-background | Active hover background of header |
+| accordion.header.focus.ring.width | --p-accordion-header-focus-ring-width | Focus ring width of header |
+| accordion.header.focus.ring.style | --p-accordion-header-focus-ring-style | Focus ring style of header |
+| accordion.header.focus.ring.color | --p-accordion-header-focus-ring-color | Focus ring color of header |
+| accordion.header.focus.ring.offset | --p-accordion-header-focus-ring-offset | Focus ring offset of header |
+| accordion.header.focus.ring.shadow | --p-accordion-header-focus-ring-shadow | Focus ring shadow of header |
+| accordion.header.toggle.icon.color | --p-accordion-header-toggle-icon-color | Toggle icon color of header |
+| accordion.header.toggle.icon.hover.color | --p-accordion-header-toggle-icon-hover-color | Toggle icon hover color of header |
+| accordion.header.toggle.icon.active.color | --p-accordion-header-toggle-icon-active-color | Toggle icon active color of header |
+| accordion.header.toggle.icon.active.hover.color | --p-accordion-header-toggle-icon-active-hover-color | Toggle icon active hover color of header |
+| accordion.header.first.top.border.radius | --p-accordion-header-first-top-border-radius | First top border radius of header |
+| accordion.header.first.border.width | --p-accordion-header-first-border-width | First border width of header |
+| accordion.header.last.bottom.border.radius | --p-accordion-header-last-bottom-border-radius | Last bottom border radius of header |
 | accordion.header.last.active.bottom.border.radius | --p-accordion-header-last-active-bottom-border-radius | Last active bottom border radius of header |
-| accordion.content.border.width                    | --p-accordion-content-border-width                    | Border width of content                    |
-| accordion.content.border.color                    | --p-accordion-content-border-color                    | Border color of content                    |
-| accordion.content.background                      | --p-accordion-content-background                      | Background of content                      |
-| accordion.content.color                           | --p-accordion-content-color                           | Color of content                           |
-| accordion.content.padding                         | --p-accordion-content-padding                         | Padding of content                         |
+| accordion.content.border.width | --p-accordion-content-border-width | Border width of content |
+| accordion.content.border.color | --p-accordion-content-border-color | Border color of content |
+| accordion.content.background | --p-accordion-content-background | Background of content |
+| accordion.content.color | --p-accordion-content-color | Color of content |
+| accordion.content.padding | --p-accordion-content-padding | Padding of content |

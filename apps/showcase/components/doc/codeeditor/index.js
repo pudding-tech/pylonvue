@@ -45,7 +45,7 @@ const useStackBlitz = (language, code, service, extPages, dependencies, componen
         title: embedded ? 'PylonVue Tailwind Demo' : 'PylonVue Demo',
         template: 'node',
         description: embedded
-            ? "This example demonstrates how to style components with Tailwind CSS using PrimeVue's unstyled property. As mentioned in the PrimeVue documentation, components can be styled or have HTML attributes added using a global or inline pass through approach. In this example, we utilize the global PT approach with Tailwind CSS."
+            ? "This example demonstrates how to style components with Tailwind CSS using PylonVue's unstyled property. As mentioned in the PylonVue documentation, components can be styled or have HTML attributes added using a global or inline pass through approach. In this example, we utilize the global PT approach with Tailwind CSS."
             : 'PylonVue is a Vue component library based on PrimeVue v4, with bug fixes, usability improvements, and additional features.',
         dependencies: stackBlitzParameters.dependencies,
         files

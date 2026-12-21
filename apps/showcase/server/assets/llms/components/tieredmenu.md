@@ -98,9 +98,8 @@ const items = ref([
         ]
     }
 ]);
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Popup
@@ -200,9 +199,8 @@ const items = ref([
 const toggle = (event) => {
     menu.value.toggle(event);
 };
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Router
@@ -294,9 +292,8 @@ const items = ref([
         ]
     }
 ]);
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Template
@@ -419,7 +416,114 @@ const items = ref([
         ]
     }
 ]);
-<\/script>
+</script>
 ```
-
 </details>
+
+## Tiered Menu
+
+### Props
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| model | MenuItem[] | - | An array of menuitems. |
+| popup | boolean | false | Defines if menu would displayed as a popup. |
+| breakpoint | string | 960px | The breakpoint to define the maximum width boundary. |
+| appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
+| autoZIndex | boolean | true | Whether to automatically manage layering. |
+| baseZIndex | number | 0 | Base zIndex value to use in layering. |
+| disabled | boolean | false | When present, it specifies that the component should be disabled. |
+| tabindex | string \| number | - | Index of the element in tabbing order. |
+| ariaLabel | string | - | Defines a string value that labels an interactive element. |
+| ariaLabelledby | string | - | Identifier of the underlying menu element. |
+| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<TieredMenuPassThroughOptions<any>> | - | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| unstyled | boolean | false | When enabled, it removes component related styles in the core. |
+
+### Slots
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| item | scope: { item: MenuItem, // Menuitem instance label: undefined, // Label property of the menuitem props: TieredMenuRouterBindProps, // Binding properties of the menuitem hasSubmenu: boolean, // Whether or not there is a submenu } | Custom content for each item. |
+| submenuicon | scope: { active: boolean, // Whether item is active } | Custom submenu icon template. |
+| itemicon | scope: { item: MenuItem, // Menuitem instance class: any, // Style class of the item icon element. } | Custom item icon template. |
+| start |  | Custom start template. |
+| end |  | Custom end template. |
+
+### Emits
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| focus | event: Event | Callback to invoke when the component receives focus. |
+| blur | event: Event | Callback to invoke when the component loses focus. |
+| before-show |  | Callback to invoke before the popup is shown. |
+| before-hide |  | Callback to invoke before the popup is hidden. |
+| show |  | Callback to invoke when the popup is shown. |
+| hide |  | Callback to invoke when the popup is hidden. |
+
+## Pass Through Options
+
+| Name | Type | Description |
+|------|------|-------------|
+| root | TieredMenuPassThroughOptionType<T> | Used to pass attributes to the root's DOM element. |
+| rootList | TieredMenuPassThroughOptionType<T> | Used to pass attributes to the root list's DOM element. |
+| item | TieredMenuPassThroughOptionType<T> | Used to pass attributes to the list item's DOM element. |
+| itemContent | TieredMenuPassThroughOptionType<T> | Used to pass attributes to the item content's DOM element. |
+| itemLink | TieredMenuPassThroughOptionType<T> | Used to pass attributes to the item link's DOM element. |
+| itemIcon | TieredMenuPassThroughOptionType<T> | Used to pass attributes to the item icon's DOM element. |
+| itemLabel | TieredMenuPassThroughOptionType<T> | Used to pass attributes to the item label's DOM element. |
+| submenuIcon | TieredMenuPassThroughOptionType<T> | Used to pass attributes to the submenu icon's DOM element. |
+| separator | TieredMenuPassThroughOptionType<T> | Used to pass attributes to the separator's DOM element. |
+| submenu | TieredMenuPassThroughOptionType<T> | Used to pass attributes to the submenu's DOM element. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
+| transition | TieredMenuPassThroughTransitionType<any> | Used to control Vue Transition API. |
+
+## Theming
+
+### CSS Classes
+
+| Class | Description |
+|-------|-------------|
+| p-tieredmenu | Class name of the root element |
+| p-tieredmenu-start | Class name of the start element |
+| p-tieredmenu-root-list | Class name of the root list element |
+| p-tieredmenu-item | Class name of the item element |
+| p-tieredmenu-item-content | Class name of the item content element |
+| p-tieredmenu-item-link | Class name of the item link element |
+| p-tieredmenu-item-icon | Class name of the item icon element |
+| p-tieredmenu-item-label | Class name of the item label element |
+| p-tieredmenu-submenu-icon | Class name of the submenu icon element |
+| p-tieredmenu-submenu | Class name of the submenu element |
+| p-tieredmenu-separator | Class name of the separator element |
+| p-tieredmenu-end | Class name of the end element |
+
+### Design Tokens
+
+| Token | CSS Variable | Description |
+|-------|--------------|-------------|
+| tieredmenu.background | --p-tieredmenu-background | Background of root |
+| tieredmenu.border.color | --p-tieredmenu-border-color | Border color of root |
+| tieredmenu.color | --p-tieredmenu-color | Color of root |
+| tieredmenu.border.radius | --p-tieredmenu-border-radius | Border radius of root |
+| tieredmenu.shadow | --p-tieredmenu-shadow | Shadow of root |
+| tieredmenu.transition.duration | --p-tieredmenu-transition-duration | Transition duration of root |
+| tieredmenu.list.padding | --p-tieredmenu-list-padding | Padding of list |
+| tieredmenu.list.gap | --p-tieredmenu-list-gap | Gap of list |
+| tieredmenu.item.focus.background | --p-tieredmenu-item-focus-background | Focus background of item |
+| tieredmenu.item.active.background | --p-tieredmenu-item-active-background | Active background of item |
+| tieredmenu.item.color | --p-tieredmenu-item-color | Color of item |
+| tieredmenu.item.focus.color | --p-tieredmenu-item-focus-color | Focus color of item |
+| tieredmenu.item.active.color | --p-tieredmenu-item-active-color | Active color of item |
+| tieredmenu.item.padding | --p-tieredmenu-item-padding | Padding of item |
+| tieredmenu.item.border.radius | --p-tieredmenu-item-border-radius | Border radius of item |
+| tieredmenu.item.gap | --p-tieredmenu-item-gap | Gap of item |
+| tieredmenu.item.icon.color | --p-tieredmenu-item-icon-color | Icon color of item |
+| tieredmenu.item.icon.focus.color | --p-tieredmenu-item-icon-focus-color | Icon focus color of item |
+| tieredmenu.item.icon.active.color | --p-tieredmenu-item-icon-active-color | Icon active color of item |
+| tieredmenu.submenu.mobile.indent | --p-tieredmenu-submenu-mobile-indent | Mobile indent of submenu |
+| tieredmenu.submenu.icon.size | --p-tieredmenu-submenu-icon-size | Size of submenu icon |
+| tieredmenu.submenu.icon.color | --p-tieredmenu-submenu-icon-color | Color of submenu icon |
+| tieredmenu.submenu.icon.focus.color | --p-tieredmenu-submenu-icon-focus-color | Focus color of submenu icon |
+| tieredmenu.submenu.icon.active.color | --p-tieredmenu-submenu-icon-active-color | Active color of submenu icon |
+| tieredmenu.separator.border.color | --p-tieredmenu-separator-border-color | Border color of separator |

@@ -1,8 +1,6 @@
 <template>
     <DocSectionText v-bind="$attrs">
-        <p>
-            LLMs.txt is a file that contains the LLMs for the PrimeVue documentation.
-        </p>
+        <p>The LLM documentation files provide AI assistants with PylonVue guides, examples, and component APIs.</p>
     </DocSectionText>
 </template>
 

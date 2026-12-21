@@ -28,7 +28,7 @@
             </Dock>
 
             <Dialog v-model:visible="displayTerminal" header="Terminal" :breakpoints="{ '960px': '50vw' }" :style="{ width: '40vw' }" :maximizable="true">
-                <Terminal welcomeMessage="Welcome to PrimeVue(cmd: 'date', 'greet {0}' and 'random')" prompt="primevue $" />
+                <Terminal welcomeMessage="Welcome to PylonVue(cmd: 'date', 'greet {0}' and 'random')" prompt="pylonvue $" />
             </Dialog>
 
             <Dialog v-model:visible="displayFinder" header="Finder" :breakpoints="{ '960px': '50vw' }" :style="{ width: '40vw' }" :maximizable="true">
@@ -95,7 +95,7 @@ export default {
                 {
                     label: 'GitHub',
                     icon: 'https://primefaces.org/cdn/primevue/images/dock/github.svg',
-                    url: 'https://github.com/primefaces/primevue'
+                    url: 'https://github.com/pudding-tech/pylonvue'
                 },
                 {
                     label: 'Trash',
@@ -279,7 +279,7 @@ export default {
             </Dock>
 
             <Dialog v-model:visible="displayTerminal" header="Terminal" :breakpoints="{ '960px': '50vw' }" :style="{ width: '40vw' }" :maximizable="true">
-                <Terminal welcomeMessage="Welcome to PrimeVue(cmd: 'date', 'greet {0}' and 'random')" prompt="primevue $" />
+                <Terminal welcomeMessage="Welcome to PylonVue(cmd: 'date', 'greet {0}' and 'random')" prompt="pylonvue $" />
             </Dialog>
 
             <Dialog v-model:visible="displayFinder" header="Finder" :breakpoints="{ '960px': '50vw' }" :style="{ width: '40vw' }" :maximizable="true">
@@ -296,7 +296,7 @@ export default {
 </template>
 
 <script>
-import TerminalService from 'primevue/terminalservice';
+import TerminalService from 'pylonvue/terminalservice';
 import { NodeService } from '@/service/NodeService';
 import { PhotoService } from '@/service/PhotoService';
 
@@ -345,7 +345,7 @@ export default {
                 {
                     label: 'GitHub',
                     icon: 'https://primefaces.org/cdn/primevue/images/dock/github.svg',
-                    url: 'https://github.com/primefaces/primevue'
+                    url: 'https://github.com/pudding-tech/pylonvue'
                 },
                 {
                     label: 'Trash',
@@ -583,7 +583,7 @@ export default {
                 </Dock>
 
                 <Dialog v-model:visible="displayTerminal" header="Terminal" :breakpoints="{ '960px': '50vw' }" :style="{ width: '40vw' }" :maximizable="true">
-                    <Terminal welcomeMessage="Welcome to PrimeVue(cmd: 'date', 'greet {0}' and 'random')" prompt="primevue $" />
+                    <Terminal welcomeMessage="Welcome to PylonVue(cmd: 'date', 'greet {0}' and 'random')" prompt="pylonvue $" />
                 </Dialog>
 
                 <Dialog v-model:visible="displayFinder" header="Finder" :breakpoints="{ '960px': '50vw' }" :style="{ width: '40vw' }" :maximizable="true">
@@ -602,8 +602,8 @@ export default {
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue';
-import { useToast } from 'primevue/usetoast';
-import TerminalService from 'primevue/terminalservice';
+import { useToast } from 'pylonvue/usetoast';
+import TerminalService from 'pylonvue/terminalservice';
 import { NodeService } from '@/service/NodeService';
 import { PhotoService } from '@/service/PhotoService';
 
@@ -660,7 +660,7 @@ const items = ref([
     {
         label: 'GitHub',
         icon: 'https://primefaces.org/cdn/primevue/images/dock/github.svg',
-        url: 'https://github.com/primefaces/primevue'
+        url: 'https://github.com/pudding-tech/pylonvue'
     },
     {
         label: 'Trash',

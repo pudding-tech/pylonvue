@@ -1,7 +1,7 @@
 # PylonVue
 
 [![GitHub release](https://img.shields.io/github/v/release/pudding-tech/pylonvue?label=GitHub%20release&logo=github&color=blue)](https://github.com/pudding-tech/pylonvue/releases/latest)
-[![npm version](https://img.shields.io/npm/v/pylonvue?logo=npm&color=CB3837)](https://www.npmjs.com/package/pylonvue)
+[![npm version](https://img.shields.io/npm/v/pylonvue?logo=npm&color=green)](https://www.npmjs.com/package/pylonvue)
 
 PylonVue is a fork of [PrimeVue v4](https://github.com/primefaces/primevue) with bug fixes, usability improvements, and additional features. Based on **PrimeVue 4.5.5**.
 

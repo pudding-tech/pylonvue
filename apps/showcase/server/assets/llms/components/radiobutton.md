@@ -47,9 +47,8 @@ When disabled is present, the element cannot be edited and focused.
 import { ref } from "vue";
 
 const value = ref(2);
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Dynamic
@@ -88,9 +87,8 @@ const categories = ref([
     { name: 'Production', key: 'P' },
     { name: 'Research', key: 'R' }
 ]);
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Filled
@@ -115,14 +113,13 @@ Specify the variant property as filled to display the component with a higher vi
 import { ref } from "vue";
 
 const value = ref(null);
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Forms
 
-RadioButton integrates seamlessly with the PrimeVue Forms library.
+RadioButton integrates seamlessly with the [PrimeVue Forms](/forms) library.
 
 ```vue
 <Form v-slot="$form" :resolver="resolver" :initialValues="initialValues" @submit="onFormSubmit" class="flex flex-col gap-4">
@@ -205,9 +202,8 @@ const onFormSubmit = ({ valid }) => {
         toast.add({ severity: 'success', summary: 'Form is submitted.', life: 3000 });
     }
 };
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Group
@@ -266,9 +262,8 @@ RadioButton is used with the v-model property for two-way value binding.
 import { ref } from 'vue';
 
 const ingredient = ref('');
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Invalid
@@ -293,9 +288,8 @@ Invalid state is displayed using the invalid prop to indicate a failed validatio
 import { ref } from 'vue';
 
 const value = ref(null);
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Sizes
@@ -346,93 +340,102 @@ RadioButton provides small and large sizes as alternatives to the base.
 import { ref } from 'vue';
 
 const size = ref(null);
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Radio Button
 
 ### Props
 
-| Name           | Type                                         | Default | Description                                                                                                     |
-| -------------- | -------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------- |
-| value          | any                                          | -       | Value of the checkbox.                                                                                          |
-| modelValue     | any                                          | -       | Value binding of the checkbox.                                                                                  |
-| defaultValue   | any                                          | -       | The default value for the input when not controlled by `modelValue` .                                           |
-| name           | string                                       | -       | Name of the input element.                                                                                      |
-| binary         | boolean                                      | -       | Allows to select a boolean value.                                                                               |
-| size           | HintedString<"small" \| "large">             | -       | Defines the size of the component.                                                                              |
-| invalid        | boolean                                      | false   | When present, it specifies that the component should have invalid state style.                                  |
-| disabled       | boolean                                      | false   | When present, it specifies that the component should be disabled.                                               |
-| variant        | null \| HintedString<"outlined" \| "filled"> | null    | Specifies the input variant of the component.                                                                   |
-| readonly       | boolean                                      | -       | When present, it specifies that an input field is read-only.                                                    |
-| tabindex       | number                                       | -       | Index of the element in tabbing order.                                                                          |
-| inputId        | string                                       | -       | Identifier of the underlying input element.                                                                     |
-| inputStyle     | object                                       | -       | Inline style of the input field.                                                                                |
-| inputClass     | string \| object                             | -       | Style class of the input field.                                                                                 |
-| ariaLabelledby | string                                       | -       | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
-| ariaLabel      | string                                       | -       | Establishes a string value that labels the component.                                                           |
-| formControl    | Record<string, any>                          | -       | Form control object, typically used for handling validation and form state.                                     |
-| dt             | any                                          | -       | It generates scoped CSS variables using design tokens for the component.                                        |
-| pt             | PassThrough<RadioButtonPassThroughOptions>   | -       | Used to pass attributes to DOM elements inside the component.                                                   |
-| ptOptions      | any                                          | -       | Used to configure passthrough(pt) options of the component.                                                     |
-| unstyled       | boolean                                      | false   | When enabled, it removes component related styles in the core.                                                  |
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| value | any | - | Value of the checkbox. |
+| modelValue | any | - | Value binding of the checkbox. |
+| defaultValue | any | - | The default value for the input when not controlled by  `modelValue` . |
+| name | string | - | Name of the input element. |
+| binary | boolean | - | Allows to select a boolean value. |
+| size | HintedString<"small" \| "large"> | - | Defines the size of the component. |
+| invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
+| disabled | boolean | false | When present, it specifies that the component should be disabled. |
+| variant | null \| HintedString<"outlined" \| "filled"> | null | Specifies the input variant of the component. |
+| readonly | boolean | - | When present, it specifies that an input field is read-only. |
+| tabindex | number | - | Index of the element in tabbing order. |
+| inputId | string | - | Identifier of the underlying input element. |
+| inputStyle | object | - | Inline style of the input field. |
+| inputClass | string \| object | - | Style class of the input field. |
+| ariaLabelledby | string | - | Establishes relationships between the component and label(s) where its value should be one or more element IDs. |
+| ariaLabel | string | - | Establishes a string value that labels the component. |
+| formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
+| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<RadioButtonPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| unstyled | boolean | false | When enabled, it removes component related styles in the core. |
+
+### Emits
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| update:modelValue | value: any | Emitted when the value changes. |
+| value-change | value: any | Emitted when the value changes in uncontrolled mode. |
+| change | event: Event | Callback to invoke on radio button value change. |
+| focus | event: Event | Callback to invoke when the component receives focus. |
+| blur | event: Event | Callback to invoke when the component loses focus. |
 
 ## Pass Through Options
 
-| Name  | Type                             | Description                                         |
-| ----- | -------------------------------- | --------------------------------------------------- |
-| root  | RadioButtonPassThroughOptionType | Used to pass attributes to the root's DOM element.  |
+| Name | Type | Description |
+|------|------|-------------|
+| root | RadioButtonPassThroughOptionType | Used to pass attributes to the root's DOM element. |
 | input | RadioButtonPassThroughOptionType | Used to pass attributes to the input's DOM element. |
-| box   | RadioButtonPassThroughOptionType | Used to pass attributes to the box's DOM element.   |
-| icon  | RadioButtonPassThroughOptionType | Used to pass attributes to the icon's DOM element.  |
-| hooks | any                              | Used to manage all lifecycle hooks.                 |
+| box | RadioButtonPassThroughOptionType | Used to pass attributes to the box's DOM element. |
+| icon | RadioButtonPassThroughOptionType | Used to pass attributes to the icon's DOM element. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 
 ### CSS Classes
 
-| Class               | Description                     |
-| ------------------- | ------------------------------- |
-| p-radiobutton       | Class name of the root element  |
-| p-radiobutton-box   | Class name of the box element   |
+| Class | Description |
+|-------|-------------|
+| p-radiobutton | Class name of the root element |
+| p-radiobutton-box | Class name of the box element |
 | p-radiobutton-input | Class name of the input element |
-| p-radiobutton-icon  | Class name of the icon element  |
+| p-radiobutton-icon | Class name of the icon element |
 
 ### Design Tokens
 
-| Token                                     | CSS Variable                                  | Description                           |
-| ----------------------------------------- | --------------------------------------------- | ------------------------------------- |
-| radiobutton.width                         | --p-radiobutton-width                         | Width of root                         |
-| radiobutton.height                        | --p-radiobutton-height                        | Height of root                        |
-| radiobutton.background                    | --p-radiobutton-background                    | Background of root                    |
-| radiobutton.checked.background            | --p-radiobutton-checked-background            | Checked background of root            |
-| radiobutton.checked.hover.background      | --p-radiobutton-checked-hover-background      | Checked hover background of root      |
-| radiobutton.disabled.background           | --p-radiobutton-disabled-background           | Disabled background of root           |
-| radiobutton.filled.background             | --p-radiobutton-filled-background             | Filled background of root             |
-| radiobutton.border.color                  | --p-radiobutton-border-color                  | Border color of root                  |
-| radiobutton.hover.border.color            | --p-radiobutton-hover-border-color            | Hover border color of root            |
-| radiobutton.focus.border.color            | --p-radiobutton-focus-border-color            | Focus border color of root            |
-| radiobutton.checked.border.color          | --p-radiobutton-checked-border-color          | Checked border color of root          |
-| radiobutton.checked.hover.border.color    | --p-radiobutton-checked-hover-border-color    | Checked hover border color of root    |
-| radiobutton.checked.focus.border.color    | --p-radiobutton-checked-focus-border-color    | Checked focus border color of root    |
+| Token | CSS Variable | Description |
+|-------|--------------|-------------|
+| radiobutton.width | --p-radiobutton-width | Width of root |
+| radiobutton.height | --p-radiobutton-height | Height of root |
+| radiobutton.background | --p-radiobutton-background | Background of root |
+| radiobutton.checked.background | --p-radiobutton-checked-background | Checked background of root |
+| radiobutton.checked.hover.background | --p-radiobutton-checked-hover-background | Checked hover background of root |
+| radiobutton.disabled.background | --p-radiobutton-disabled-background | Disabled background of root |
+| radiobutton.filled.background | --p-radiobutton-filled-background | Filled background of root |
+| radiobutton.border.color | --p-radiobutton-border-color | Border color of root |
+| radiobutton.hover.border.color | --p-radiobutton-hover-border-color | Hover border color of root |
+| radiobutton.focus.border.color | --p-radiobutton-focus-border-color | Focus border color of root |
+| radiobutton.checked.border.color | --p-radiobutton-checked-border-color | Checked border color of root |
+| radiobutton.checked.hover.border.color | --p-radiobutton-checked-hover-border-color | Checked hover border color of root |
+| radiobutton.checked.focus.border.color | --p-radiobutton-checked-focus-border-color | Checked focus border color of root |
 | radiobutton.checked.disabled.border.color | --p-radiobutton-checked-disabled-border-color | Checked disabled border color of root |
-| radiobutton.invalid.border.color          | --p-radiobutton-invalid-border-color          | Invalid border color of root          |
-| radiobutton.shadow                        | --p-radiobutton-shadow                        | Shadow of root                        |
-| radiobutton.focus.ring.width              | --p-radiobutton-focus-ring-width              | Focus ring width of root              |
-| radiobutton.focus.ring.style              | --p-radiobutton-focus-ring-style              | Focus ring style of root              |
-| radiobutton.focus.ring.color              | --p-radiobutton-focus-ring-color              | Focus ring color of root              |
-| radiobutton.focus.ring.offset             | --p-radiobutton-focus-ring-offset             | Focus ring offset of root             |
-| radiobutton.focus.ring.shadow             | --p-radiobutton-focus-ring-shadow             | Focus ring shadow of root             |
-| radiobutton.transition.duration           | --p-radiobutton-transition-duration           | Transition duration of root           |
-| radiobutton.sm.width                      | --p-radiobutton-sm-width                      | Sm width of root                      |
-| radiobutton.sm.height                     | --p-radiobutton-sm-height                     | Sm height of root                     |
-| radiobutton.lg.width                      | --p-radiobutton-lg-width                      | Lg width of root                      |
-| radiobutton.lg.height                     | --p-radiobutton-lg-height                     | Lg height of root                     |
-| radiobutton.icon.size                     | --p-radiobutton-icon-size                     | Size of icon                          |
-| radiobutton.icon.checked.color            | --p-radiobutton-icon-checked-color            | Checked color of icon                 |
-| radiobutton.icon.checked.hover.color      | --p-radiobutton-icon-checked-hover-color      | Checked hover color of icon           |
-| radiobutton.icon.disabled.color           | --p-radiobutton-icon-disabled-color           | Disabled color of icon                |
-| radiobutton.icon.sm.size                  | --p-radiobutton-icon-sm-size                  | Sm size of icon                       |
-| radiobutton.icon.lg.size                  | --p-radiobutton-icon-lg-size                  | Lg size of icon                       |
+| radiobutton.invalid.border.color | --p-radiobutton-invalid-border-color | Invalid border color of root |
+| radiobutton.shadow | --p-radiobutton-shadow | Shadow of root |
+| radiobutton.focus.ring.width | --p-radiobutton-focus-ring-width | Focus ring width of root |
+| radiobutton.focus.ring.style | --p-radiobutton-focus-ring-style | Focus ring style of root |
+| radiobutton.focus.ring.color | --p-radiobutton-focus-ring-color | Focus ring color of root |
+| radiobutton.focus.ring.offset | --p-radiobutton-focus-ring-offset | Focus ring offset of root |
+| radiobutton.focus.ring.shadow | --p-radiobutton-focus-ring-shadow | Focus ring shadow of root |
+| radiobutton.transition.duration | --p-radiobutton-transition-duration | Transition duration of root |
+| radiobutton.sm.width | --p-radiobutton-sm-width | Sm width of root |
+| radiobutton.sm.height | --p-radiobutton-sm-height | Sm height of root |
+| radiobutton.lg.width | --p-radiobutton-lg-width | Lg width of root |
+| radiobutton.lg.height | --p-radiobutton-lg-height | Lg height of root |
+| radiobutton.icon.size | --p-radiobutton-icon-size | Size of icon |
+| radiobutton.icon.checked.color | --p-radiobutton-icon-checked-color | Checked color of icon |
+| radiobutton.icon.checked.hover.color | --p-radiobutton-icon-checked-hover-color | Checked hover color of icon |
+| radiobutton.icon.disabled.color | --p-radiobutton-icon-disabled-color | Disabled color of icon |
+| radiobutton.icon.sm.size | --p-radiobutton-icon-sm-size | Sm size of icon |
+| radiobutton.icon.lg.size | --p-radiobutton-icon-lg-size | Lg size of icon |

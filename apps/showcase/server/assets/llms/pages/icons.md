@@ -1,6 +1,26 @@
 # Icons
 
-PrimeIcons is the default icon library of PrimeVue with over 250 open source icons developed by PrimeTek. PrimeIcons library is optional as PrimeVue components can use any icon with templating.
+PrimeIcons is the default icon library of PylonVue with over 250 open source icons developed by PrimeTek. PrimeIcons library is optional as PylonVue components can use any icon with templating.
+
+## Download
+
+PrimeIcons is available at npm, run the following command to download it to your project.
+
+```vue
+npm install primeicons
+```
+
+## Import
+
+CSS file of the icon library needs to be imported in styles.scss of your application.
+
+```vue
+import 'primeicons/primeicons.css'
+```
+
+## Figma
+
+PrimeIcons library is now available on [Figma Community](https://www.figma.com/community/file/1354343849355792252/primeicons). By adding them as a library, you can easily use these icons in your designs.
 
 ## Basic
 
@@ -13,6 +33,17 @@ PrimeIcons use the pi pi-&#123;icon&#125; syntax such as pi pi-check . A standal
 <span class="pi pi-user"></span>
 ```
 
+## Size
+
+Size of an icon is controlled with the font-size property of the element.
+
+```vue
+<i class="pi pi-check" style="font-size: 1rem"></i>
+<i class="pi pi-times" style="font-size: 1.5rem"></i>
+<i class="pi pi-search" style="font-size: 2rem"></i>
+<i class="pi pi-user" style="font-size: 2.5rem"></i>
+```
+
 ## Color
 
 Icon color is defined with the color property which is inherited from parent by default.
@@ -22,6 +53,15 @@ Icon color is defined with the color property which is inherited from parent by 
 <i class="pi pi-times" style="color: green"></i>
 <i class="pi pi-search" style="color: 'var(--p-primary-color)'"></i>
 <i class="pi pi-user" style="color: #708090"></i>
+```
+
+## Spin
+
+Special pi-spin class applies infinite rotation to an icon.
+
+```vue
+<i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
+<i class="pi pi-spin pi-cog" style="font-size: 2rem"></i>
 ```
 
 ## Constants
@@ -53,45 +93,9 @@ export default {
         };
     }
 };
-<\/script>
+</script>
 ```
-
-## Download
-
-PrimeIcons is available at npm, run the following command to download it to your project.
-
-```vue
-npm install primeicons
-```
-
-## Figma
-
-PrimeIcons library is now available on Figma Community . By adding them as a library, you can easily use these icons in your designs.
-
-## Import
-
-CSS file of the icon library needs to be imported in styles.scss of your application.
 
 ## List
 
-Here is the full list of PrimeIcons. More icons will be added periodically and you may also request new icons at the issue tracker.
-
-## Size
-
-Size of an icon is controlled with the font-size property of the element.
-
-```vue
-<i class="pi pi-check" style="font-size: 1rem"></i>
-<i class="pi pi-times" style="font-size: 1.5rem"></i>
-<i class="pi pi-search" style="font-size: 2rem"></i>
-<i class="pi pi-user" style="font-size: 2.5rem"></i>
-```
-
-## Spin
-
-Special pi-spin class applies infinite rotation to an icon.
-
-```vue
-<i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
-<i class="pi pi-spin pi-cog" style="font-size: 2rem"></i>
-```
+Here is the full list of PrimeIcons. More icons will be added periodically and you may also [request new icons](https://github.com/primefaces/primeicons/issues) at the issue tracker.

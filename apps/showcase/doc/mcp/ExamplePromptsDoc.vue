@@ -1,6 +1,6 @@
 <template>
     <DocSectionText v-bind="$attrs">
-        <p>Once installed, try asking your AI assistant:</p>
+        <p>Once the upstream server is installed, try asking your AI assistant the questions below. Check the answers against PylonVue’s documentation, since the server uses its bundled PrimeVue documentation.</p>
     </DocSectionText>
     <DocSectionCode :code="code" hideToggle />
 </template>

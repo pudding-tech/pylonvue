@@ -2,7 +2,7 @@
     <DocPTViewer :docs="docs">
         <div>
             <p>Enter "<strong>date</strong>" to display the current date, "<strong>greet {0}</strong>" for a message and "<strong>random</strong>" to get a random number.</p>
-            <Terminal welcomeMessage="Welcome to PrimeVue" prompt="primevue $" aria-label="PrimeVue Terminal Service" />
+            <Terminal welcomeMessage="Welcome to PylonVue" prompt="pylonvue $" aria-label="PylonVue Terminal Service" />
         </div>
     </DocPTViewer>
 </template>

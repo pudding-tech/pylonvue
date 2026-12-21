@@ -21,11 +21,11 @@ mounted() {
 }
 `,
                 composition: `
-import { usePrimeVue } from 'primevue/config';
+import { usePrimeVue } from 'pylonvue/config';
 
-const PrimeVue = usePrimeVue();
+const PylonVue = usePrimeVue();
 
-PrimeVue.config.ripple = true;
+PylonVue.config.ripple = true;
 `
             }
         };

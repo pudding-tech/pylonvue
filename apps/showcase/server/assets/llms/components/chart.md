@@ -10,10 +10,10 @@ import Chart from 'pylonvue/chart';
 
 ## Accessibility
 
-Screen Reader Chart components internally use canvas element, refer to the Chart.js accessibility guide for more information. The canvas element can be customized with canvasProps property to define aria roles and properties, in addition any content inside the component is directly passed as a child of the canvas to be able to provide fallback content like a table.
+Screen Reader Chart components internally use canvas element, refer to the [Chart.js accessibility](https://www.chartjs.org/docs/latest/general/accessibility.html) guide for more information. The canvas element can be customized with canvasProps property to define aria roles and properties, in addition any content inside the component is directly passed as a child of the canvas to be able to provide fallback content like a table.
 
 ```vue
-<Chart type="line" :data="data" :canvasProps="{ role: 'img', 'aria-label': 'Data' }" />
+<Chart type="line" :data="data" :canvasProps="{'role': 'img', 'aria-label': 'Data'}" />
 ```
 
 ## Basic
@@ -26,7 +26,7 @@ A chart is configured with 3 properties; type , data and options . Chart type is
 
 ## Chart.js
 
-Chart component uses Chart.JS underneath so it needs to be installed as a dependency.
+Chart component uses [Chart.JS](https://chartjs.org/) underneath so it needs to be installed as a dependency.
 
 ```vue
 npm install chart.js
@@ -129,9 +129,8 @@ const setChartOptions = () => {
         }
     };
 }
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Doughnut
@@ -193,9 +192,8 @@ const setChartOptions = () => {
         }
     };
 };
-<\/script>
+</script>
 ```
-
 </details>
 
 ## HorizontalBarDoc
@@ -203,7 +201,7 @@ const setChartOptions = () => {
 A bar chart is rendered horizontally when indexAxis option is set as y .
 
 ```vue
-<Chart type="bar" :data="chartData" :options="chartOptions" class="h-[30rem]" />
+<Chart type="bar" :data="chartData" :options="chartOptions" class="h-[30rem]"  />
 ```
 
 <details>
@@ -290,9 +288,8 @@ const setChartOptions = () => {
         }
     };
 }
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Line
@@ -383,9 +380,8 @@ const setChartOptions = () => {
         }
     };
 }
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Line Styles
@@ -485,9 +481,8 @@ const setChartOptions = () => {
         }
     };
 }
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Multi Axis
@@ -596,9 +591,8 @@ const setChartOptions = () => {
         }
     };
 }
-<\/script>
+</script>
 ```
-
 </details>
 
 ## PieChartDoc
@@ -660,9 +654,8 @@ const setChartOptions = () => {
         }
     };
 };
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Polar Area
@@ -736,9 +729,8 @@ const setChartOptions = () => {
         }
     };
 }
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Radar
@@ -820,9 +812,8 @@ const setChartOptions = () => {
         }
     };
 }
-<\/script>
+</script>
 ```
-
 </details>
 
 ## StackedBarDoc
@@ -923,9 +914,8 @@ const setChartOptions = () =>  {
         }
     };
 }
-<\/script>
+</script>
 ```
-
 </details>
 
 ## VerticalBarDoc
@@ -933,7 +923,7 @@ const setChartOptions = () =>  {
 A bar chart or bar graph is a chart that presents grouped data with rectangular bars with lengths proportional to the values that they represent.
 
 ```vue
-<Chart type="bar" :data="chartData" :options="chartOptions" class="h-[30rem]" />
+<Chart type="bar" :data="chartData" :options="chartOptions" class="h-[30rem]"  />
 ```
 
 <details>
@@ -1019,41 +1009,47 @@ const setChartOptions = () => {
         }
     };
 }
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Chart
 
 ### Props
 
-| Name        | Type                                 | Default | Description                                                                                     |
-| ----------- | ------------------------------------ | ------- | ----------------------------------------------------------------------------------------------- |
-| type        | string                               | -       | Type of the chart.                                                                              |
-| data        | object                               | -       | Data to display.                                                                                |
-| options     | object                               | -       | Options to customize the chart.                                                                 |
-| plugins     | any[]                                | -       | Used to custom plugins of the chart.                                                            |
-| width       | number                               | 300     | Width of the chart in non-responsive mode.                                                      |
-| height      | number                               | 150     | Height of the chart in non-responsive mode.                                                     |
-| canvasProps | CanvasHTMLAttributes                 | -       | Used to pass all properties of the CanvasHTMLAttributes to canvas element inside the component. |
-| dt          | any                                  | -       | It generates scoped CSS variables using design tokens for the component.                        |
-| pt          | PassThrough<ChartPassThroughOptions> | -       | Used to pass attributes to DOM elements inside the component.                                   |
-| ptOptions   | any                                  | -       | Used to configure passthrough(pt) options of the component.                                     |
-| unstyled    | boolean                              | false   | When enabled, it removes component related styles in the core.                                  |
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| type | string | - | Type of the chart. |
+| data | object | - | Data to display. |
+| options | object | - | Options to customize the chart. |
+| plugins | any[] | - | Used to custom plugins of the chart. |
+| width | number | 300 | Width of the chart in non-responsive mode. |
+| height | number | 150 | Height of the chart in non-responsive mode. |
+| canvasProps | CanvasHTMLAttributes | - | Used to pass all properties of the CanvasHTMLAttributes to canvas element inside the component. |
+| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<ChartPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| unstyled | boolean | false | When enabled, it removes component related styles in the core. |
+
+### Emits
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| select | event: ChartSelectEvent | Callback to invoke when a tab gets expanded. |
+| loaded | chart: any | Callback to invoke when chart is loaded. |
 
 ## Pass Through Options
 
-| Name   | Type                       | Description                                          |
-| ------ | -------------------------- | ---------------------------------------------------- |
-| root   | ChartPassThroughOptionType | Used to pass attributes to the root's DOM element.   |
+| Name | Type | Description |
+|------|------|-------------|
+| root | ChartPassThroughOptionType | Used to pass attributes to the root's DOM element. |
 | canvas | ChartPassThroughOptionType | Used to pass attributes to the canvas's DOM element. |
-| hooks  | any                        | Used to manage all lifecycle hooks.                  |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 
 ### CSS Classes
 
-| Class   | Description                    |
-| ------- | ------------------------------ |
+| Class | Description |
+|-------|-------------|
 | p-chart | Class name of the root element |

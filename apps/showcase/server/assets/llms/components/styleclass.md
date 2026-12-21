@@ -12,7 +12,7 @@ app.directive('styleclass', StyleClass);
 
 ## Animation
 
-Classes to apply during enter and leave animations are specified using the enterFromClass , enterActiveClass , enterToClass , leaveFromClass , leaveActiveClass , leaveToClass properties. In addition in case the target is an overlay, hideOnOutsideClick would be handy to hide the target if outside of the popup is clicked. First example uses a custom fade animation, and second one uses animate-slide from tailwind-primeui plugin.
+Classes to apply during enter and leave animations are specified using the enterFromClass , enterActiveClass , enterToClass , leaveFromClass , leaveActiveClass , leaveToClass properties. In addition in case the target is an overlay, hideOnOutsideClick would be handy to hide the target if outside of the popup is clicked. First example uses a custom fade animation, and second one uses animate-slide from [tailwind-primeui](/tailwind/#animations) plugin.
 
 ```vue
 <div class="card flex items-center justify-center gap-8">
@@ -73,7 +73,7 @@ Classes to apply during enter and leave animations are specified using the enter
 </template>
 
 <script setup>
-<\/script>
+</script>
 
 <style scoped>
 @keyframes my-fadein {
@@ -107,7 +107,6 @@ Classes to apply during enter and leave animations are specified using the enter
 }
 </style>
 ```
-
 </details>
 
 ## HideOnResizeDoc
@@ -195,9 +194,8 @@ When hideOnResize is enabled, the leave animation is triggered automatically whe
 </template>
 
 <script setup>
-<\/script>
+</script>
 ```
-
 </details>
 
 ## ToggleClassDoc
@@ -221,9 +219,8 @@ StyleClass has two modes, toggleClass to simply add-remove a class and enter/lea
 </template>
 
 <script setup>
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Styleclass

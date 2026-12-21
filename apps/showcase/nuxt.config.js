@@ -24,8 +24,7 @@ const nestedPagePaths = {
     'guides/accessibility': 'accessibility',
     'guides/animations': 'animations',
     'guides/dynamicimports': 'dynamicimports',
-    'guides/rtl': 'rtl',
-    'guides/migration/v4': 'v4'
+    'guides/rtl': 'rtl'
 };
 
 const markdownRedirects = (() => {
@@ -81,6 +80,8 @@ export default defineNuxtConfig({
         alias
     },
     routeRules: {
+        '/llms.txt': { redirect: { to: '/llms/llms.txt', statusCode: 301 } },
+        '/llms-full.txt': { redirect: { to: '/llms/llms-full.txt', statusCode: 301 } },
         '/accessibility': { redirect: { to: '/guides/accessibility', statusCode: 301 } },
         '/installation': { redirect: { to: '/vite', statusCode: 301 } },
         ...markdownRedirects

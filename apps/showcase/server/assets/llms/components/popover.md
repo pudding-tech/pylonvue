@@ -24,7 +24,7 @@ Popover is accessed via its ref and visibility is controlled using toggle , show
         <div>
             <span class="font-medium block mb-2">Share this document</span>
             <InputGroup>
-                <InputText value="https://primevue.org/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-[25rem]"></InputText>
+                <InputText value="https://example.com/12323ff26t2g243g423g234gg52hy25XADXAG3" readonly class="w-[25rem]"></InputText>
                 <InputGroupAddon>
                     <i class="pi pi-copy"></i>
                 </InputGroupAddon>
@@ -41,7 +41,7 @@ Popover is accessed via its ref and visibility is controlled using toggle , show
             <span class="font-medium block mb-2">Team Members</span>
             <ul class="list-none p-0 m-0 flex flex-col gap-4">
                 <li v-for="member in members" :key="member.name" class="flex items-center gap-2">
-                    <img :src="\`https://primefaces.org/cdn/primevue/images/avatar/\${member.image}\`" style="width: 32px" />
+                    <img :src="`https://primefaces.org/cdn/primevue/images/avatar/${member.image}`" style="width: 32px" />
                     <div>
                         <span class="font-medium">{{ member.name }}</span>
                         <div class="text-sm text-surface-500 dark:text-surface-400">{{ member.email }}</div>
@@ -71,7 +71,7 @@ Place the Popover outside of the data iteration components to avoid rendering it
     </Column>
     <Column header="Image" class="w-1/6">
         <template #body="slotProps">
-            <img :src="\`https://primefaces.org/cdn/primevue/images/product/\${slotProps.data.image}\`" :alt="slotProps.data.image" class="w-16 shadow-sm" />
+            <img :src="`https://primefaces.org/cdn/primevue/images/product/${slotProps.data.image}`" :alt="slotProps.data.image" class="w-16 shadow-sm" />
         </template>
     </Column>
     <Column header="Details" class="w-1/6">
@@ -85,7 +85,7 @@ Place the Popover outside of the data iteration components to avoid rendering it
     <div v-if="selectedProduct" class="rounded flex flex-col">
         <div class="flex justify-center rounded">
             <div class="relative mx-auto">
-                <img class="rounded w-44 sm:w-64" :src="\`https://primefaces.org/cdn/primevue/images/product/\${selectedProduct.image}\`" :alt="selectedProduct.name" />
+                <img class="rounded w-44 sm:w-64" :src="`https://primefaces.org/cdn/primevue/images/product/${selectedProduct.image}`" :alt="selectedProduct.name" />
                 <Tag :value="selectedProduct.inventoryStatus" :severity="getSeverity(selectedProduct)" class="absolute dark:!bg-surface-900" style="left: 4px; top: 4px"></Tag>
             </div>
         </div>
@@ -103,7 +103,7 @@ Place the Popover outside of the data iteration components to avoid rendering it
                 </div>
             </div>
             <div class="flex gap-2">
-                <Button icon="pi pi-shopping-cart" :label="\`Buy Now | \\$\${selectedProduct.price}\`" :disabled="selectedProduct.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto whitespace-nowrap" @click="hidePopover"></Button>
+                <Button icon="pi pi-shopping-cart" :label="`Buy Now | \$${selectedProduct.price}`" :disabled="selectedProduct.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto whitespace-nowrap" @click="hidePopover"></Button>
                 <Button icon="pi pi-heart" variant="outlined" @click="hidePopover"></Button>
             </div>
         </div>
@@ -126,7 +126,7 @@ Place the Popover outside of the data iteration components to avoid rendering it
             </Column>
             <Column header="Image" class="w-1/6">
                 <template #body="slotProps">
-                    <img :src="\`https://primefaces.org/cdn/primevue/images/product/\${slotProps.data.image}\`" :alt="slotProps.data.image" class="w-16 shadow-sm" />
+                    <img :src="`https://primefaces.org/cdn/primevue/images/product/${slotProps.data.image}`" :alt="slotProps.data.image" class="w-16 shadow-sm" />
                 </template>
             </Column>
             <Column header="Details" class="w-1/6">
@@ -140,7 +140,7 @@ Place the Popover outside of the data iteration components to avoid rendering it
             <div v-if="selectedProduct" class="rounded flex flex-col">
                 <div class="flex justify-center rounded">
                     <div class="relative mx-auto">
-                        <img class="rounded w-44 sm:w-64" :src="\`https://primefaces.org/cdn/primevue/images/product/\${selectedProduct.image}\`" :alt="selectedProduct.name" />
+                        <img class="rounded w-44 sm:w-64" :src="`https://primefaces.org/cdn/primevue/images/product/${selectedProduct.image}`" :alt="selectedProduct.name" />
                         <Tag :value="selectedProduct.inventoryStatus" :severity="getSeverity(selectedProduct)" class="absolute dark:!bg-surface-900" style="left: 4px; top: 4px"></Tag>
                     </div>
                 </div>
@@ -158,7 +158,7 @@ Place the Popover outside of the data iteration components to avoid rendering it
                         </div>
                     </div>
                     <div class="flex gap-2">
-                        <Button icon="pi pi-shopping-cart" :label="\`Buy Now | \\$\${selectedProduct.price}\`" :disabled="selectedProduct.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto whitespace-nowrap" @click="hidePopover"></Button>
+                        <Button icon="pi pi-shopping-cart" :label="`Buy Now | \$${selectedProduct.price}`" :disabled="selectedProduct.inventoryStatus === 'OUTOFSTOCK'" class="flex-auto whitespace-nowrap" @click="hidePopover"></Button>
                         <Button icon="pi pi-heart" variant="outlined" @click="hidePopover"></Button>
                     </div>
                 </div>
@@ -213,9 +213,8 @@ const getSeverity = (product) => {
             return null;
     }
 }
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Select Data
@@ -231,7 +230,7 @@ In this sample, data is retrieved from the content inside the popover.
             <span class="font-medium block mb-2">Team Members</span>
             <ul class="list-none p-0 m-0 flex flex-col">
                 <li v-for="member in members" :key="member.name" class="flex items-center gap-2 px-2 py-3 hover:bg-emphasis cursor-pointer rounded-border" @click="selectMember(member)">
-                    <img :src="\`https://primefaces.org/cdn/primevue/images/avatar/\${member.image}\`" style="width: 32px" />
+                    <img :src="`https://primefaces.org/cdn/primevue/images/avatar/${member.image}`" style="width: 32px" />
                     <div>
                         <span class="font-medium">{{ member.name }}</span>
                         <div class="text-sm text-surface-500 dark:text-surface-400">{{ member.email }}</div>
@@ -257,7 +256,7 @@ In this sample, data is retrieved from the content inside the popover.
                     <span class="font-medium block mb-2">Team Members</span>
                     <ul class="list-none p-0 m-0 flex flex-col">
                         <li v-for="member in members" :key="member.name" class="flex items-center gap-2 px-2 py-3 hover:bg-emphasis cursor-pointer rounded-border" @click="selectMember(member)">
-                            <img :src="\`https://primefaces.org/cdn/primevue/images/avatar/\${member.image}\`" style="width: 32px" />
+                            <img :src="`https://primefaces.org/cdn/primevue/images/avatar/${member.image}`" style="width: 32px" />
                             <div>
                                 <span class="font-medium">{{ member.name }}</span>
                                 <div class="text-sm text-surface-500 dark:text-surface-400">{{ member.email }}</div>
@@ -289,55 +288,68 @@ const selectMember = (member) => {
     selectedMember.value = member;
     op.value.hide();
 }
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Popover
 
 ### Props
 
-| Name          | Type                                          | Default | Description                                                                          |
-| ------------- | --------------------------------------------- | ------- | ------------------------------------------------------------------------------------ |
-| dismissable   | boolean                                       | true    | Enables to hide the overlay when outside is clicked.                                 |
-| appendTo      | HTMLElement \| HintedString<"body" \| "self"> | body    | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
-| baseZIndex    | number                                        | 0       | Base zIndex value to use in layering.                                                |
-| autoZIndex    | boolean                                       | true    | Whether to automatically manage layering.                                            |
-| breakpoints   | PopoverBreakpoints                            | -       | Object literal to define widths per screen size.                                     |
-| dt            | any                                           | -       | It generates scoped CSS variables using design tokens for the component.             |
-| pt            | PassThrough<PopoverPassThroughOptions>        | -       | Used to pass attributes to DOM elements inside the component.                        |
-| ptOptions     | any                                           | -       | Used to configure passthrough(pt) options of the component.                          |
-| unstyled      | boolean                                       | false   | When enabled, it removes component related styles in the core.                       |
-| closeOnEscape | boolean                                       | true    | Specifies if pressing escape key should hide the dialog.                             |
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| dismissable | boolean | true | Enables to hide the overlay when outside is clicked. |
+| appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
+| baseZIndex | number | 0 | Base zIndex value to use in layering. |
+| autoZIndex | boolean | true | Whether to automatically manage layering. |
+| breakpoints | PopoverBreakpoints | - | Object literal to define widths per screen size. |
+| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<PopoverPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| unstyled | boolean | false | When enabled, it removes component related styles in the core. |
+| closeOnEscape | boolean | true | Specifies if pressing escape key should hide the dialog. |
+
+### Slots
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| default |  | Custom content template. |
+| container | scope: { closeCallback: () => void, // Close overlay panel function. keydownCallback: (event: Event) => void, // Close button keydown function. } | Custom container slot. |
+
+### Emits
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| show |  | Callback to invoke when the overlay is shown. |
+| hide |  | Callback to invoke when the overlay is hidden. |
 
 ## Pass Through Options
 
-| Name       | Type                             | Description                                           |
-| ---------- | -------------------------------- | ----------------------------------------------------- |
-| root       | PopoverPassThroughOptionType     | Used to pass attributes to the root's DOM element.    |
-| content    | PopoverPassThroughOptionType     | Used to pass attributes to the content's DOM element. |
-| hooks      | any                              | Used to manage all lifecycle hooks.                   |
-| transition | PopoverPassThroughTransitionType | Used to control Vue Transition API.                   |
+| Name | Type | Description |
+|------|------|-------------|
+| root | PopoverPassThroughOptionType | Used to pass attributes to the root's DOM element. |
+| content | PopoverPassThroughOptionType | Used to pass attributes to the content's DOM element. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
+| transition | PopoverPassThroughTransitionType | Used to control Vue Transition API. |
 
 ## Theming
 
 ### CSS Classes
 
-| Class             | Description                       |
-| ----------------- | --------------------------------- |
-| p-popover         | Class name of the root element    |
+| Class | Description |
+|-------|-------------|
+| p-popover | Class name of the root element |
 | p-popover-content | Class name of the content element |
 
 ### Design Tokens
 
-| Token                   | CSS Variable                | Description           |
-| ----------------------- | --------------------------- | --------------------- |
-| popover.background      | --p-popover-background      | Background of root    |
-| popover.border.color    | --p-popover-border-color    | Border color of root  |
-| popover.color           | --p-popover-color           | Color of root         |
-| popover.border.radius   | --p-popover-border-radius   | Border radius of root |
-| popover.shadow          | --p-popover-shadow          | Shadow of root        |
-| popover.gutter          | --p-popover-gutter          | Gutter of root        |
-| popover.arrow.offset    | --p-popover-arrow-offset    | Arrow offset of root  |
-| popover.content.padding | --p-popover-content-padding | Padding of content    |
+| Token | CSS Variable | Description |
+|-------|--------------|-------------|
+| popover.background | --p-popover-background | Background of root |
+| popover.border.color | --p-popover-border-color | Border color of root |
+| popover.color | --p-popover-color | Color of root |
+| popover.border.radius | --p-popover-border-radius | Border radius of root |
+| popover.shadow | --p-popover-shadow | Shadow of root |
+| popover.gutter | --p-popover-gutter | Gutter of root |
+| popover.arrow.offset | --p-popover-arrow-offset | Arrow offset of root |
+| popover.content.padding | --p-popover-content-padding | Padding of content |

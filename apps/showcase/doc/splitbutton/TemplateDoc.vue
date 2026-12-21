@@ -5,8 +5,8 @@
     <div class="card flex justify-center">
         <SplitButton :model="items" @click="save" severity="contrast">
             <span class="flex items-center font-bold">
-                <img alt="logo" src="https://primefaces.org/cdn/primevue/images/logo.svg" style="height: 1rem; margin-right: 0.5rem" />
-                <span>PrimeVue</span>
+                <img alt="logo" src="https://raw.githubusercontent.com/pudding-tech/pylonvue/master/apps/showcase/public/pylonvue.svg" style="height: 1rem; margin-right: 0.5rem" />
+                <span>PylonVue</span>
             </span>
         </SplitButton>
     </div>
@@ -44,8 +44,8 @@ export default {
                 basic: `
 <SplitButton :model="items" @click="save" severity="contrast">
     <span class="flex items-center font-bold">
-        <img alt="logo" src="https://primefaces.org/cdn/primevue/images/logo.svg" style="height: 1rem; margin-right: 0.5rem" />
-        <span>PrimeVue</span>
+        <img alt="logo" src="https://raw.githubusercontent.com/pudding-tech/pylonvue/master/apps/showcase/public/pylonvue.svg" style="height: 1rem; margin-right: 0.5rem" />
+        <span>PylonVue</span>
     </span>
 </SplitButton>
 `,
@@ -55,8 +55,8 @@ export default {
         <Toast />
         <SplitButton :model="items" @click="save" severity="contrast">
             <span class="flex items-center font-bold">
-                <img alt="logo" src="https://primefaces.org/cdn/primevue/images/logo.svg" style="height: 1rem; margin-right: 0.5rem" />
-                <span>PrimeVue</span>
+                <img alt="logo" src="https://raw.githubusercontent.com/pudding-tech/pylonvue/master/apps/showcase/public/pylonvue.svg" style="height: 1rem; margin-right: 0.5rem" />
+                <span>PylonVue</span>
             </span>
         </SplitButton>
     </div>
@@ -105,15 +105,15 @@ export default {
         <Toast />
         <SplitButton :model="items" @click="save" severity="contrast">
             <span class="flex items-center font-bold">
-                <img alt="logo" src="https://primefaces.org/cdn/primevue/images/logo.svg" style="height: 1rem; margin-right: 0.5rem" />
-                <span>PrimeVue</span>
+                <img alt="logo" src="https://raw.githubusercontent.com/pudding-tech/pylonvue/master/apps/showcase/public/pylonvue.svg" style="height: 1rem; margin-right: 0.5rem" />
+                <span>PylonVue</span>
             </span>
         </SplitButton>
     </div>
 </template>
 
 <script setup>
-import { useToast } from "primevue/usetoast";
+import { useToast } from "pylonvue/usetoast";
 const toast = useToast();
 
 const items = [

@@ -10,7 +10,7 @@ import Rating from 'pylonvue/rating';
 
 ## Accessibility
 
-Screen Reader Rating component internally uses radio buttons that are only visible to screen readers. The value to read for item is retrieved from the locale API via star and stars of the aria property. Keyboard Support Keyboard interaction is derived from the native browser handling of radio buttons in a group. Key Function tab Moves focus to the star representing the value, if there is none then first star receives the focus. left arrow up arrow Moves focus to the previous star, if there is none then last radio button receives the focus. right arrow down arrow Moves focus to the next star, if there is none then first star receives the focus. space If the focused star does not represent the value, changes the value to the star value.
+Screen Reader Rating component internally uses radio buttons that are only visible to screen readers. The value to read for item is retrieved from the [locale](/configuration/#locale) API via star and stars of the aria property. Keyboard Support Keyboard interaction is derived from the native browser handling of radio buttons in a group. Key Function tab Moves focus to the star representing the value, if there is none then first star receives the focus. left arrow up arrow Moves focus to the previous star, if there is none then last radio button receives the focus. right arrow down arrow Moves focus to the next star, if there is none then first star receives the focus. space If the focused star does not represent the value, changes the value to the star value.
 
 ## Basic
 
@@ -42,14 +42,13 @@ When disabled is present, a visual hint is applied to indicate that the Knob can
 import { ref } from 'vue';
 
 const value = ref(5);
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Forms
 
-Rating integrates seamlessly with the PrimeVue Forms library.
+Rating integrates seamlessly with the [PrimeVue Forms](/forms) library.
 
 ```vue
 <Form v-slot="$form" :resolver="resolver" :initialValues="initialValues" @submit="onFormSubmit" class="flex flex-col gap-4 w-40">
@@ -98,9 +97,8 @@ const onFormSubmit = ({ valid }) => {
         toast.add({ severity: 'success', summary: 'Form is submitted.', life: 3000 });
     }
 };
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Number of Stars
@@ -125,9 +123,8 @@ Number of stars to display is defined with stars property.
 import { ref } from 'vue';
 
 const value = ref(5);
-<\/script>
+</script>
 ```
-
 </details>
 
 ## ReadOnly
@@ -152,9 +149,8 @@ When readOnly present, value cannot be edited.
 import { ref } from 'vue';
 
 const value = ref(3);
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Template
@@ -193,67 +189,83 @@ Custom icons are used to override the default icons with onicon , officon and ca
 import { ref } from 'vue';
 
 const value = ref(null);
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Rating
 
 ### Props
 
-| Name         | Type                                  | Default | Description                                                                    |
-| ------------ | ------------------------------------- | ------- | ------------------------------------------------------------------------------ |
-| modelValue   | number                                | -       | Value of the rating.                                                           |
-| defaultValue | number                                | -       | The default value for the input when not controlled by `modelValue` .          |
-| name         | string                                | -       | Name of the element.                                                           |
-| invalid      | boolean                               | false   | When present, it specifies that the component should have invalid state style. |
-| disabled     | boolean                               | false   | When present, it specifies that the element should be disabled.                |
-| readonly     | boolean                               | false   | When present, it specifies that component is read-only.                        |
-| stars        | number                                | 5       | Number of stars.                                                               |
-| onIcon       | string                                | -       | Icon for the on state.                                                         |
-| offIcon      | string                                | -       | Icon for the off state.                                                        |
-| formControl  | Record<string, any>                   | -       | Form control object, typically used for handling validation and form state.    |
-| dt           | any                                   | -       | It generates scoped CSS variables using design tokens for the component.       |
-| pt           | PassThrough<RatingPassThroughOptions> | -       | Used to pass attributes to DOM elements inside the component.                  |
-| ptOptions    | any                                   | -       | Used to configure passthrough(pt) options of the component.                    |
-| unstyled     | boolean                               | false   | When enabled, it removes component related styles in the core.                 |
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| modelValue | number | - | Value of the rating. |
+| defaultValue | number | - | The default value for the input when not controlled by  `modelValue` . |
+| name | string | - | Name of the element. |
+| invalid | boolean | false | When present, it specifies that the component should have invalid state style. |
+| disabled | boolean | false | When present, it specifies that the element should be disabled. |
+| readonly | boolean | false | When present, it specifies that component is read-only. |
+| stars | number | 5 | Number of stars. |
+| onIcon | string | - | Icon for the on state. |
+| offIcon | string | - | Icon for the off state. |
+| formControl | Record<string, any> | - | Form control object, typically used for handling validation and form state. |
+| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<RatingPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| unstyled | boolean | false | When enabled, it removes component related styles in the core. |
+
+### Slots
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| onicon | scope: { value: number, // Option value class: string, // Style class of the icon. toggleCallback: (event: Event) => void, // Toggle function. } | Custom on icon template. |
+| officon | scope: { value: number, // Option value class: string, // Style class of the icon. toggleCallback: (event: Event) => void, // Toggle function. } | Custom off icon template. |
+
+### Emits
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| update:modelValue | value: number | Emitted when the value changes. |
+| value-change | value: number | Emitted when the value changes in uncontrolled mode. |
+| change | event: RatingChangeEvent | Callback to invoke when a suggestion is selected. |
+| focus | event: Event | Callback to invoke when the component receives focus. |
+| blur | event: Event | Callback to invoke when the component loses focus. |
 
 ## Pass Through Options
 
-| Name                       | Type                        | Description                                                                 |
-| -------------------------- | --------------------------- | --------------------------------------------------------------------------- |
-| root                       | RatingPassThroughOptionType | Used to pass attributes to the root's DOM element.                          |
-| option                     | RatingPassThroughOptionType | Used to pass attributes to the option's DOM element.                        |
-| onIcon                     | RatingPassThroughOptionType | Used to pass attributes to the on icon's DOM element.                       |
-| offIcon                    | RatingPassThroughOptionType | Used to pass attributes to the off icon's DOM element.                      |
+| Name | Type | Description |
+|------|------|-------------|
+| root | RatingPassThroughOptionType | Used to pass attributes to the root's DOM element. |
+| option | RatingPassThroughOptionType | Used to pass attributes to the option's DOM element. |
+| onIcon | RatingPassThroughOptionType | Used to pass attributes to the on icon's DOM element. |
+| offIcon | RatingPassThroughOptionType | Used to pass attributes to the off icon's DOM element. |
 | hiddenOptionInputContainer | RatingPassThroughOptionType | Used to pass attributes to the hidden option input container's DOM element. |
-| hiddenOptionInput          | RatingPassThroughOptionType | Used to pass attributes to the hidden option input's DOM element.           |
-| hooks                      | any                         | Used to manage all lifecycle hooks.                                         |
+| hiddenOptionInput | RatingPassThroughOptionType | Used to pass attributes to the hidden option input's DOM element. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
 
 ## Theming
 
 ### CSS Classes
 
-| Class             | Description                        |
-| ----------------- | ---------------------------------- |
-| p-rating          | Class name of the root element     |
-| p-rating-option   | Class name of the option element   |
-| p-rating-on-icon  | Class name of the on icon element  |
+| Class | Description |
+|-------|-------------|
+| p-rating | Class name of the root element |
+| p-rating-option | Class name of the option element |
+| p-rating-on-icon | Class name of the on icon element |
 | p-rating-off-icon | Class name of the off icon element |
 
 ### Design Tokens
 
-| Token                      | CSS Variable                   | Description                 |
-| -------------------------- | ------------------------------ | --------------------------- |
-| rating.gap                 | --p-rating-gap                 | Gap of root                 |
+| Token | CSS Variable | Description |
+|-------|--------------|-------------|
+| rating.gap | --p-rating-gap | Gap of root |
 | rating.transition.duration | --p-rating-transition-duration | Transition duration of root |
-| rating.focus.ring.width    | --p-rating-focus-ring-width    | Focus ring width of root    |
-| rating.focus.ring.style    | --p-rating-focus-ring-style    | Focus ring style of root    |
-| rating.focus.ring.color    | --p-rating-focus-ring-color    | Focus ring color of root    |
-| rating.focus.ring.offset   | --p-rating-focus-ring-offset   | Focus ring offset of root   |
-| rating.focus.ring.shadow   | --p-rating-focus-ring-shadow   | Focus ring shadow of root   |
-| rating.icon.size           | --p-rating-icon-size           | Size of icon                |
-| rating.icon.color          | --p-rating-icon-color          | Color of icon               |
-| rating.icon.hover.color    | --p-rating-icon-hover-color    | Hover color of icon         |
-| rating.icon.active.color   | --p-rating-icon-active-color   | Active color of icon        |
+| rating.focus.ring.width | --p-rating-focus-ring-width | Focus ring width of root |
+| rating.focus.ring.style | --p-rating-focus-ring-style | Focus ring style of root |
+| rating.focus.ring.color | --p-rating-focus-ring-color | Focus ring color of root |
+| rating.focus.ring.offset | --p-rating-focus-ring-offset | Focus ring offset of root |
+| rating.focus.ring.shadow | --p-rating-focus-ring-shadow | Focus ring shadow of root |
+| rating.icon.size | --p-rating-icon-size | Size of icon |
+| rating.icon.color | --p-rating-icon-color | Color of icon |
+| rating.icon.hover.color | --p-rating-icon-hover-color | Hover color of icon |
+| rating.icon.active.color | --p-rating-icon-active-color | Active color of icon |

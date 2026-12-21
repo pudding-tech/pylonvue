@@ -62,9 +62,8 @@ const items = ref([
         }
     }
 ]);
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Group
@@ -116,9 +115,8 @@ const items = ref([
         ]
     }
 ]);
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Popup
@@ -164,9 +162,8 @@ const items = ref([
 const toggle = (event) => {
     menu.value.toggle(event);
 };
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Router
@@ -238,9 +235,8 @@ const items = ref([
         url: 'https://vuejs.org/'
     }
 ]);
-<\/script>
+</script>
 ```
-
 </details>
 
 ## Template
@@ -373,7 +369,107 @@ const items = ref([
         separator: true
     }
 ]);
-<\/script>
+</script>
 ```
-
 </details>
+
+## Menu
+
+### Props
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| model | MenuItem[] | - | An array of menuitems. |
+| popup | boolean | false | Defines if menu would displayed as a popup. |
+| appendTo | HintedString<"body" \| "self"> \| HTMLElement | body | A valid query selector or an HTMLElement to specify where the overlay gets attached. |
+| autoZIndex | boolean | true | Whether to automatically manage layering. |
+| baseZIndex | number | 0 | Base zIndex value to use in layering. |
+| tabindex | string \| number | - | Index of the element in tabbing order. |
+| ariaLabel | string | - | Defines a string value that labels an interactive element. |
+| ariaLabelledby | string | - | Identifier of the underlying input element. |
+| dt | any | - | It generates scoped CSS variables using design tokens for the component. |
+| pt | PassThrough<MenuPassThroughOptions> | - | Used to pass attributes to DOM elements inside the component. |
+| ptOptions | PassThroughOptions | - | Used to configure passthrough(pt) options of the component. |
+| unstyled | boolean | false | When enabled, it removes component related styles in the core. |
+
+### Slots
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| start |  | Custom start template. |
+| end |  | Custom end template. |
+| item | scope: { item: MenuItem, // Menuitem instance label: undefined, // Label property of the menuitem props: MenuRouterBindProps, // Binding properties of the menuitem } | Custom item template. |
+| itemicon | scope: { item: MenuItem, // Menuitem instance class: any, // Style class of the item icon element. } | Custom item icon template. |
+| submenuheader | scope: { item: MenuItem, // Menuitem instance } |  |
+| submenulabel | scope: { item: MenuItem, // Menuitem instance } | Custom submenu label template. |
+
+### Emits
+
+| Name | Parameters | Description |
+|------|------------|-------------|
+| focus | event: Event | Callback to invoke when the component receives focus. |
+| blur | event: Event | Callback to invoke when the component loses focus. |
+| show |  | Callback to invoke when the menu popup is shown. |
+| hide |  | Callback to invoke when the menu popup is hidden. |
+
+## Pass Through Options
+
+| Name | Type | Description |
+|------|------|-------------|
+| root | MenuPassThroughOptionType | Used to pass attributes to the root's DOM element. |
+| list | MenuPassThroughOptionType | Used to pass attributes to the list's DOM element. |
+| submenuLabel | MenuPassThroughOptionType | Used to pass attributes to the submenu item's DOM element. |
+| item | MenuPassThroughOptionType | Used to pass attributes to the item's DOM element. |
+| itemContent | MenuPassThroughOptionType | Used to pass attributes to the item content's DOM element. |
+| itemLink | MenuPassThroughOptionType | Used to pass attributes to the item link's DOM element. |
+| itemIcon | MenuPassThroughOptionType | Used to pass attributes to the item icon's DOM element. |
+| itemLabel | MenuPassThroughOptionType | Used to pass attributes to the item label's DOM element. |
+| separator | MenuPassThroughOptionType | Used to pass attributes to the separator's DOM element. |
+| start | MenuPassThroughOptionType | Used to pass attributes to the start of the component. |
+| end | MenuPassThroughOptionType | Used to pass attributes to the end of the component. |
+| hooks | ComponentHooks | Used to manage all lifecycle hooks. |
+| transition | MenuPassThroughTransitionType | Used to control Vue Transition API. |
+
+## Theming
+
+### CSS Classes
+
+| Class | Description |
+|-------|-------------|
+| p-menu | Class name of the root element |
+| p-menu-start | Class name of the start element |
+| p-menu-list | Class name of the list element |
+| p-menu-submenu-item | Class name of the submenu item element |
+| p-menu-separator | Class name of the separator element |
+| p-menu-end | Class name of the end element |
+| p-menu-item | Class name of the item element |
+| p-menu-item-content | Class name of the item content element |
+| p-menu-item-link | Class name of the item link element |
+| p-menu-item-icon | Class name of the item icon element |
+| p-menu-item-label | Class name of the item label element |
+
+### Design Tokens
+
+| Token | CSS Variable | Description |
+|-------|--------------|-------------|
+| menu.background | --p-menu-background | Background of root |
+| menu.border.color | --p-menu-border-color | Border color of root |
+| menu.color | --p-menu-color | Color of root |
+| menu.border.radius | --p-menu-border-radius | Border radius of root |
+| menu.shadow | --p-menu-shadow | Shadow of root |
+| menu.transition.duration | --p-menu-transition-duration | Transition duration of root |
+| menu.list.padding | --p-menu-list-padding | Padding of list |
+| menu.list.gap | --p-menu-list-gap | Gap of list |
+| menu.item.focus.background | --p-menu-item-focus-background | Focus background of item |
+| menu.item.color | --p-menu-item-color | Color of item |
+| menu.item.focus.color | --p-menu-item-focus-color | Focus color of item |
+| menu.item.padding | --p-menu-item-padding | Padding of item |
+| menu.item.border.radius | --p-menu-item-border-radius | Border radius of item |
+| menu.item.gap | --p-menu-item-gap | Gap of item |
+| menu.item.icon.color | --p-menu-item-icon-color | Icon color of item |
+| menu.item.icon.focus.color | --p-menu-item-icon-focus-color | Icon focus color of item |
+| menu.submenu.label.padding | --p-menu-submenu-label-padding | Padding of submenu label |
+| menu.submenu.label.font.weight | --p-menu-submenu-label-font-weight | Font weight of submenu label |
+| menu.submenu.label.background | --p-menu-submenu-label-background | Background of submenu label |
+| menu.submenu.label.color | --p-menu-submenu-label-color | Color of submenu label |
+| menu.separator.border.color | --p-menu-separator-border-color | Border color of separator |
