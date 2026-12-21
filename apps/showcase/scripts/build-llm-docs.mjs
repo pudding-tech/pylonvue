@@ -1,4 +1,4 @@
-import ComponentTokens from '@primeuix/themes/tokens';
+import ComponentTokens from '../utils/themeTokens.mjs';
 import fs from 'fs';
 import { normalizeExampleImports } from '../utils/normalizeExampleImports.mjs';
 import path from 'path';

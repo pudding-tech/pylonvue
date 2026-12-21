@@ -28145,7 +28145,7 @@
                 {
                     "id": "accessibility",
                     "label": "Accessibility",
-                    "description": "Screen Reader Toggleable panels use a content toggle button at the header that has aria-controls to define the id of the content section along with aria-expanded for the visibility state. The value to read the button defaults to the value of the header property and can be customized by defining an aria-label or aria-labelledby via the toggleButtonProps property. The content uses region , defines an id that matches the aria-controls of the content toggle button and aria-labelledby referring to the id of the header. Content Toggle Button Keyboard Support Key Function tab Moves focus to the next the focusable element in the page tab sequence. shift + tab Moves focus to the previous the focusable element in the page tab sequence. enter Toggles the visibility of the content. space Toggles the visibility of the content.",
+                    "description": "Screen Reader Toggleable panels use a content toggle button at the header that has aria-controls to define the id of the content section along with aria-expanded for the visibility state. The value to read the button defaults to the value of the header property and can be customized by defining an aria-label or aria-labelledby via the toggleButtonProps property. When a header is present, the content uses region , defines an id that matches the aria-controls of the content toggle button and aria-labelledby referring to the id of the header. Headerless panels omit this region role and header reference. Content Toggle Button Keyboard Support Key Function tab Moves focus to the next the focusable element in the page tab sequence. shift + tab Moves focus to the previous the focusable element in the page tab sequence. enter Toggles the visibility of the content. space Toggles the visibility of the content.",
                     "examples": null
                 },
                 {
@@ -28156,6 +28156,16 @@
                         "basic": "<Panel header=\"Header\">\n    <p class=\"m-0\">\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo\n        consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n    </p>\n</Panel>",
                         "options": "<template>\n    <div class=\"card\">\n        <Panel header=\"Header\">\n            <p class=\"m-0\">\n                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\n                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n            </p>\n        </Panel>\n    </div>\n</template>\n\n<script>\n</script>",
                         "composition": "<template>\n    <div class=\"card\">\n        <Panel header=\"Header\">\n            <p class=\"m-0\">\n                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\n                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.\n            </p>\n        </Panel>\n    </div>\n</template>\n\n<script setup>\n</script>"
+                    }
+                },
+                {
+                    "id": "headerless",
+                    "label": "Headerless",
+                    "description": "Omit the header property to display a panel without a header. No empty header space is reserved, and the content retains balanced padding. A header is still displayed when a header or icons slot is provided, or when toggleable is enabled. The headerless.content.padding design token controls padding for headerless panels. It falls back to header.padding to match the active theme. The second example overrides it for one panel using dt .",
+                    "examples": {
+                        "basic": "<Panel>\n    <p class=\"m-0\">Content without a header.</p>\n</Panel>\n\n<Panel :dt=\"{ headerless: { content: { padding: '2rem 1rem' } } }\">\n    <p class=\"m-0\">Custom headerless padding.</p>\n</Panel>",
+                        "options": "<template>\n    <div class=\"card flex flex-col gap-4\">\n        <Panel>\n            <p class=\"m-0\">Content without a header.</p>\n        </Panel>\n        <Panel :dt=\"{ headerless: { content: { padding: '2rem 1rem' } } }\">\n            <p class=\"m-0\">Custom headerless padding.</p>\n        </Panel>\n    </div>\n</template>",
+                        "composition": "<template>\n    <div class=\"card flex flex-col gap-4\">\n        <Panel>\n            <p class=\"m-0\">Content without a header.</p>\n        </Panel>\n        <Panel :dt=\"{ headerless: { content: { padding: '2rem 1rem' } } }\">\n            <p class=\"m-0\">Custom headerless padding.</p>\n        </Panel>\n    </div>\n</template>"
                     }
                 },
                 {
@@ -28193,7 +28203,7 @@
                         "name": "header",
                         "type": "string",
                         "default": "-",
-                        "description": "Header text of the panel."
+                        "description": "Header text of the panel. The header is omitted when no text, header slot, icons slot or toggle control is provided."
                     },
                     {
                         "name": "toggleable",
@@ -28350,6 +28360,10 @@
                         "description": "Class name of the root element"
                     },
                     {
+                        "class": "p-panel-headerless",
+                        "description": "Class name of a panel without a header"
+                    },
+                    {
                         "class": "p-panel-header",
                         "description": "Class name of the header element"
                     },
@@ -28448,6 +28462,11 @@
                         "token": "panel.footer.padding",
                         "variable": "--p-panel-footer-padding",
                         "description": "Padding of footer"
+                    },
+                    {
+                        "token": "panel.headerless.content.padding",
+                        "variable": "--p-panel-headerless-content-padding",
+                        "description": "Padding of headerless panel content. Falls back to panel.header.padding."
                     }
                 ]
             }

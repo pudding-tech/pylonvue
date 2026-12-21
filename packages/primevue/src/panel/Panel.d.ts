@@ -152,7 +152,7 @@ export interface PanelState {
  */
 export interface PanelProps {
     /**
-     * Header text of the panel.
+     * Header text of the panel. The header is omitted when no text, header slot, icons slot or toggle control is provided.
      */
     header?: string;
     /**

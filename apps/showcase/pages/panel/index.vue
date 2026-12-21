@@ -4,6 +4,7 @@
 <script>
 import AccessibilityDoc from '@/doc/panel/AccessibilityDoc.vue';
 import BasicDoc from '@/doc/panel/BasicDoc.vue';
+import HeaderlessDoc from '@/doc/panel/HeaderlessDoc.vue';
 import ImportDoc from '@/doc/panel/ImportDoc.vue';
 import TemplateDoc from '@/doc/panel/TemplateDoc.vue';
 import ToggleableDoc from '@/doc/panel/ToggleableDoc.vue';
@@ -23,6 +24,11 @@ export default {
                     id: 'basic',
                     label: 'Basic',
                     component: BasicDoc
+                },
+                {
+                    id: 'headerless',
+                    label: 'Headerless',
+                    component: HeaderlessDoc
                 },
                 {
                     id: 'toggleable',

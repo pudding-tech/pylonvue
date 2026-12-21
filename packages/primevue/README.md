@@ -36,6 +36,7 @@ This alias preserves existing PrimeVue v4 imports, plugin configuration, and com
 
 ## v1.1.0
 
+- **Panel:** Omit unused headers and apply balanced content padding, customizable with the `headerless.content.padding` design token.
 - **Ripple:** Fix delayed animation on mobile devices by starting on touch-down instead of release. Fix event listener and timeout cleanup when ripple is disabled or the component is unmounted.
 - **Keyboard input:** Handle regular and numpad Enter consistently in InputNumber, InputMask and DatePicker. Support numpad Enter in Select on Android, and avoid handling Enter twice.
 - **DatePicker:** Add a `defaultTime` prop to initialize an empty picker's clock to a specific time.

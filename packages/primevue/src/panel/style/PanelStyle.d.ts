@@ -15,6 +15,10 @@ export enum PanelClasses {
      */
     root = 'p-panel',
     /**
+     * Class name of a panel without a header
+     */
+    headerless = 'p-panel-headerless',
+    /**
      * Class name of the header element
      */
     header = 'p-panel-header',

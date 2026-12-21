@@ -30472,7 +30472,7 @@ Panel is a grouping component providing with content toggle feature.
 
 ## Accessibility
 
-Screen Reader Toggleable panels use a content toggle button at the header that has aria-controls to define the id of the content section along with aria-expanded for the visibility state. The value to read the button defaults to the value of the header property and can be customized by defining an aria-label or aria-labelledby via the toggleButtonProps property. The content uses region , defines an id that matches the aria-controls of the content toggle button and aria-labelledby referring to the id of the header. Content Toggle Button Keyboard Support Key Function tab Moves focus to the next the focusable element in the page tab sequence. shift + tab Moves focus to the previous the focusable element in the page tab sequence. enter Toggles the visibility of the content. space Toggles the visibility of the content.
+Screen Reader Toggleable panels use a content toggle button at the header that has aria-controls to define the id of the content section along with aria-expanded for the visibility state. The value to read the button defaults to the value of the header property and can be customized by defining an aria-label or aria-labelledby via the toggleButtonProps property. When a header is present, the content uses region , defines an id that matches the aria-controls of the content toggle button and aria-labelledby referring to the id of the header. Headerless panels omit this region role and header reference. Content Toggle Button Keyboard Support Key Function tab Moves focus to the next the focusable element in the page tab sequence. shift + tab Moves focus to the previous the focusable element in the page tab sequence. enter Toggles the visibility of the content. space Toggles the visibility of the content.
 
 ## Basic
 
@@ -30488,6 +30488,39 @@ A simple Panel is created with a header property along with the content as child
     </p>
 </Panel>
 ```
+
+## Headerless
+
+Omit the header property to display a panel without a header. No empty header space is reserved, and the content retains balanced padding. A header is still displayed when a header or icons slot is provided, or when toggleable is enabled. The headerless.content.padding design token controls padding for headerless panels. It falls back to header.padding to match the active theme. The second example overrides it for one panel using dt .
+
+**Basic Usage:**
+
+```vue
+<Panel>
+    <p class="m-0">Content without a header.</p>
+</Panel>
+
+<Panel :dt="{ headerless: { content: { padding: '2rem 1rem' } } }">
+    <p class="m-0">Custom headerless padding.</p>
+</Panel>
+```
+
+<details>
+<summary>Composition API Example</summary>
+
+```vue
+<template>
+    <div class="card flex flex-col gap-4">
+        <Panel>
+            <p class="m-0">Content without a header.</p>
+        </Panel>
+        <Panel :dt="{ headerless: { content: { padding: '2rem 1rem' } } }">
+            <p class="m-0">Custom headerless padding.</p>
+        </Panel>
+    </div>
+</template>
+```
+</details>
 
 ## Import
 
@@ -30646,7 +30679,7 @@ Content of the panel can be expanded and collapsed using toggleable option.
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| header | string | - | Header text of the panel. |
+| header | string | - | Header text of the panel. The header is omitted when no text, header slot, icons slot or toggle control is provided. |
 | toggleable | boolean | false | Defines if content of panel can be expanded and collapsed. |
 | collapsed | boolean | false | Defines the initial state of panel content. |
 | toggleButtonProps | object | - | Used to pass the custom value to read for the button inside the component. |
@@ -30729,6 +30762,7 @@ Content of the panel can be expanded and collapsed using toggleable option.
 | Class | Description |
 |-------|-------------|
 | p-panel | Class name of the root element |
+| p-panel-headerless | Class name of a panel without a header |
 | p-panel-header | Class name of the header element |
 | p-panel-title | Class name of the title element |
 | p-panel-header-actions | Class name of the header actions element |
@@ -30755,6 +30789,7 @@ Content of the panel can be expanded and collapsed using toggleable option.
 | panel.title.font.weight | --p-panel-title-font-weight | Font weight of title |
 | panel.content.padding | --p-panel-content-padding | Padding of content |
 | panel.footer.padding | --p-panel-footer-padding | Padding of footer |
+| panel.headerless.content.padding | --p-panel-headerless-content-padding | Padding of headerless panel content. Falls back to panel.header.padding. |
 
 ---
 

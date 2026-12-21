@@ -136315,7 +136315,7 @@
                             "readonly": false,
                             "type": "string",
                             "default": "",
-                            "description": "Header text of the panel."
+                            "description": "Header text of the panel. The header is omitted when no text, header slot, icons slot or toggle control is provided."
                         },
                         {
                             "name": "toggleable",
@@ -136622,6 +136622,13 @@
                             "readonly": false,
                             "value": "\"p-panel\"",
                             "description": "Class name of the root element"
+                        },
+                        {
+                            "name": "headerless",
+                            "optional": false,
+                            "readonly": false,
+                            "value": "\"p-panel-headerless\"",
+                            "description": "Class name of a panel without a header"
                         },
                         {
                             "name": "header",
