@@ -1,0 +1,106 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Prepare release
+    if: github.repository == 'pudding-tech/pylonvue'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Read version and validate changelog
+        id: release
+        run: node scripts/prepare-release.mjs --from-package "$RUNNER_TEMP/release"
+      - name: Check tag, release and npm version availability
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+        run: node scripts/check-release.mjs
+
+  ci:
+    name: Build and test
+    needs: prepare
+    uses: ./.github/workflows/ci.yml
+    with:
+      artifact-name: pylonvue-${{ needs.prepare.outputs.tag }}
+      release-tag: ${{ needs.prepare.outputs.tag }}
+
+  publish:
+    name: Publish to npm
+    needs: [prepare, ci]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Install npm with trusted publishing support
+        run: npm install --global npm@11
+      - uses: actions/download-artifact@v4
+        with:
+          name: pylonvue-${{ needs.prepare.outputs.tag }}
+          path: ${{ runner.temp }}/release
+      - name: Recheck availability before publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
+          RELEASE_VERSION: ${{ needs.ci.outputs.version }}
+        run: node scripts/check-release.mjs
+      - name: Publish package
+        env:
+          RELEASE_VERSION: ${{ needs.ci.outputs.version }}
+        run: npm publish "$RUNNER_TEMP/release/pylonvue-$RELEASE_VERSION.tgz" --access public --tag latest --ignore-scripts
+
+  release:
+    name: Create tag and GitHub release
+    needs: [prepare, ci, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: pylonvue-${{ needs.prepare.outputs.tag }}
+          path: ${{ runner.temp }}/release
+      - name: Create release with package attached
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
+          RELEASE_VERSION: ${{ needs.ci.outputs.version }}
+          RELEASE_COMMIT: ${{ github.sha }}
+        run: >-
+          gh release create "$RELEASE_TAG"
+          "$RUNNER_TEMP/release/pylonvue-$RELEASE_VERSION.tgz"
+          --target "$RELEASE_COMMIT"
+          --title "$RELEASE_TAG"
+          --notes-file "$RUNNER_TEMP/release/release-notes.md"

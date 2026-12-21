@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      artifact-name:
+        description: Name of the packaged library artifact.
+        required: false
+        type: string
+        default: pylonvue-package
+      release-tag:
+        description: Validate this release tag and include its README release notes when supplied.
+        required: false
+        type: string
+        default: ''
+    outputs:
+      version:
+        description: The validated release version, without the v prefix; empty for ordinary CI runs.
+        value: ${{ jobs.build.outputs.version }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ !inputs.release-tag }}
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Validate tag and prepare release notes
+        if: ${{ inputs.release-tag != '' }}
+        id: release
+        env:
+          RELEASE_TAG: ${{ inputs.release-tag }}
+        run: node scripts/prepare-release.mjs "$RELEASE_TAG" "$RUNNER_TEMP/package"
+      - name: Install pnpm
+        run: npm install --global "$(node -p "require('./package.json').packageManager")"
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build library
+        run: pnpm run build:lib
+      - name: Pack library
+        run: pnpm --dir packages/primevue pack --pack-destination "$RUNNER_TEMP/package"
+      - name: Store packaged library
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.artifact-name || 'pylonvue-package' }}
+          path: ${{ runner.temp }}/package/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install pnpm
+        run: npm install --global "$(node -p "require('./package.json').packageManager")"
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Test release validation
+        run: node --test scripts/tests/prepare-release.mjs scripts/tests/check-release.mjs
+      - name: Run component tests
+        run: pnpm --dir packages/primevue run test:unit --threads false
+      - name: Run package compatibility tests
+        run: pnpm --dir packages/primevue run test:package

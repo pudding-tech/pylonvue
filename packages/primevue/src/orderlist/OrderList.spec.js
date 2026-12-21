@@ -1,4 +1,5 @@
 import { mount } from '@vue/test-utils';
+import { reactive } from 'vue';
 import PrimeVue from 'primevue/config';
 import OrderList from './OrderList.vue';
 
@@ -11,7 +12,7 @@ describe('OrderList.vue', () => {
                 plugins: [PrimeVue]
             },
             props: {
-                modelValue: [
+                modelValue: reactive([
                     {
                         id: '1000',
                         code: 'vbb124btr',
@@ -84,7 +85,7 @@ describe('OrderList.vue', () => {
                         inventoryStatus: 'INSTOCK',
                         rating: 3
                     }
-                ]
+                ])
             },
             slots: {
                 header: 'List of Products',

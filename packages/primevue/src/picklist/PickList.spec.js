@@ -1,4 +1,5 @@
 import { mount } from '@vue/test-utils';
+import { reactive } from 'vue';
 import PickList from './PickList.vue';
 
 describe('PickList.vue', () => {
@@ -8,7 +9,7 @@ describe('PickList.vue', () => {
         wrapper = mount(PickList, {
             props: {
                 responsive: false,
-                modelValue: [
+                modelValue: reactive([
                     [
                         {
                             id: '1000',
@@ -36,7 +37,7 @@ describe('PickList.vue', () => {
                         }
                     ],
                     []
-                ]
+                ])
             },
             slots: {
                 sourceheader: 'Available',

@@ -6,6 +6,9 @@ import { defineConfig } from 'vitest/config';
 export default mergeConfig(
     defineConfig({
         plugins: [vue()],
+        resolve: {
+            alias: { primevue: path.resolve(__dirname, './src') }
+        },
         test: {
             globals: true,
             environment: 'jsdom',
