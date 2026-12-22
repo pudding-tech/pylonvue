@@ -9,7 +9,6 @@
     "vue.server.hybridMode": "typeScriptPluginOnly",
     "search.exclude": {
         "**/dist": true,
-        "**/node_modules": true,
-        "apps/volt/**": true
+        "**/node_modules": true
     }
 }

@@ -1,5 +1,6 @@
 import alias from '@rollup/plugin-alias';
 import { babel } from '@rollup/plugin-babel';
+import { BABEL_PLUGIN_OPTIONS } from '../../scripts/babel-options.mjs';
 import resolve from '@rollup/plugin-node-resolve';
 import terser from '@rollup/plugin-terser';
 import postcss from 'rollup-plugin-postcss';
@@ -28,16 +29,6 @@ const ALIAS_ENTRIES = [
 ];
 
 // plugins
-const BABEL_PLUGIN_OPTIONS = {
-    extensions: ['.js', '.vue'],
-    exclude: 'node_modules/**',
-    presets: ['@babel/preset-env'],
-    plugins: [],
-    skipPreflightCheck: true,
-    babelHelpers: 'runtime',
-    babelrc: false
-};
-
 const ALIAS_PLUGIN_OPTIONS = {
     entries: ALIAS_ENTRIES
 };
@@ -174,8 +165,7 @@ function addThemes() {
         path.resolve(__dirname, process.env.INPUT_DIR + 'presets'),
         (file) => file === 'index.js',
         (file, filePath, folderPath) => {
-            const searchFolder = '/' + process.env.INPUT_DIR;
-            const folderName = folderPath.substring(folderPath.indexOf(searchFolder) + searchFolder.length);
+            const folderName = path.relative(path.resolve(__dirname, process.env.INPUT_DIR), folderPath).split(path.sep).join('/');
             const input = process.env.INPUT_DIR + folderName + '/' + file;
             const output = process.env.OUTPUT_DIR + folderName.replace('presets/', '') + '/index';
 

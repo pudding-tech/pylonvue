@@ -180,6 +180,7 @@ export default {
                 case 'ArrowLeft':
                 case 'ArrowRight':
                     event.preventDefault();
+                    break;
 
                 default:
                     break;

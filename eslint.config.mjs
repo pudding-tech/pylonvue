@@ -1,9 +1,12 @@
 import eslint from '@eslint/js';
+import typescriptParser from '@typescript-eslint/parser';
 import eslintPluginVue from 'eslint-plugin-vue';
 import globals from 'globals';
+import vueParser from 'vue-eslint-parser';
 
 export default [
     eslint.configs.recommended,
+    ...eslintPluginVue.configs['flat/base'],
     {
         languageOptions: {
             globals: {
@@ -24,20 +27,7 @@ export default [
             'no-empty': 'off',
             'no-console': process.env.NODE_ENV === 'production' ? 'warn' : 'off',
             'no-debugger': process.env.NODE_ENV === 'production' ? 'warn' : 'off',
-            'no-fallthrough': 'off',
-            'padding-line-between-statements': [
-                'error',
-                { blankLine: 'always', prev: ['const', 'let', 'var'], next: '*' },
-                { blankLine: 'any', prev: ['const', 'let', 'var'], next: ['const', 'let', 'var'] },
-                { blankLine: 'any', prev: ['case', 'default'], next: 'break' },
-                { blankLine: 'any', prev: 'case', next: 'case' },
-                { blankLine: 'always', prev: '*', next: 'return' },
-                { blankLine: 'always', prev: 'block', next: '*' },
-                { blankLine: 'always', prev: '*', next: 'block' },
-                { blankLine: 'always', prev: 'block-like', next: '*' },
-                { blankLine: 'always', prev: '*', next: 'block-like' },
-                { blankLine: 'always', prev: ['import'], next: ['const', 'let', 'var'] }
-            ],
+            'no-fallthrough': ['error', { allowEmptyCase: true }],
             'no-unused-vars': [
                 'warn',
                 {
@@ -47,7 +37,14 @@ export default [
         }
     },
     {
-        files: ['vue'],
+        files: ['**/*.vue'],
+        languageOptions: {
+            parser: vueParser,
+            parserOptions: {
+                lib: ['dom', 'esnext'],
+                parser: { ts: typescriptParser, tsx: typescriptParser }
+            }
+        },
         plugins: {
             vue: eslintPluginVue
         },
@@ -57,7 +54,7 @@ export default [
             'vue/this-in-template': ['error', 'never'],
             'vue/multi-word-component-names': 'off',
             'vue/no-reserved-component-names': 'off',
-            'vue/component-tags-order': [
+            'vue/block-order': [
                 'error',
                 {
                     order: ['template', 'script', 'style']
@@ -119,7 +116,7 @@ export default [
         }
     },
     {
-        files: ['**/*.{js,mjs,cjs,ts'],
+        files: ['**/*.{js,mjs,cjs,ts,mts,cts}'],
         plugins: {
             vue: eslintPluginVue
         },
@@ -131,6 +128,39 @@ export default [
         }
     },
     {
-        ignores: ['**/dist/**', '**/node_modules/**', '**/.nuxt/**', '**/.output/**', 'build/**', '**/prism.js']
+        files: ['**/*.{ts,mts,cts}'],
+        languageOptions: {
+            parser: typescriptParser
+        },
+        rules: {
+            'no-undef': 'off',
+            'no-redeclare': 'off'
+        }
+    },
+    {
+        files: ['apps/**/*.{js,ts,vue}'],
+        languageOptions: {
+            globals: {
+                $fetch: 'readonly',
+                computed: 'readonly',
+                definePageMeta: 'readonly',
+                onUnmounted: 'readonly',
+                provide: 'readonly',
+                ref: 'readonly',
+                useHead: 'readonly',
+                useLayout: 'readonly',
+                useRoute: 'readonly'
+            }
+        }
+    },
+    {
+        files: ['apps/*/doc/**/*.vue'],
+        rules: {
+            // Embedded examples must escape closing script tags to remain valid Vue files
+            'no-useless-escape': 'off'
+        }
+    },
+    {
+        ignores: ['**/dist/**', '**/node_modules/**', '**/.nuxt/**', '**/.output/**', 'build/**', '**/prism.js', '**/*.d.ts', '**/.cache/**', '**/coverage/**']
     }
 ];

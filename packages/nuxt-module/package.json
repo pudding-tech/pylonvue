@@ -68,7 +68,7 @@
         "dev": "nuxi dev playground",
         "dev:build": "nuxi build playground",
         "dev:prepare": "nuxt-module-build build --stub && nuxt-module-build prepare && nuxi prepare playground",
-        "dev:link": "pnpm link --global && npm link",
+        "dev:link": "pnpm add --global . && npm link",
         "test": "vitest run",
         "test:watch": "vitest watch",
         "test:types": "vue-tsc --noEmit && cd playground && vue-tsc --noEmit"
@@ -98,6 +98,6 @@
         "vue-tsc": "~2.1.6"
     },
     "engines": {
-        "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+        "node": "^22.22.0 || ^24.11.0 || >=26.0.0"
     }
 }

@@ -182,6 +182,10 @@ export default {
                         focus(this.target);
                         this.hide();
                     }
+                    else if (this.overlayVisible) {
+                        this.hide();
+                    }
+                    break;
 
                 case 'Tab':
                     this.overlayVisible && this.hide();

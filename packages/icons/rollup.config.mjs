@@ -1,5 +1,6 @@
 import alias from '@rollup/plugin-alias';
 import { babel } from '@rollup/plugin-babel';
+import { BABEL_PLUGIN_OPTIONS } from '../../scripts/babel-options.mjs';
 import resolve from '@rollup/plugin-node-resolve';
 import terser from '@rollup/plugin-terser';
 import postcss from 'rollup-plugin-postcss';
@@ -48,16 +49,6 @@ const ALIAS_ENTRIES = [
 ];
 
 // plugins
-const BABEL_PLUGIN_OPTIONS = {
-    extensions: ['.js', '.vue'],
-    exclude: 'node_modules/**',
-    presets: ['@babel/preset-env'],
-    plugins: [],
-    skipPreflightCheck: true,
-    babelHelpers: 'runtime',
-    babelrc: false
-};
-
 const ALIAS_PLUGIN_OPTIONS = {
     entries: ALIAS_ENTRIES
 };

@@ -52,7 +52,7 @@ jobs:
           RELEASE_TAG: ${{ inputs.release-tag }}
         run: node scripts/prepare-release.mjs "$RELEASE_TAG" "$RUNNER_TEMP/package"
       - name: Install pnpm
-        run: npm install --global "$(node -p "require('./package.json').packageManager")"
+        run: npm install --global --allow-scripts=pnpm "$(node -p "require('./package.json').packageManager")"
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Build library
@@ -60,7 +60,7 @@ jobs:
       - name: Pack library
         run: pnpm --dir packages/primevue pack --pack-destination "$RUNNER_TEMP/package"
       - name: Store packaged library
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ inputs.artifact-name || 'pylonvue-package' }}
           path: ${{ runner.temp }}/package/
@@ -83,11 +83,16 @@ jobs:
           node-version: '24'
           package-manager-cache: false
       - name: Install pnpm
-        run: npm install --global "$(node -p "require('./package.json').packageManager")"
+        run: npm install --global --allow-scripts=pnpm "$(node -p "require('./package.json').packageManager")"
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Test release validation
-        run: node --test scripts/tests/prepare-release.mjs scripts/tests/check-release.mjs
+      - name: Test tooling configuration
+        run: >-
+          node --test
+          scripts/tests/prepare-release.mjs
+          scripts/tests/check-release.mjs
+          scripts/tests/eslint-config.mjs
+          scripts/tests/build-tooling.mjs
       - name: Run component tests
         run: pnpm --dir packages/primevue run test:unit --threads false
       - name: Run package compatibility tests

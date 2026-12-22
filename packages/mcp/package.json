@@ -54,7 +54,7 @@
         "build": "NODE_ENV=production INPUT_DIR=src/ OUTPUT_DIR=dist/ pnpm run build:package",
         "build:package": "pnpm run build:prebuild && tsup",
         "build:prebuild": "node ./scripts/prebuild.mjs",
-        "dev:link": "pnpm link --global && npm link"
+        "dev:link": "pnpm add --global . && npm link"
     },
     "dependencies": {
         "@primeuix/mcp": "catalog:"
@@ -63,6 +63,6 @@
         "tsup": "^9.0.0"
     },
     "engines": {
-        "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+        "node": "^22.22.0 || ^24.11.0 || >=26.0.0"
     }
 }

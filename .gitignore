@@ -36,3 +36,6 @@ apps/showcase/components.d.ts
 docs/plans
 docs/superpowers
 CLAUDE.md
+
+# Generated publication report
+pnpm-publish-summary.json

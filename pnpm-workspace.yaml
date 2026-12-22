@@ -1,6 +1,6 @@
 packages:
     - 'packages/*'
-    - 'apps/*'
+    - 'apps/showcase'
 
 catalog:
     '@primeuix/styled': ^0.7.4
@@ -21,3 +21,16 @@ catalogs:
         '@docsearch/js': ^3
         'chart.js': 3.3.2
         'quill': 2.0.0
+
+shamefullyHoist: true
+shellEmulator: true
+
+allowBuilds:
+    esbuild: true
+
+minimumReleaseAge: 1440
+minimumReleaseAgeStrict: true
+
+# Plugin 7.2.1's Babel 8 compatibility is covered by the build-tooling tests.
+overrides:
+    '@rollup/plugin-babel@7.2.1>@babel/core:peer': ^8.0.0
