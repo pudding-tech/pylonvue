@@ -12,6 +12,12 @@ const PanelProps = [
         description: 'Defines if content of panel can be expanded and collapsed.'
     },
     {
+        name: 'toggleOnHeader',
+        type: 'boolean',
+        default: 'false',
+        description: 'Renders the header as a single toggle button when toggleable is enabled. The plus/minus is decorative. Place interactive header actions in the icons slot.'
+    },
+    {
         name: 'collapsed',
         type: 'boolean',
         default: 'null',

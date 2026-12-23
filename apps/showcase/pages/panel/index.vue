@@ -5,6 +5,7 @@
 import AccessibilityDoc from '@/doc/panel/AccessibilityDoc.vue';
 import BasicDoc from '@/doc/panel/BasicDoc.vue';
 import HeaderlessDoc from '@/doc/panel/HeaderlessDoc.vue';
+import HeaderToggleDoc from '@/doc/panel/HeaderToggleDoc.vue';
 import ImportDoc from '@/doc/panel/ImportDoc.vue';
 import TemplateDoc from '@/doc/panel/TemplateDoc.vue';
 import ToggleableDoc from '@/doc/panel/ToggleableDoc.vue';
@@ -34,6 +35,11 @@ export default {
                     id: 'toggleable',
                     label: 'Toggleable',
                     component: ToggleableDoc
+                },
+                {
+                    id: 'header-toggle',
+                    label: 'Header Toggle',
+                    component: HeaderToggleDoc
                 },
                 {
                     id: 'template',

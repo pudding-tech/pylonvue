@@ -4,7 +4,7 @@
 [![npm version](https://img.shields.io/npm/v/pylonvue?logo=npm&color=green)](https://www.npmjs.com/package/pylonvue)
 [![Build and test](https://img.shields.io/github/actions/workflow/status/pudding-tech/pylonvue/ci.yml?branch=master&event=push&label=build%20%26%20test&logo=github)](https://github.com/pudding-tech/pylonvue/actions/workflows/ci.yml?query=branch%3Amaster+event%3Apush)
 
-PylonVue is a fork of [PrimeVue v4](https://github.com/primefaces/primevue) with bug fixes, usability improvements, and additional features. Based on **PrimeVue 4.5.5**.
+PylonVue is a UI component library for building Vue applications. It is a fork of [PrimeVue v4](https://github.com/primefaces/primevue) with bug fixes, usability improvements, and additional features. Based on PrimeVue 4.5.5.
 
 ## Installation
 
@@ -34,6 +34,11 @@ npm install primevue@npm:pylonvue@latest
 ```
 
 This alias preserves existing PrimeVue v4 imports, plugin configuration, and compatible auto-import and Nuxt setups, so you do not need to rewrite your application.
+
+## v1.2.0 (WIP)
+
+- **Panel:** Add an opt-in `toggleOnHeader` prop that makes the full header a single button with hover and focus states and a decorative plus/minus icon, while preserving custom header controls. Add a shared `toggleable.content.paddingTop` token for content spacing in both toggle modes.
+- **Build tooling:** Upgrade pnpm to 12.30.1, Rollup to 5, Babel to 8, and ESLint to 10. Centralize Babel configuration, correct Vue and TypeScript linting, and add tooling regression tests. Update CI artifact actions, enforce a 24-hour minimum dependency release age, and raise the Node.js 22 minimum to 22.22.0.
 
 ## v1.1.0
 

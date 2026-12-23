@@ -30,6 +30,37 @@
         </Panel>
     </div>
     <DocSectionCode :code="code" />
+    <div class="doc-section-description">
+        <p>When using <i>toggleOnHeader</i>, keep custom <i>header</i> content non-interactive and place links, buttons or inputs in the <i>icons</i> slot, which stays outside the header button. Customize the decorative icon with <i>toggleicon</i>; the <i>togglebutton</i> slot applies only when <i>toggleOnHeader</i> is disabled.</p>
+    </div>
+    <div class="card">
+        <Panel toggleable toggleOnHeader>
+            <template #header>
+                <div class="flex items-center gap-2">
+                    <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                    <span class="font-bold">Amy Elsner</span>
+                </div>
+            </template>
+            <template #footer>
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-2">
+                        <Button icon="pi pi-user" rounded text></Button>
+                        <Button icon="pi pi-bookmark" severity="secondary" rounded text></Button>
+                    </div>
+                    <span class="text-surface-500 dark:text-surface-400">Updated 2 hours ago</span>
+                </div>
+            </template>
+            <template #icons>
+                <Button icon="pi pi-cog" severity="secondary" rounded text @click="toggleHeaderMenu" />
+                <Menu ref="headerMenu" id="config_menu_header" :model="items" popup />
+            </template>
+            <p class="m-0">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+            </p>
+        </Panel>
+    </div>
+    <DocSectionCode :code="headerToggleCode" />
 </template>
 
 <script>
@@ -216,12 +247,179 @@ const save = () => {
 };
 <\/script>
 `
+            },
+            headerToggleCode: {
+                basic: `
+<Panel toggleable toggleOnHeader>
+    <template #header>
+        <div class="flex items-center gap-2">
+            <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+            <span class="font-bold">Amy Elsner</span>
+        </div>
+    </template>
+    <template #footer>
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <Button icon="pi pi-user" rounded text></Button>
+                <Button icon="pi pi-bookmark" severity="secondary" rounded text></Button>
+            </div>
+            <span class="text-surface-500 dark:text-surface-400">Updated 2 hours ago</span>
+        </div>
+    </template>
+    <template #icons>
+        <Button icon="pi pi-cog" severity="secondary" rounded text @click="toggleHeaderMenu" />
+        <Menu ref="headerMenu" id="config_menu_header" :model="items" popup />
+    </template>
+    <p class="m-0">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+        Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+    </p>
+</Panel>
+`,
+                options: `
+<template>
+    <div class="card">
+        <Toast />
+        <Panel toggleable toggleOnHeader>
+            <template #header>
+                <div class="flex items-center gap-2">
+                    <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                    <span class="font-bold">Amy Elsner</span>
+                </div>
+            </template>
+            <template #footer>
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-2">
+                        <Button icon="pi pi-user" rounded text></Button>
+                        <Button icon="pi pi-bookmark" severity="secondary" rounded text></Button>
+                    </div>
+                    <span class="text-surface-500 dark:text-surface-400">Updated 2 hours ago</span>
+                </div>
+            </template>
+            <template #icons>
+                <Button icon="pi pi-cog" severity="secondary" rounded text @click="toggleHeaderMenu" />
+                <Menu ref="headerMenu" id="config_menu_header" :model="items" popup />
+            </template>
+            <p class="m-0">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+            </p>
+        </Panel>
+    </div>
+</template>
+
+<script>
+export default {
+    data() {
+        return {
+            items: [
+                {
+                    label: 'Refresh',
+                    icon: 'pi pi-refresh'
+                },
+                {
+                    label: 'Search',
+                    icon: 'pi pi-search'
+                },
+                {
+                    separator: true
+                },
+                {
+                    label: 'Delete',
+                    icon: 'pi pi-times'
+                }
+            ]
+        }
+    },
+    methods: {
+        toggleHeaderMenu(event) {
+            this.$refs.headerMenu.toggle(event);
+        },
+        save() {
+            this.$toast.add({ severity: 'success', summary: 'Success', detail: 'Data Saved', life: 3000 });
+        }
+    }
+}
+<\/script>
+`,
+                composition: `
+<template>
+    <div class="card">
+        <Toast />
+        <Panel toggleable toggleOnHeader>
+            <template #header>
+                <div class="flex items-center gap-2">
+                    <Avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" />
+                    <span class="font-bold">Amy Elsner</span>
+                </div>
+            </template>
+            <template #footer>
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-2">
+                        <Button icon="pi pi-user" rounded text></Button>
+                        <Button icon="pi pi-bookmark" severity="secondary" rounded text></Button>
+                    </div>
+                    <span class="text-surface-500 dark:text-surface-400">Updated 2 hours ago</span>
+                </div>
+            </template>
+            <template #icons>
+                <Button icon="pi pi-cog" severity="secondary" rounded text @click="toggleHeaderMenu" />
+                <Menu ref="headerMenu" id="config_menu_header" :model="items" popup />
+            </template>
+            <p class="m-0">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+            </p>
+        </Panel>
+    </div>
+</template>
+
+<script setup>
+import { ref } from 'vue';
+import { useToast } from "primevue/usetoast";
+import { useRouter } from 'vue-router';
+import Menu from 'primevue/menu';
+
+const headerMenu = ref(null);
+const toast = useToast();
+const router = useRouter();
+
+const items = ref([
+    {
+        label: 'Refresh',
+        icon: 'pi pi-refresh'
+    },
+    {
+        label: 'Search',
+        icon: 'pi pi-search'
+    },
+    {
+        separator: true
+    },
+    {
+        label: 'Delete',
+        icon: 'pi pi-times'
+    }
+]);
+
+const toggleHeaderMenu = (event) => {
+    headerMenu.value.toggle(event);
+};
+
+const save = () => {
+    toast.add({ severity: 'success', summary: 'Success', detail: 'Data Saved', life: 3000 });
+};
+<\/script>
+`
             }
         };
     },
     methods: {
         toggle(event) {
             this.$refs.menu.toggle(event);
+        },
+        toggleHeaderMenu(event) {
+            this.$refs.headerMenu.toggle(event);
         },
         save() {
             this.$toast.add({ severity: 'success', summary: 'Success', detail: 'Data Saved', life: 3000 });

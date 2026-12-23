@@ -10,6 +10,8 @@
             role and header reference.
         </p>
 
+        <p>With <i>toggleOnHeader</i> enabled, the full header is the toggle button and the plus/minus is a decorative icon. Tab focuses the header, and Enter or Space toggles the content. Interactive controls in the <i>icons</i> slot remain separate from the header button.</p>
+
         <h3>Content Toggle Button Keyboard Support</h3>
         <div class="doc-tablewrapper">
             <table class="doc-table">

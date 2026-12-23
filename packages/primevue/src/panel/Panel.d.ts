@@ -98,6 +98,19 @@ export interface PanelPassThroughOptions {
      */
     headerActions?: PanelPassThroughOptionType;
     /**
+     * Used to pass attributes to the full-header toggle button.
+     * @see {@link ButtonPassThroughOptions}
+     */
+    pcHeaderToggleButton?: ButtonPassThroughOptions<PanelSharedPassThroughMethodOptions>;
+    /**
+     * Used to pass attributes to the header button content.
+     */
+    headerContent?: PanelPassThroughOptionType;
+    /**
+     * Used to pass attributes to the decorative header toggle icon.
+     */
+    toggleIcon?: PanelPassThroughOptionType;
+    /**
      * Used to pass attributes to the toggle button button's DOM element.
      * @see {@link ButtonPassThroughOptions}
      */
@@ -161,6 +174,11 @@ export interface PanelProps {
      */
     toggleable?: boolean;
     /**
+     * Renders the header as a single toggle button when toggleable is enabled. The plus/minus is decorative. Place interactive header actions in the icons slot.
+     * @defaultValue false
+     */
+    toggleOnHeader?: boolean;
+    /**
      * Defines the initial state of panel content.
      * @defaultValue false
      */
@@ -200,7 +218,7 @@ export interface PanelSlots {
      */
     default(): VNode[];
     /**
-     * Custom header template.
+     * Custom header template. With toggleOnHeader enabled, keep this content non-interactive and put action controls in the icons slot.
      * @param {Object} scope - header slot's params.
      */
     header(scope: {

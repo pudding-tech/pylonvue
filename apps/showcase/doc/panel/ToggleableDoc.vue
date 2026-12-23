@@ -1,6 +1,7 @@
 <template>
     <DocSectionText v-bind="$attrs">
         <p>Content of the panel can be expanded and collapsed using <i>toggleable</i> option.</p>
+        <p>The <i>toggleable.content.paddingTop</i> design token controls the space between the header and content. It defaults to <i>0</i>.</p>
     </DocSectionText>
     <div class="card">
         <Panel header="Header" toggleable>

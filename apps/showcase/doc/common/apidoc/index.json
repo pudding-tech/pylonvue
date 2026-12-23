@@ -136219,6 +136219,30 @@
                             "description": "Used to pass attributes to the header actions' DOM element."
                         },
                         {
+                            "name": "pcHeaderToggleButton",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "ButtonPassThroughOptions<PanelSharedPassThroughMethodOptions>",
+                            "default": "",
+                            "description": "Used to pass attributes to the full-header toggle button."
+                        },
+                        {
+                            "name": "headerContent",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "PanelPassThroughOptionType",
+                            "default": "",
+                            "description": "Used to pass attributes to the header button content."
+                        },
+                        {
+                            "name": "toggleIcon",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "PanelPassThroughOptionType",
+                            "default": "",
+                            "description": "Used to pass attributes to the decorative header toggle icon."
+                        },
+                        {
                             "name": "pcToggleButton",
                             "optional": true,
                             "readonly": false,
@@ -136326,6 +136350,14 @@
                             "description": "Defines if content of panel can be expanded and collapsed."
                         },
                         {
+                            "name": "toggleOnHeader",
+                            "optional": true,
+                            "readonly": false,
+                            "type": "boolean",
+                            "default": "false",
+                            "description": "Renders the header as a single toggle button when toggleable is enabled. The plus/minus is decorative. Place interactive header actions in the icons slot."
+                        },
+                        {
                             "name": "collapsed",
                             "optional": true,
                             "readonly": false,
@@ -136398,7 +136430,7 @@
                                 }
                             ],
                             "returnType": "VNode<RendererNode, RendererElement, Object>[]",
-                            "description": "Custom header template."
+                            "description": "Custom header template. With toggleOnHeader enabled, keep this content non-interactive and put action controls in the icons slot."
                         },
                         {
                             "name": "icons",
@@ -136624,6 +136656,13 @@
                             "description": "Class name of the root element"
                         },
                         {
+                            "name": "toggleOnHeader",
+                            "optional": false,
+                            "readonly": false,
+                            "value": "\"p-panel-toggle-on-header\"",
+                            "description": "Class name of a panel whose header toggles its content"
+                        },
+                        {
                             "name": "headerless",
                             "optional": false,
                             "readonly": false,
@@ -136650,6 +136689,27 @@
                             "readonly": false,
                             "value": "\"p-panel-header-actions\"",
                             "description": "Class name of the header actions element"
+                        },
+                        {
+                            "name": "pcHeaderToggleButton",
+                            "optional": false,
+                            "readonly": false,
+                            "value": "\"p-panel-header-toggle-button\"",
+                            "description": "Class name of the full-header toggle button"
+                        },
+                        {
+                            "name": "headerContent",
+                            "optional": false,
+                            "readonly": false,
+                            "value": "\"p-panel-header-content\"",
+                            "description": "Class name of the header button content"
+                        },
+                        {
+                            "name": "toggleIcon",
+                            "optional": false,
+                            "readonly": false,
+                            "value": "\"p-panel-toggle-icon\"",
+                            "description": "Class name of the decorative header toggle icon"
                         },
                         {
                             "name": "pcToggleButton",

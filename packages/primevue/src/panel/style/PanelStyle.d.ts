@@ -15,6 +15,10 @@ export enum PanelClasses {
      */
     root = 'p-panel',
     /**
+     * Class name of a panel whose header toggles its content
+     */
+    toggleOnHeader = 'p-panel-toggle-on-header',
+    /**
      * Class name of a panel without a header
      */
     headerless = 'p-panel-headerless',
@@ -30,6 +34,18 @@ export enum PanelClasses {
      * Class name of the header actions element
      */
     headerActions = 'p-panel-header-actions',
+    /**
+     * Class name of the full-header toggle button
+     */
+    pcHeaderToggleButton = 'p-panel-header-toggle-button',
+    /**
+     * Class name of the header button content
+     */
+    headerContent = 'p-panel-header-content',
+    /**
+     * Class name of the decorative header toggle icon
+     */
+    toggleIcon = 'p-panel-toggle-icon',
     /**
      * Class name of the toggle button element
      */

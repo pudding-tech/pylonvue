@@ -8,6 +8,7 @@ export default {
     props: {
         header: String,
         toggleable: Boolean,
+        toggleOnHeader: Boolean,
         collapsed: Boolean,
         toggleButtonProps: {
             type: Object,
